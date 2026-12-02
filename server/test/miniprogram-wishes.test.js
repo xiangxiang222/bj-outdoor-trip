@@ -10,6 +10,14 @@ function freeWish(patch={}) {
 function tripWish(patch={}) {
   return freeWish({kind:'trip',paymentMode:'enrollment',canClaim:false,canPay:true,order:{title:'周末山野一日',startDate:'2026-11-01',payAmount:100,paidAmount:20,remainAmount:80,payStatus:'unpaid',enrollmentStatus:'joined',cancelled:false,canPay:true},...patch});
 }
+function teamWish(patch={}) {
+  const tasks=[
+    {id:9,title:'选地点',status:'open',canClaim:true},
+    {id:10,title:'准备餐食',status:'claimed',claimedByName:'朋友',canClaim:false},
+    {id:11,title:'拍照记录',status:'completed',claimedByName:'朋友',canClaim:false},
+  ];
+  return freeWish({paymentMode:'team',canClaim:false,tasks,...patch});
+}
 function harness(options={}) {
   const app={globalData:{token:options.anonymous?'':'account-a',user:{id:1}}};
   const calls={requests:[],navigation:[],modals:[],stopped:0};
@@ -18,6 +26,7 @@ function harness(options={}) {
   vm.runInNewContext(fs.readFileSync(filename,'utf8'),{
     getApp:()=>app,Page(value){definition=value;},
     require(id){
+      if(id.endsWith('/locale')) return {translate:(str,lang)=>lang==='en'?'EN '+str:str};
       if(id.endsWith('/appearance')) return {isDark:()=>false};
       if(id.endsWith('/request')) return {request(...args){calls.requests.push(args);return options.request?options.request(...args):Promise.resolve({data:args[0]==='/wishes/meta'?{}:args[0].startsWith('/me/')?{items:[]}:freeWish()});}};
       throw new Error('Unexpected dependency '+id);
@@ -57,6 +66,91 @@ describe('native wishes',()=>{
     detail.page.login();
     assert.equal(new URL(detail.calls.navigation[0].url,'https://test.invalid').searchParams.get('redirect'),'/pages/wishes/wishes?token=wish-token');
     assert.equal(detail.page.onShareAppMessage().path,'/pages/wishes/wishes');
+  });
+
+  it('preserves the selected team template through login and keeps a custom starter blank',()=>{
+    const {page,calls}=harness({anonymous:true,query:{}});
+    page.goNew(event({template:'graduation'}));
+    const url=new URL(calls.navigation[0].url,'https://test.invalid').searchParams.get('redirect');
+    assert.equal(url,'/pages/wishes/wishes?view=new&kind=other&mode=team&template=graduation');
+    const custom=harness({query:{view:'new',mode:'team',template:'custom'}});
+    assert.equal(custom.page.data.title,'');
+    assert.deepEqual(Array.from(custom.page.data.taskDrafts,row=>row.title),['','']);
+  });
+
+  it('supports editing templates and restores each template draft when switching back',async()=>{
+    const {page,calls}=harness({query:{view:'new',mode:'team',template:'picnic'}});
+    page.editTasks(event({action:'edit',key:1},'挑公园'));
+    page.editTasks(event({action:'remove',key:3}));
+    page.onField(event({field:'title'},'河边野餐'));
+    page.selectTemplate(event({key:'dinner'}));
+    assert.equal(page.data.kind,'meal');
+    page.selectTemplate(event({key:'picnic'}));
+    assert.equal(page.data.title,'河边野餐');
+    for(let n=0;n<5;n++)page.editTasks(event({action:'add'}));
+    assert.equal(page.data.taskDrafts.length,5);
+    for(const row of page.data.taskDrafts.slice(2))page.editTasks(event({action:'remove',key:row.key}));
+    page.editTasks(event({action:'remove',key:1}));
+    await page.submitWish();
+    const body=posts(calls)[0][2];
+    assert.deepEqual(Array.from(body.tasks),['挑公园','准备餐食']);
+    assert.equal(body.kind,'outing');
+    assert.equal(Object.hasOwn(body,'enrollmentId'),false);
+  });
+
+  it('rejects blank, long and duplicate task names before sending a checklist',async()=>{
+    const {page,calls}=harness({query:{view:'new',mode:'team',template:'custom'}});
+    page.onField(event({field:'title'},'自习搭子'));
+    page.editTasks(event({action:'edit',key:1},' 找教室 '));
+    await page.submitWish();assert.ok(page.data.errors.tasks);
+    page.editTasks(event({action:'edit',key:2},'长'.repeat(25)));
+    await page.submitWish();assert.ok(page.data.errors.tasks);
+    page.editTasks(event({action:'edit',key:2},'找教室'));
+    await page.submitWish();assert.match(page.data.errors.tasks,/不同/);
+    assert.equal(posts(calls).length,0);
+  });
+
+  it('refreshes a task conflict and never claims it on behalf of another account',async()=>{
+    let reads=0;
+    const first=teamWish({isOwner:true});
+    const latest=teamWish({revision:2,tasks:first.tasks.map(row=>({...row,canClaim:false,status:'claimed',claimedByName:'另一位朋友'}))});
+    const {page,calls}=harness({request:async(url,method)=>{
+      if(method)throw Object.assign(new Error('conflict'),{status:409});
+      return {data:++reads===1?first:latest};
+    }});
+    await page.onShow();
+    assert.equal(page.data.wish.doneCount,1);
+    assert.equal(page.data.wish.stateLabel,'张罗中');
+    const claim=event({id:'9',action:'claim'});
+    await page.taskAction(claim);
+    await page.taskAction(claim);
+    assert.equal(page.data.wish.revision,2);
+    assert.equal(posts(calls).length,1);
+    assert.equal(posts(calls)[0][0],'/wishes/wish-token/tasks/9/claim');
+    assert.equal(posts(calls)[0][2].revision,1);
+    assert.match(page.data.actionError,/新进展/);
+    const guest=harness({anonymous:true,request:async()=>({data:teamWish()})});
+    await guest.page.loadWish();await guest.page.taskAction(claim);
+    assert.equal(posts(guest.calls).length,0);
+    assert.match(guest.calls.navigation[0].url,/redirect=/);
+  });
+
+  it('freezes task actions during a mutation and checks revision again after confirmations',async()=>{
+    const mine={id:9,title:'带野餐垫',isClaimant:true,status:'claimed',canComplete:true,canRelease:true};
+    const wait=deferred();
+    const {page,calls}=harness({confirm:false,request:(url,method)=> method?wait.promise:Promise.resolve({data:teamWish({tasks:[mine]})})});
+    await page.onShow();
+    page.taskAction(event({id:9,action:'complete'}));
+    const previous=calls.modals[0];
+    page.setData({wish:{...page.data.wish,revision:5}});
+    previous.success({confirm:true});await tick();assert.equal(posts(calls).length,0);
+    page.taskAction(event({id:9,action:'release'}));calls.modals[1].success({confirm:true});
+    page.taskAction(event({id:9,action:'complete'}));
+    assert.equal(calls.modals.length,2);assert.equal(posts(calls).length,1);
+    assert.equal(posts(calls)[0][0],'/wishes/wish-token/tasks/9/release');
+    assert.equal(posts(calls)[0][2].revision,5);
+    wait.resolve({data:teamWish({revision:6})});await tick();
+    assert.equal(page.data.busy,false);assert.equal(page.data.wish.revision,6);
   });
 
   it('validates title, recipient and note before creating a free wish, without any collection amount',async()=>{
@@ -109,28 +203,15 @@ describe('native wishes',()=>{
     assert.equal(page.data.busy,false);
   });
 
-  it('preselects only an eligible own real order and leaves its masked recipient authoritative',async()=>{
-    const order={enrollmentId:12,title:'周末山野',startDate:'2026-11-01',recipientName:'林*',payAmount:100,paidAmount:20,remainAmount:80};
-    const {page,calls}=harness({query:{view:'new',kind:'trip',enrollmentId:'12'},request:async(url)=>({data:url==='/me/wish-orders'?{items:[order]}:tripWish()})});
+  it('opens an old linked-order creation URL as a clearly labelled free invitation',async()=>{
+    const {page,calls}=harness({query:{view:'new',kind:'trip',enrollmentId:'12'}});
     await page.onShow();
-    assert.equal(page.data.selectedOrder.recipientName,'林*');
-    assert.equal(page.data.linkOrder,true);
-    page.onField(event({field:'recipientName'},'伪造的人'));
+    assert.equal(page.data.legacyEntry,true);
+    assert.equal(calls.requests.length,0);
     await page.submitWish();
     const body=posts(calls)[0][2];
-    assert.equal(body.enrollmentId,12);
-    assert.equal(body.recipientName,'');
     assert.equal(body.kind,'trip');
-  });
-
-  it('does not silently convert a failed order load into an empty list or an unlinked wish',async()=>{
-    const {page,calls}=harness({query:{view:'new',kind:'trip'},request:async()=>{throw new Error('订单接口失败');}});
-    await page.toggleOrder(event({},true));
-    assert.match(page.data.ordersError,/订单接口失败/);
-    assert.equal(page.data.ordersReady,false);
-    await page.submitWish();
-    assert.match(page.data.errors.enrollmentId,/请选择/);
-    assert.equal(posts(calls).length,0);
+    assert.equal(Object.hasOwn(body,'enrollmentId'),false);
   });
 
   it('permits a trip category as a free wish when no actual order is linked',async()=>{
@@ -184,22 +265,18 @@ describe('native wishes',()=>{
     assert.equal(posts(calls,'/complete')[0][2].revision,3);
   });
 
-  it('does not mutate when a confirmation is cancelled and describes closing linked orders honestly',async()=>{
-    const {page,calls}=harness({confirm:false});
-    page.setData({wish:tripWish({isOwner:true,canClose:true})});
-    page.closeWish();await tick();
-    assert.match(calls.modals[0].content,/不会取消原行程订单或退款/);
-    assert.match(calls.modals[0].content,/付款链接仍有效/);
+  it('does not mutate when confirmation is cancelled, and treats a legacy booking as read only',async()=>{
+    const {page,calls}=harness({confirm:false,request:async()=>({data:tripWish({canBless:true,isOwner:true,canClose:true})})});
+    page.setData({wish:freeWish({isOwner:true,canClose:true})});page.closeWish();await tick();
     assert.equal(posts(calls).length,0);
-  });
-
-  it('never routes a free wish to payment and uses the original real order pay token for split payment',async()=>{
-    const {page,calls}=harness({request:async()=>({data:{token:'original-pay-token',mode:'split'}})});
-    page.setData({wish:freeWish()});await page.goPayment();
-    assert.equal(calls.requests.length,0);assert.equal(calls.navigation.length,0);
-    page.setData({wish:tripWish()});await page.goPayment();
-    assert.equal(calls.requests[0][0],'/wishes/wish-token/payment');
-    assert.equal(calls.navigation[0].url,'/pages/pay/pay?token=original-pay-token&mode=split');
+    await page.loadWish();page.closeWish();await page.sendBlessing();
+    assert.equal(page.data.wish.legacy,true);
+    assert.equal(page.data.wish.canBless,false);
+    assert.equal(page.data.wish.canClose,false);
+    assert.equal(page.data.wish.order.remaining,'80');
+    assert.equal(page.goPayment,undefined);
+    assert.equal(calls.modals.length,1);
+    assert.equal(posts(calls).length,0);
   });
 
   it('distinguishes paid booking from wish completion and preserves share identity',async()=>{
@@ -295,13 +372,12 @@ describe('native wishes',()=>{
     }
   });
 
-  it('only starts a new linked travel wish when the server still allows that booking',()=>{
-    const payable=bookingEntry({canPay:true,canLinkWish:true});payable.page.goWish();
-    assert.equal(payable.navigation[0],'/pages/wishes/wishes?view=new&kind=trip&enrollmentId=12');
-    const stillPayable=bookingEntry({canPay:true,canLinkWish:false});stillPayable.page.goWish();
-    assert.equal(stillPayable.navigation.length,0);
-    const unavailable=bookingEntry({canPay:false,canLinkWish:false});unavailable.page.goWish();
-    assert.equal(unavailable.navigation.length,0);
+  it('does not open a wish from a booking without a historical wish token',()=>{
+    for(const canPay of [true,false]) {
+      const {page,navigation}=bookingEntry({canPay,canLinkWish:true});
+      page.goWish();
+      assert.equal(navigation.length,0);
+    }
   });
   it('shows wish and blessing dates in Beijing time without shifting calendar trip dates',async()=>{
     const createdAt='2026-10-30T16:30:00.000Z';

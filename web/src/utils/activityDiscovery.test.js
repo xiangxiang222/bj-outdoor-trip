@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { createRequire } from "node:module";
 import * as web from "./activityKind";
+import { translate } from "./locale";
 
 const require = createRequire(import.meta.url);
 const native = require("../../../miniprogram/utils/activity-kind.js");
@@ -24,6 +25,8 @@ for (const [name, api, kindOf] of clients) {
       expect(kindOf(row(2, { route: { title: "掼蛋朋友见面" }, playTags: [{ name: "跑步" }] }))?.key).toBe("跑步");
       expect(kindOf(row(3, { route: { title: "一起夜跑" } }))?.key).toBe("跑步");
       expect(kindOf(row(4, { route: { category: "社团", title: "电影社迎新" } }))?.key).toBe("招募");
+      expect(kindOf(row(6, { route: {}, playTags: [{ name: "Citywalk" }] }))?.key).toBe("城市漫步");
+      expect(kindOf(row(7, { route: { title: "City Walk in Beijing" } }))?.key).toBe("城市漫步");
       expect(kindOf(row(5, { route: { title: "书店闲坐" } }))).toBe(null);
     });
 
@@ -59,6 +62,21 @@ for (const [name, api, kindOf] of clients) {
       expect(rows[0].id).toBe(1); // Sorting and filtering do not reorder the source feed.
     });
 
+    it("uses the displayed participation price for each inclusive budget limit", () => {
+      const rows = [
+        row(1, { quote: { tripPrice: 0, originPrice: 120 } }),
+        row(2, { quote: { tripPrice: 30, originPrice: 60 } }),
+        row(3, { quote: { tripPrice: 30.01 } }),
+        row(4, { quote: { price: 50 } }),
+        row(5, { quote: { originPrice: 100 } }),
+        row(6, { quote: { tripPrice: 100.01 } }),
+      ];
+      for (const [budgetMax, expected] of [[null, [1, 2, 3, 4, 5, 6]], [0, [1]], [30, [1, 2]], [50, [1, 2, 3, 4]], [100, [1, 2, 3, 4, 5]]]) {
+        expect(ids(api.activityRows(rows, { budgetMax }, now))).toEqual(expected);
+      }
+      expect(ids(api.activityRows(rows, { budgetMax: 50, freeOnly: true }, now))).toEqual([1]);
+    });
+
     it("filters today's and this week's activities by Beijing calendar dates", () => {
       const rows = [row(1, { startDate: "2026-10-28", meetupTime: "19:00" }), row(2, { startDate: "2026-10-29" }), row(3, { startDate: "2026-11-02" })];
       expect(ids(api.activityRows(rows, { time: "today" }, now))).toEqual([1]);
@@ -75,6 +93,21 @@ for (const [name, api, kindOf] of clients) {
       const rows = [row(1, { startDate: "2026-11-01" }), row(2, { startDate: "2026-11-07" }), row(3, { startDate: "2026-11-08" })];
       expect(ids(api.activityRows(rows, { time: "weekend" }, sunday))).toEqual([1]);
       expect(ids(api.activityRows(rows, { time: "weekend" }, new Date("2026-11-02T01:00:00Z")))).toEqual([2, 3]);
+    });
+
+    it("finds upcoming Monday–Friday meetups from 18:00 Beijing time", () => {
+      const rows = [
+        row(1, { startDate: "2026-10-28", meetupTime: "18:30" }), // Already started.
+        row(2, { startDate: "2026-10-28", meetupTime: "18:31" }),
+        row(3, { startDate: "2026-10-29", meetupTime: "17:59" }),
+        row(4, { startDate: "2026-10-30", meetupTime: "18:00" }),
+        row(5, { startDate: "2026-10-31", meetupTime: "19:30" }),
+        row(6, { startDate: "2026-11-01", meetupTime: "23:59" }),
+        row(7, { startDate: "2026-11-02", meetupTime: "23:59" }),
+        row(8, { startDate: "2026-11-02", meetupTime: "24:00" }),
+        row(9, { startDate: "2026-11-02", meetupTime: "" }),
+      ];
+      expect(ids(api.activityRows(rows, { time: "evening" }, now))).toEqual([2, 4, 7]);
     });
 
     it("distinguishes the minimum to form a group from spare capacity", () => {
@@ -105,7 +138,7 @@ for (const [name, api, kindOf] of clients) {
 
 describe("activity discovery parity", () => {
   it("returns matching results and saved-key compatibility on both clients", () => {
-    expect(web.ACTIVITY_KINDS.map((kind) => kind.key)).toEqual(["掼蛋", "跑步", "电影", "招募"]);
+    expect(web.ACTIVITY_KINDS.map((kind) => kind.key)).toEqual(["掼蛋", "跑步", "电影", "招募", "城市漫步"]);
     expect(native.KINDS.map((kind) => kind.key)).toEqual(web.ACTIVITY_KINDS.map((kind) => kind.key));
     const rows = [row(1), row(2, { route: { category: "跑步", title: "跑友见面" } }), row(3, { startDate: "2026-10-31" })];
     for (const options of [{}, { kind: "跑步" }, { time: "weekend" }, { freeOnly: true }, { query: "公园" }, { sort: "filling" }]) {
@@ -118,13 +151,27 @@ describe("activity discovery parity", () => {
 for (const [name, api] of clients) {
   describe(`${name} activity publishing details`, () => {
     const definitions = name === "H5" ? api.ACTIVITY_KINDS : api.KINDS;
-    it("round-trips all four kinds' real details and free-form introduction", () => {
+    it("round-trips each kind's real details and free-form introduction", () => {
       for (const kind of definitions) {
         const details = Object.fromEntries(kind.fields.map((field, index) => [field.key, `安排 ${index + 1}`]));
         const text = api.composeActivityDescription(kind.key, details, "  欢迎第一次来的朋友。\n请按时集合。  ");
         const event = row(1, { route: { title: "周末见面", category: kind.key, description: text } });
         expect(api.activityDetails(event)).toEqual(kind.fields.map((field, index) => ({ label: field.label, value: `安排 ${index + 1}` })));
         expect(api.activityBody(event)).toBe("欢迎第一次来的朋友。\n请按时集合。");
+      }
+    });
+
+    it("shows walking distance and duration together for new and previously ordered city walks", () => {
+      const renderLabel = name === "H5" ? translate : require("../../../miniprogram/utils/locale.js").translate;
+      const legacy = "【活动信息】\n漫步路线：湖边到鼓楼\n沿途停留：桥上拍照\n预计时长：90 分钟\n步行距离：3 公里\n\n沿湖慢走";
+      const current = api.composeActivityDescription("城市漫步", { route: "湖边到鼓楼", stops: "桥上拍照", duration: "90 分钟", distance: "3 公里" }, "沿湖慢走");
+      for (const description of [legacy, current]) {
+        const walk = row(1, { route: { category: "城市漫步", description } });
+        const facts = api.activityDetails(walk);
+        expect(facts.slice(0, 2)).toEqual([{ label: "步行距离", value: "3 公里" }, { label: "预计时长", value: "90 分钟" }]);
+        expect(facts.slice(0, 2).map((fact) => renderLabel(fact.label, "en"))).toEqual(["Walking distance", "Estimated duration"]);
+        expect(facts.slice(2)).toEqual([{ label: "漫步路线", value: "湖边到鼓楼" }, { label: "沿途停留", value: "桥上拍照" }]);
+        expect(api.activityBody(walk)).toBe("沿湖慢走");
       }
     });
 

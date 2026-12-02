@@ -72,6 +72,14 @@ function wholeCount(s) {
   var core = trim(s);
   if (EN[core]) return swapCore(s, core, EN[core]);
   var packed = compact(core);
+  if (packed.indexOf("还差") === 0 && packed.substring(packed.length - 3) === "人成局") {
+    var needed = packed.substring(2, packed.length - 3);
+    if (digits(needed)) return swapCore(s, core, needed + " more to form a group");
+  }
+  if (packed.charAt(0) === "余" && packed.charAt(packed.length - 1) === "位") {
+    var remaining = packed.substring(1, packed.length - 1);
+    if (digits(remaining)) return swapCore(s, core, remaining + (remaining === "1" ? " spot left" : " spots left"));
+  }
   if (packed.indexOf("还缺") === 0 && packed.charAt(packed.length - 1) === "人") {
     var mid = packed.substring(2, packed.length - 1);
     if (digits(mid)) return swapCore(s, core, mid + " seats left");

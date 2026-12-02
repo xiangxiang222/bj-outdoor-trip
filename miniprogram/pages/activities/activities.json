@@ -1,8 +1,10 @@
 {
   "navigationBarTitleText": "同城活动",
-  "navigationBarBackgroundColor": "#f6f5f8",
+  "navigationBarBackgroundColor": "#f1edf8",
   "navigationBarTextStyle": "black",
   "backgroundColor": "#f6f5f8",
+  "backgroundColorTop": "#f1edf8",
+  "backgroundColorBottom": "#f6f5f8",
   "enablePullDownRefresh": true,
   "usingComponents": {}
 }

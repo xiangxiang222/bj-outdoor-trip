@@ -22,7 +22,7 @@ const setupPage = () => Wishes.setup({}, { expose: vi.fn() });
 const deferred = () => { let resolve; let reject; const promise = new Promise((yes, no) => { resolve = yes; reject = no; }); return { promise, resolve, reject }; };
 const wish = (extra = {}) => ({ token: 'token-one', kind: 'drink', title: '喝杯喜欢的', recipientName: '小林', status: 'open', revision: 3, blessings: [], ...extra });
 
-describe('wish creation and real enrollment payments', () => {
+describe('wish creation, checklists and historical records', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     vi.stubGlobal('window', { addEventListener: vi.fn(), removeEventListener: vi.fn(), location: { origin: 'https://example.test' } });
@@ -51,26 +51,22 @@ describe('wish creation and real enrollment payments', () => {
     expect(fixture.router.push).toHaveBeenCalledWith('/m/wishes/created-self');
   });
 
-  it('takes the linked enrollment identity from the masked traveler and has no arbitrary amount', async () => {
+  it('creates an editable team checklist and excludes order and monetary fields', async () => {
     const state = setupPage();
-    Object.assign(state.form, { kind: 'trip', title: '一起去山里', recipientName: '不能覆盖真实出行人', note: '周末见', enrollmentId: '31' });
-    state.linkOrder.value = true;
-    state.orders.value = [{ enrollmentId: 31, title: '周末一日', recipientName: '林*', remainAmount: 138 }];
-    http.post.mockResolvedValueOnce({ data: wish({ token: 'created-trip' }) });
+    Object.assign(state.form, { team: true, kind: 'outing', title: ' 周末野餐 ', tasks: [' 选地点 ', '带相机'].map(title => ({ title })), enrollmentId: '31' });
+    http.post.mockResolvedValueOnce({ data: wish({ token: 'new-list' }) });
     await state.createWish();
     const [url, body] = http.post.mock.calls[0];
     expect(url).toBe('/wishes');
-    expect(body).toMatchObject({ kind: 'trip', title: '一起去山里', recipientName: '林*', note: '周末见', enrollmentId: 31 });
-    expect(Object.keys(body).sort()).toEqual(['enrollmentId', 'idempotencyKey', 'kind', 'note', 'recipientName', 'title']);
-    expect(fixture.router.push).toHaveBeenCalledWith('/m/wishes/created-trip');
+    expect(body).toEqual({ kind: 'outing', title: '周末野餐', recipientName: '', note: '', tasks: ['选地点', '带相机'], idempotencyKey: expect.any(String) });
+    expect(fixture.router.push).toHaveBeenCalledWith('/m/wishes/new-list');
   });
 
-  it('blocks a missing linked enrollment instead of silently creating a payment wish', async () => {
+  it.each([[], ['a'], [' ', 'b'], ['a', ' a '], ['a'.repeat(25), 'b'], ['1','2','3','4','5','6']].map(titles => ({ titles })))('blocks an invalid checklist $titles', async ({ titles }) => {
     const state = setupPage();
-    Object.assign(state.form, { kind: 'trip', title: '下一程', recipientName: '自己', enrollmentId: '31' });
-    state.linkOrder.value = true;
+    Object.assign(state.form, { team: true, title: '野餐', tasks: titles.map(title => ({ title })) });
     await state.createWish();
-    expect(state.formError.value).toMatch(/真实报名/);
+    expect(state.formError.value).toMatch(/分工/);
     expect(http.post).not.toHaveBeenCalled();
   });
 
@@ -88,25 +84,25 @@ describe('wish creation and real enrollment payments', () => {
     expect(state.busy.value).toBe(false);
   });
 
-  it('opens only the backend-provided original order payment token, using split mode', async () => {
+  it('remembers a guest’s checklist template through login', () => {
+    fixture.store.token = '';
     const state = setupPage();
-    state.wish.value = wish({ kind: 'trip', canPay: true });
-    http.get.mockResolvedValueOnce({ data: { token: 'original-payment-token', mode: 'split' } });
-    await state.goPay();
-    expect(http.get).toHaveBeenCalledWith('/wishes/token-one/payment');
-    expect(fixture.router.push).toHaveBeenCalledWith({ path: '/m/pay/original-payment-token', query: { mode: 'split' } });
-    expect(http.post).not.toHaveBeenCalled();
+    state.goTeam('picnic');
+    expect(fixture.router.push).toHaveBeenCalledWith({ path: '/m/login', query: { redirect: '/m/wishes/new?mode=team&scene=picnic' } });
   });
 
-  it('does not navigate to payment after the account changes while resolving the link', async () => {
+  it('releases only the selected task and discards late results after an account switch', async () => {
     const state = setupPage();
+    state.wish.value = wish({ paymentMode: 'team' });
+    await state.ask('release', { id: 12, title: '带餐垫' });
     const pending = deferred();
-    http.get.mockReturnValueOnce(pending.promise);
-    const running = state.goPay();
+    http.post.mockReturnValueOnce(pending.promise);
+    const running = state.confirmAction();
+    expect(http.post).toHaveBeenCalledWith('/wishes/token-one/tasks/12/release', { revision: 3 });
     fixture.store.token = 'different-account';
-    pending.resolve({ data: { token: 'old-account-payment' } });
+    pending.resolve({ data: wish({ revision: 4 }) });
     await running;
-    expect(fixture.router.push).not.toHaveBeenCalled();
+    expect(state.wish.value.revision).toBe(3);
   });
 
   it('keeps paid order status separate from arranging or completing the wish', () => {

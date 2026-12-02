@@ -6,6 +6,8 @@
     <template v-else-if="kind === 'show'"><path d="M6 13h36v9a5 5 0 0 0 0 10v9H6v-9a5 5 0 0 0 0-10v-9Zm26 0v4m0 5v4m0 5v4m0 4v2M18 19l2.5 5 5.5.8-4 4 .9 5.7-4.9-2.7-5 2.7 1-5.7-4-4 5.5-.8 2.5-5Z" /></template>
     <template v-else-if="kind === 'transport'"><rect x="10" y="5" width="28" height="31" rx="7" /><path d="M10 21h28M24 5v16M15 36l-4 7m22-7 4 7M14 40h20M16 28h2m12 0h2" /></template>
     <template v-else-if="kind === 'trip'"><path d="m5 12 12-5 14 5 12-5v29l-12 5-14-5-12 5V12Zm12-5v29m14-24v29M21 24l3-4 3 4m-3-4v10" /></template>
+    <template v-else-if="kind === 'camera'"><path d="M6 16h8l4-6h12l4 6h8v23H6z"/><circle cx="24" cy="26" r="7"/><path d="M35 21h2"/></template>
+    <template v-else-if="kind === 'checklist'"><rect x="9" y="7" width="30" height="35" rx="4"/><path d="m14 18 2 2 4-5m4 3h9m-19 9 2 2 4-5m4 3h9m-18 8h18"/></template>
     <template v-else-if="kind === 'heart'"><path d="M24 40S5 28 5 17C5 6 18 4 24 14 30 4 43 6 43 17c0 11-19 23-19 23Z" /></template>
     <template v-else-if="kind === 'arrow'"><path d="M8 24h32M29 13l11 11-11 11" /></template>
     <template v-else-if="kind === 'check'"><path d="m11 25 9 9 19-21" /></template>

@@ -30,6 +30,12 @@ const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "
 
 function wholeCount(s) {
   const core = s.trim();
+  const date = core.match(/^(\d{1,2})月(\d{1,2})日 (周[一二三四五六日])( \d{2}:\d{2})?$/);
+  if (date && MONTHS[Number(date[1]) - 1]) return s.replace(core, `${MONTHS[Number(date[1]) - 1]} ${date[2]}, ${en[date[3]]}${date[4] || ""}`);
+  const remaining = core.match(/^余\s*(\d+)\s*位$/);
+  if (remaining) return s.replace(core, `${remaining[1]} ${remaining[1] === "1" ? "spot" : "spots"} left`);
+  const forming = core.match(/^还差\s*(\d+)\s*人成局$/);
+  if (forming) return s.replace(core, `${forming[1]} more to form a group`);
   let m = core.match(/^还缺\s*(\d+)\s*人$/);
   if (m) return s.replace(core, `${m[1]} seats left`);
   m = core.match(/^(\d+)\s*团$/);

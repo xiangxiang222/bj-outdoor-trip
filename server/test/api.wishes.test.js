@@ -44,6 +44,15 @@ describe("意思意思: free arrangements and existing trip orders", () => {
     return { token, enrollmentId: res.body.data.enrollmentId, payShareToken: res.body.data.payShareToken };
   }
 
+  async function legacyOrderWish(booking, body = wishPayload({kind: "trip", enrollmentId: booking.enrollmentId})) {
+    const { kind, title, recipientName, note, enrollmentId } = body;
+    const requestJson = JSON.stringify({ kind, title, recipientName, note, enrollmentId });
+    const token = "legacy-order-wish-token-" + booking.enrollmentId;
+    seed.db.prepare(`INSERT INTO wishes(token,owner_id,request_key,request_json,kind,title,recipient_name,note,enrollment_id,created_at)
+      VALUES(?,?,?,?,?,?,?,?,?,?)`).run(token, seed.userId, body.idempotencyKey, requestJson, kind, title, "林**", note, enrollmentId, new Date().toISOString());
+    return detail({token}, booking.token);
+  }
+
   async function registerFriend() {
     const cap = await issueCaptcha(agent);
     const res = await agent.post("/api/auth/register").send({
@@ -119,6 +128,137 @@ describe("意思意思: free arrangements and existing trip orders", () => {
     const edge = await createWish(owner, { title: "愿".repeat(40), recipientName: "人".repeat(20), note: "字".repeat(240) });
     assert.equal(edge.title.length, 40);
     assert.equal(edge.note.length, 240);
+  });
+
+  function taskAction(wish, index, action, token, extra) {
+    return agent.post(`/api/wishes/${wish.token}/tasks/${wish.tasks[index].id}/${action}`)
+      .set(auth(token)).send({ revision: wish.revision, ...extra });
+  }
+
+  it("validates and deduplicates team creation with no payment or new booking fields", async () => {
+    const owner = await loginUser(agent);
+    for (const tasks of [null, "单项", [], ["单项"], ["1","2","3","4","5","6"],
+      ["订位", " 订位 "], ["订位", "  "], ["订位", "文".repeat(25)], ["订位", {title:"选店", amount:1}]]) {
+      await agent.post("/api/wishes").set(auth(owner)).send(wishPayload({ tasks })).expect(400);
+    }
+    const tasks = [" 订位 ", "选店", "写卡片", "选书", "🌲".repeat(24)];
+    for (const fields of [{ amount: 1 }, { targetAmount: 100 }, { kind:"trip", enrollmentId:1 }]) {
+      await agent.post("/api/wishes").set(auth(owner)).send(wishPayload({ tasks, ...fields })).expect(400);
+    }
+    const body = wishPayload({tasks});
+    const wish = await createWish(owner, body);
+    assert.equal(wish.paymentMode, "team");
+    assert.equal(wish.order, null);
+    assert.equal(wish.canPay, false);
+    assert.equal(wish.canClaim, false);
+    assert.deepEqual(wish.tasks.map(t => t.title), tasks.map(t => t.trim()));
+    assert.ok(wish.tasks.every(t => t.status === "open" && t.canClaim && !t.canRelease && !t.canComplete));
+    const replay = await agent.post("/api/wishes").set(auth(owner)).send(body).expect(200);
+    assert.deepEqual(replay.body.data, wish);
+    await agent.post("/api/wishes").set(auth(owner)).send({...body, tasks:tasks.slice().reverse()}).expect(409);
+    await agent.get(`/api/wishes/${wish.token}/payment`).set(auth(owner)).expect(400);
+    assert.equal(seed.db.prepare("SELECT COUNT(*) n FROM wish_tasks").get().n, 5);
+    assert.equal(seed.db.prepare("SELECT COUNT(*) n FROM payments").get().n, 0);
+    assert.equal(seed.db.prepare("SELECT COUNT(*) n FROM enrollments").get().n, 0);
+  });
+
+  it("tracks independent claims and completes a team wish only when every item is done", async () => {
+    const owner = await loginUser(agent), friend = await loginCompany(agent), other = await registerFriend();
+    const wish = await createWish(owner, {tasks:["找路线", "带相机", "做攻略"]});
+    const unrelated = await createWish(owner, {tasks:["甲", "乙"]});
+    await agent.post(`/api/wishes/${unrelated.token}/tasks/${wish.tasks[0].id}/claim`).set(auth(friend)).send({revision:unrelated.revision}).expect(404);
+    await agent.post(`/api/wishes/${wish.token}/tasks/${wish.tasks[0].id}/claim`).send({revision:wish.revision}).expect(401);
+    await taskAction(wish, 0, "claim", friend, {amount:100}).expect(400);
+    await taskAction(wish, 0, "invalid", friend).expect(400);
+    for (const method of ["post", "delete"]) {
+      await agent[method](`/api/wishes/${wish.token}/claim`).set(auth(friend)).send({revision:wish.revision}).expect(409);
+    }
+    await agent.post(`/api/wishes/${wish.token}/complete`).set(auth(friend)).send({revision:wish.revision}).expect(409);
+    const concurrent = await Promise.all([taskAction(wish, 0, "claim", friend), taskAction(wish, 0, "claim", friend)]);
+    assert.deepEqual(concurrent.map(r=>r.status).sort(), [200,409]);
+    let current = concurrent.find(r => r.status === 200).body.data;
+    assert.equal(current.tasks[0].isClaimant, true);
+    assert.equal(current.tasks[0].canComplete, true);
+    assert.equal(current.tasks[0].canRelease, true);
+    assert.equal(current.tasks[1].canClaim, true);
+    await taskAction(current, 0, "claim", other).expect(409);
+    await taskAction(current, 0, "complete", other).expect(403);
+    await taskAction(current, 0, "release", other).expect(403);
+    current = (await taskAction(current, 1, "claim", friend).expect(200)).body.data;
+    current = (await taskAction(current, 1, "release", friend).expect(200)).body.data;
+    assert.equal(current.tasks[1].status, "open");
+    current = (await taskAction(current, 1, "claim", other).expect(200)).body.data;
+    current = (await taskAction(current, 2, "claim", friend).expect(200)).body.data;
+    const shared = await detail(wish);
+    assertNoPrivateFields(shared);
+    assert.ok(shared.tasks.every(t => t.claimedByName && !t.isClaimant && !t.canClaim && !t.canRelease && !t.canComplete));
+    current = (await taskAction(current, 0, "complete", friend).expect(200)).body.data;
+    assert.equal(current.status, "open");
+    await taskAction(current, 0, "release", friend).expect(409);
+    current = (await taskAction(current, 1, "complete", other).expect(200)).body.data;
+    current = (await taskAction(current, 2, "complete", friend).expect(200)).body.data;
+    assert.equal(current.status, "completed");
+    assert.ok(current.completedAt);
+    assert.equal(current.canBless, false);
+    assert.ok(current.tasks.every(t => t.status === "completed" && !t.canRelease && !t.canComplete));
+    await agent.post(`/api/wishes/${wish.token}/close`).set(auth(owner)).send({revision:current.revision}).expect(409);
+    for (const helper of [friend, other]) {
+      const joined = (await agent.get("/api/me/wishes?tab=joined").set(auth(helper)).expect(200)).body.data.items;
+      assert.deepEqual(joined.map(w=>w.token), [wish.token]);
+      assert.equal(joined[0].paymentMode, "team");
+      assert.deepEqual(joined[0], await detail(wish, helper));
+    }
+    const notices = seed.db.prepare("SELECT kind,href FROM user_notices WHERE user_id=? AND ref_type='wish_task'").all(seed.userId);
+    assert.equal(notices.filter(n => n.kind === "wish_task_complete").length, 3);
+    assert.ok(notices.every(n => n.href === `/m/wishes/${wish.token}`));
+  });
+
+  it("lets the organizer handle their own tasks and only sends notifications about other people", async () => {
+    const owner = await loginUser(agent), friend = await loginCompany(agent);
+    let wish = await createWish(owner, {tasks:["订餐", "挑地点"]});
+    wish = (await taskAction(wish, 0, "claim", owner).expect(200)).body.data;
+    assert.ok(wish.tasks[0].isClaimant && wish.tasks[0].canRelease && wish.tasks[0].canComplete);
+    wish = (await taskAction(wish, 0, "release", owner).expect(200)).body.data;
+    assert.ok(wish.tasks[0].canClaim);
+    wish = (await taskAction(wish, 0, "claim", owner).expect(200)).body.data;
+    wish = (await taskAction(wish, 0, "complete", owner).expect(200)).body.data;
+    assert.equal(wish.tasks[0].status, "completed");
+    const href = `/m/wishes/${wish.token}`;
+    const notices = seed.db.prepare("SELECT user_id,kind FROM user_notices WHERE href=? ORDER BY id");
+    assert.deepEqual(notices.all(href), []);
+
+    wish = (await taskAction(wish, 1, "claim", friend).expect(200)).body.data;
+    await taskAction(wish, 1, "release", owner).expect(403);
+    await taskAction(wish, 1, "complete", owner).expect(403);
+    await agent.post(`/api/wishes/${wish.token}/close`).set(auth(owner)).send({revision:wish.revision}).expect(200);
+    assert.deepEqual(notices.all(href), [
+      {user_id:seed.userId,kind:"wish_task_claim"},
+      {user_id:seed.companyUserId,kind:"wish_close"},
+    ]);
+  });
+
+  it("releases unfinished tasks on deletion and preserves completed work and the close notification", async () => {
+    const owner = await loginUser(agent), friend = await loginCompany(agent), other = await registerFriend();
+    let wish = await createWish(owner, {tasks:["带水", "选点", "拍照"]});
+    for (const index of [0,1,2]) wish = (await taskAction(wish, index, "claim", friend).expect(200)).body.data;
+    wish = (await taskAction(wish, 0, "complete", friend).expect(200)).body.data;
+    await agent.delete("/api/me").set(auth(friend)).expect(200);
+    const current = await detail(wish, other);
+    assert.equal(current.revision, wish.revision+1);
+    assert.deepEqual(current.tasks.map(t => t.status), ["completed","open","open"]);
+    assert.equal(current.tasks[0].claimedByName, "已注销用户");
+    assert.ok(current.tasks.slice(1).every(t=>t.canClaim && t.claimedByName === ""));
+    await taskAction(wish, 1, "claim", other).expect(409);
+    wish = (await taskAction(current, 1, "claim", other).expect(200)).body.data;
+    wish = (await taskAction(wish, 2, "claim", other).expect(200)).body.data;
+    await agent.post(`/api/wishes/${wish.token}/close`).set(auth(other)).send({revision:wish.revision}).expect(403);
+    const closed = (await agent.post(`/api/wishes/${wish.token}/close`).set(auth(owner)).send({revision:wish.revision}).expect(200)).body.data;
+    assert.equal(closed.status, "closed");
+    assert.ok(closed.tasks.every(t=>!t.canClaim && !t.canRelease && !t.canComplete));
+    await taskAction(closed, 1, "complete", other).expect(409);
+    assert.equal(seed.db.prepare("SELECT COUNT(*) n FROM user_notices WHERE kind='wish_close' AND href=?").get(`/m/wishes/${wish.token}`).n, 1);
+    await agent.delete("/api/me").set(auth(owner)).expect(200);
+    await agent.get(`/api/wishes/${wish.token}`).expect(404);
   });
 
   it("paginates personal lists without dropping or duplicating wishes", async () => {
@@ -262,12 +402,16 @@ describe("意思意思: free arrangements and existing trip orders", () => {
       if (String(url).includes("/cgi-bin/token?")) return { json: async () => ({ access_token: "wishes-security-test", expires_in: 7200 }) };
       assert.ok(String(url).includes("/wxa/msg_sec_check?"), "unexpected network request");
       checks.push(JSON.parse(options.body));
-      return { json: async () => ({ errcode: 87014 }) };
+      return { json: async () => ({ errcode: checks.at(-1).content.includes("命中内容检测") ? 87014 : 0 }) };
     };
     try {
       await agent.post("/api/wishes").set(auth(owner)).send(wishPayload({ title: "命中内容检测的标题" })).expect(400);
       await agent.post(`/api/wishes/${wish.token}/bless`).set(auth(friend)).send({ idempotencyKey: key(), message: "命中内容检测的祝福" }).expect(400);
-      assert.deepEqual(checks.map((check) => check.openid), ["owner-live-openid", "friend-live-openid"]);
+      await agent.post("/api/wishes").set(auth(owner)).send(wishPayload({ tasks: ["选地点","命中内容检测的事项"] })).expect(400);
+      assert.deepEqual(checks.slice(0,2).map(check=>check.openid), ["owner-live-openid", "friend-live-openid"]);
+      assert.deepEqual(checks.slice(-2).map(check=>check.content), ["选地点","命中内容检测的事项"]);
+      assert.ok(checks.slice(2).every(check=>check.openid === "owner-live-openid"));
+      assert.equal(seed.db.prepare("SELECT COUNT(*) n FROM wish_tasks").get().n, 0);
       assert.equal((await detail(wish)).blessings.length, 0);
       const created = await agent.get("/api/me/wishes?tab=created").set(auth(owner)).expect(200);
       assert.equal(created.body.data.items.length, 1);
@@ -278,18 +422,18 @@ describe("意思意思: free arrangements and existing trip orders", () => {
     }
   });
 
-  it("lists only the current account's eligible orders and never binds another person's booking", async () => {
+  it("offers no eligible bookings and denies new links from any account", async () => {
     const booking = await enrollSelf();
     const other = await loginCompany(agent);
     const own = await agent.get("/api/me/wish-orders").set(auth(booking.token)).expect(200);
-    assert.ok(own.body.data.items.some((item) => item.enrollmentId === booking.enrollmentId));
+    assert.deepEqual(own.body.data.items, []);
     const strangers = await agent.get("/api/me/wish-orders").set(auth(other)).expect(200);
     assert.equal(strangers.body.data.items.length, 0);
-    await agent.post("/api/wishes").set(auth(other)).send(wishPayload({ kind: "trip", enrollmentId: booking.enrollmentId })).expect(403);
+    await agent.post("/api/wishes").set(auth(other)).send(wishPayload({ kind: "trip", enrollmentId: booking.enrollmentId })).expect(400);
     await agent.post("/api/wishes").set(auth(booking.token)).send(wishPayload({ kind: "meal", enrollmentId: booking.enrollmentId })).expect(400);
     await agent.post("/api/wishes").set(auth(booking.token)).send(wishPayload({ kind: "trip", enrollmentId: -1 })).expect(400);
     await agent.post("/api/wishes").set(auth(booking.token)).send(wishPayload({ kind: "trip", enrollmentId: "not-an-order" })).expect(400);
-    await agent.post("/api/wishes").set(auth(booking.token)).send(wishPayload({ kind: "trip", enrollmentId: 99999999 })).expect(404);
+    await agent.post("/api/wishes").set(auth(booking.token)).send(wishPayload({ kind: "trip", enrollmentId: 99999999 })).expect(400);
   });
 
   it("rejects cancelled, waiting, paid, past and unapproved orders at creation", async () => {
@@ -315,25 +459,28 @@ describe("意思意思: free arrangements and existing trip orders", () => {
     }
   });
 
-  it("binds an order permanently once and takes the recipient from the booking", async () => {
+  it("replays historical requests as read-only records without granting payment or creating new links", async () => {
     const booking = await enrollSelf();
-    const wish = await createWish(booking.token, { kind: "trip", enrollmentId: booking.enrollmentId, recipientName: "任意收款人" });
+    const body = wishPayload({kind: "trip", enrollmentId: booking.enrollmentId, recipientName: "之前的称呼"});
+    const wish = await legacyOrderWish(booking, body);
     assert.equal(wish.paymentMode, "enrollment");
-    assert.ok(wish.order);
-    assert.notEqual(wish.recipientName, "任意收款人");
-    assert.equal(wish.canPay, true);
-    const pay = await agent.get(`/api/wishes/${wish.token}/payment`).set(auth(booking.token)).expect(200);
-    assert.deepEqual(pay.body.data, { token: booking.payShareToken, mode: "split" });
-    await agent.post("/api/wishes").set(auth(booking.token)).send(wishPayload({ kind: "trip", enrollmentId: booking.enrollmentId })).expect(409);
-    const closed = await agent.post(`/api/wishes/${wish.token}/close`).set(auth(booking.token)).send({ revision: wish.revision }).expect(200);
-    assert.equal(closed.body.data.status, "closed");
-    await agent.post("/api/wishes").set(auth(booking.token)).send(wishPayload({ kind: "trip", enrollmentId: booking.enrollmentId })).expect(409);
+    assert.equal(wish.recipientName, "林**");
+    assert.equal(wish.order.canPay, false);
+    assert.equal(wish.canPay, false);
+    assert.equal(wish.canClose, false);
+    assert.equal(wish.canBless, false);
+    const replay = await agent.post("/api/wishes").set(auth(booking.token)).send(body).expect(200);
+    assert.deepEqual(replay.body.data, wish);
+    await agent.post("/api/wishes").set(auth(booking.token)).send({...body, title:"变更的内容"}).expect(409);
+    await agent.post("/api/wishes").set(auth(booking.token)).send({...body, idempotencyKey:key()}).expect(400);
+    await agent.post(`/api/wishes/${wish.token}/bless`).set(auth(booking.token)).send({ idempotencyKey:key(), message:"测试" }).expect(409);
+    await agent.get(`/api/wishes/${wish.token}/payment`).set(auth(booking.token)).expect(409);
   });
 
   it("does not turn a linked order into a free arrangement or accept payment spoofing on claim", async () => {
     const booking = await enrollSelf();
     const friend = await loginCompany(agent);
-    const wish = await createWish(booking.token, { kind: "trip", enrollmentId: booking.enrollmentId });
+    const wish = await legacyOrderWish(booking);
     const rejected = await agent.post(`/api/wishes/${wish.token}/claim`).set(auth(friend)).send({ revision: wish.revision });
     assert.ok([400, 409].includes(rejected.status));
     const free = await createWish(booking.token, { kind: "transport", title: "下次一起坐火车" });
@@ -351,7 +498,7 @@ describe("意思意思: free arrangements and existing trip orders", () => {
   it("shares masked names and progress without exposing personal records or the payment token", async () => {
     const booking = await enrollSelf();
     seed.db.prepare("UPDATE users SET nickname='山间来客' WHERE id=?").run(seed.userId);
-    const wish = await createWish(booking.token, { kind: "trip", enrollmentId: booking.enrollmentId });
+    const wish = await legacyOrderWish(booking);
     const other = await loginCompany(agent);
     for (const token of [undefined, other]) {
       const shared = await detail(wish, token);
@@ -365,22 +512,21 @@ describe("意思意思: free arrangements and existing trip orders", () => {
     }
   });
 
-  it("uses the original split-payment ledger and updates wish progress for each actual payer", async () => {
+  it("reads historical progress from the original booking ledger and preserves join history for each payer", async () => {
     const booking = await enrollSelf();
     const friend = await loginCompany(agent);
-    const wish = await createWish(booking.token, { kind: "trip", enrollmentId: booking.enrollmentId });
-    const pay = await agent.get(`/api/wishes/${wish.token}/payment`).set(auth(friend)).expect(200);
-    assert.equal(pay.body.data.token, booking.payShareToken);
+    const wish = await legacyOrderWish(booking);
+    await agent.get(`/api/wishes/${wish.token}/payment`).set(auth(friend)).expect(409);
     const total = wish.order.payAmount;
     assert.ok(total > 1);
-    const partial = await agent.post("/api/pay/for-enrollment").set(auth(friend)).send({ token: pay.body.data.token, amount: 1 }).expect(200);
+    const partial = await agent.post("/api/pay/for-enrollment").set(auth(friend)).send({ token: booking.payShareToken, amount: 1 }).expect(200);
     assert.equal(partial.body.data.remainAmount, total - 1);
     const current = await detail(wish, friend);
     assert.equal(current.order.paidAmount, 1);
     assert.equal(current.order.remainAmount, total - 1);
     const participant = await agent.get("/api/me/wishes?tab=joined").set(auth(friend)).expect(200);
     assert.deepEqual(participant.body.data.items.map((item) => item.token), [wish.token]);
-    await agent.post("/api/pay/for-enrollment").set(auth(booking.token)).send({ token: pay.body.data.token, amount: total - 1 }).expect(200);
+    await agent.post("/api/pay/for-enrollment").set(auth(booking.token)).send({ token: booking.payShareToken, amount: total - 1 }).expect(200);
     const paid = await detail(wish, friend);
     assert.equal(paid.order.remainAmount, 0);
     assert.equal(paid.canPay, false);
@@ -393,25 +539,24 @@ describe("意思意思: free arrangements and existing trip orders", () => {
     assert.equal(ledger.find((row) => row.amount === 1).user_id, seed.companyUserId);
   });
 
-  it("accepts an already partly paid order and preserves its original remaining amount", async () => {
+  it("reads the original remaining amount of a historical partly paid order", async () => {
     const booking = await enrollSelf();
     await agent.post("/api/pay/for-enrollment").set(auth(booking.token)).send({ enrollmentId: booking.enrollmentId, amount: 1 }).expect(200);
-    const wish = await createWish(booking.token, { kind: "trip", enrollmentId: booking.enrollmentId });
+    const wish = await legacyOrderWish(booking);
     assert.equal(wish.order.paidAmount, 1);
     assert.equal(wish.order.remainAmount, wish.order.payAmount - 1);
-    assert.equal(wish.canPay, true);
+    assert.equal(wish.canPay, false);
   });
 
-  it("closes only the invitation, preserving a partly paid booking and its original payment link", async () => {
+  it("keeps archived invitations read-only and preserves a partly paid booking and its original payment link", async () => {
     const booking = await enrollSelf();
     const friend = await loginCompany(agent);
-    const wish = await createWish(booking.token, { kind: "trip", enrollmentId: booking.enrollmentId });
+    const wish = await legacyOrderWish(booking);
     await agent.post("/api/pay/for-enrollment").set(auth(friend)).send({ token: booking.payShareToken, amount: 1 }).expect(200);
     const before = seed.db.prepare("SELECT status,pay_status,pay_amount FROM enrollments WHERE id=?").get(booking.enrollmentId);
     const ledgerBefore = seed.db.prepare("SELECT * FROM payments WHERE enrollment_id=?").all(booking.enrollmentId);
     const current = await detail(wish, booking.token);
-    const closed = (await agent.post(`/api/wishes/${wish.token}/close`).set(auth(booking.token)).send({ revision: current.revision }).expect(200)).body.data;
-    assert.equal(closed.canPay, false);
+    await agent.post(`/api/wishes/${wish.token}/close`).set(auth(booking.token)).send({ revision: current.revision }).expect(409);
     assert.deepEqual(seed.db.prepare("SELECT status,pay_status,pay_amount FROM enrollments WHERE id=?").get(booking.enrollmentId), before);
     assert.deepEqual(seed.db.prepare("SELECT * FROM payments WHERE enrollment_id=?").all(booking.enrollmentId), ledgerBefore);
     const unavailable = await agent.get(`/api/wishes/${wish.token}/payment`).set(auth(friend));
@@ -424,7 +569,7 @@ describe("意思意思: free arrangements and existing trip orders", () => {
   it("refunds a linked order to the original payers through the existing cancellation flow", async () => {
     const booking = await enrollSelf();
     const friend = await loginCompany(agent);
-    const wish = await createWish(booking.token, { kind: "trip", enrollmentId: booking.enrollmentId });
+    const wish = await legacyOrderWish(booking);
     await agent.post("/api/pay/for-enrollment").set(auth(friend)).send({ token: booking.payShareToken, amount: 1 }).expect(200);
     await agent.post("/api/pay/for-enrollment").set(auth(booking.token)).send({ token: booking.payShareToken }).expect(200);
     const cancelled = await agent.post(`/api/orders/${booking.enrollmentId}/cancel`).set(auth(booking.token)).expect(200);
@@ -438,10 +583,10 @@ describe("意思意思: free arrangements and existing trip orders", () => {
     assert.ok([400, 409].includes(unavailable.status));
   });
 
-  it("rechecks the actual booking when opening payment after the invitation was created", async () => {
+  it("keeps historical order invitations read-only after a schedule changes", async () => {
     const booking = await enrollSelf();
     const friend = await loginCompany(agent);
-    const wish = await createWish(booking.token, { kind: "trip", enrollmentId: booking.enrollmentId });
+    const wish = await legacyOrderWish(booking);
     seed.db.prepare("UPDATE schedules SET start_date='2020-01-01' WHERE id=?").run(seed.individualScheduleId);
     assert.equal((await detail(wish, friend)).canPay, false);
     const past = await agent.get(`/api/wishes/${wish.token}/payment`).set(auth(friend));
@@ -500,21 +645,22 @@ describe("意思意思: free arrangements and existing trip orders", () => {
   });
 
   it("returns an existing wish only on the owner's order detail, including a closed invitation", async () => {
-    const {token:owner,enrollmentId} = await enrollSelf();
+    const booking = await enrollSelf();
+    const {token:owner,enrollmentId} = booking;
     const friend = await loginCompany(agent);
-    const wish = await createWish(owner,{kind:"trip",enrollmentId});
-    await agent.post(`/api/wishes/${wish.token}/close`).set(auth(owner)).send({revision:wish.revision}).expect(200);
+    const wish = await legacyOrderWish(booking);
+    seed.db.prepare("UPDATE wishes SET status='closed' WHERE token=?").run(wish.token);
     const detail = await agent.get(`/api/orders/${enrollmentId}`).set(auth(owner)).expect(200);
     assert.equal(detail.body.data.wishToken,wish.token);
     assert.equal(detail.body.data.canLinkWish,false);
     await agent.get(`/api/orders/${enrollmentId}`).set(auth(friend)).expect(404);
   });
 
-  it("hides the wish entry when an unpaid booking can no longer be linked", async () => {
+  it("never offers new wish links, while order payment eligibility follows its existing rules", async () => {
     const booking = await enrollSelf();
     const open = await agent.get(`/api/orders/${booking.enrollmentId}`).set(auth(booking.token)).expect(200);
     assert.equal(open.body.data.canPay, true);
-    assert.equal(open.body.data.canLinkWish, true);
+    assert.equal(open.body.data.canLinkWish, false);
     const originalDate = seed.db.prepare("SELECT start_date FROM schedules WHERE id=?").get(seed.individualScheduleId).start_date;
     const cases = [
       ["UPDATE schedules SET start_date='2020-01-01' WHERE id=?", `UPDATE schedules SET start_date='${originalDate}' WHERE id=?`],

@@ -5,7 +5,7 @@
     <section class="ed-card ed-event"><div class="ed-section-head"><span class="ed-tag">{{ t(shop) }}</span><button type="button" class="ed-link" @click="goSchedule">{{ t(activity ? '本场活动' : '本次团期') }} <span aria-hidden="true">›</span></button></div><button class="ed-event-main" type="button" @click="goSchedule"><img v-if="order.cover" :src="order.cover" alt="" @error="order.cover = ''"/><span v-else class="ed-placeholder" :data-kind="icon"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path :d="iconPaths[icon]"/></svg></span><span class="ed-event-title"><strong>{{ t(order.title) }}</strong><small>{{ t(activity ? '一场相遇，一起赴约' : '这一程，与同频的人同行') }}</small></span></button><dl class="ed-arrangement"><div><dt>{{ t(activity ? '活动时间' : '出发时间') }}</dt><dd>{{ date || t('时间待确认') }}</dd></div><div><dt>{{ t(activity ? '活动地点' : '集合地点') }}</dt><dd>{{ t(place) }}</dd></div><div v-if="!activity && order.seat_no"><dt>{{ t('座位') }}</dt><dd>{{ order.seat_no }}</dd></div></dl></section>
     <section class="ed-card ed-person"><h2>{{ t(activity ? '参与人' : '出行人') }}<small>{{ t('共1人') }}</small></h2><div class="ed-person-row"><span class="ed-person-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3"/><path d="M5 21v-3a7 7 0 0 1 14 0v3"/></svg></span><div><strong>{{ t(order.traveler_name || '出行人') }}</strong><small v-if="phone">{{ phone }}</small></div></div></section>
     <section class="ed-card ed-fees"><h2>{{ t('费用明细') }}</h2><dl><div v-for="line in prices.lines" :key="line.label"><dt>{{ t(line.label) }}</dt><dd>{{ line.value > 0 ? '¥' + line.value : t('免费') }}</dd></div><div v-if="order.paidAmount > 0 && order.canPay"><dt>{{ t('已支付') }}</dt><dd>¥{{ order.paidAmount }}</dd></div></dl><div class="ed-total"><span>{{ t(amountLabel) }}</span><strong>{{ amount > 0 ? "¥" + amount : t("免费") }}</strong></div><p v-if="order.helpers?.length" class="ed-helper">{{ t('帮忙支付') }} · {{ order.helpers.map(row => row.nickname).filter(Boolean).join('、') }}</p></section>
-    <button v-if="wishEnrollmentId || order.wishToken" type="button" class="od-wish-entry" @click="goWish"><span class="od-wish-icon" aria-hidden="true"><WishGlyph kind="other" /></span><span><strong>{{ t(order.wishToken ? '这一程的心意，收在这里' : '把这一程，写进心愿') }}</strong><small>{{ t(order.wishToken ? '查看心愿与朋友留下的心意' : '邀请朋友，为真实行程出一份心意') }}</small></span><span class="od-wish-arrow" aria-hidden="true">›</span></button>
+    <button v-if="order.wishToken" type="button" class="od-wish-entry" @click="goWish"><span class="od-wish-icon" aria-hidden="true"><WishGlyph kind="other" /></span><span><strong>{{ t('这一程的心意，收在这里') }}</strong><small>{{ t('查看心愿与朋友留下的心意') }}</small></span><span class="od-wish-arrow" aria-hidden="true">›</span></button>
     <section class="ed-card ed-info"><h2>{{ t('订单信息') }}</h2><dl><div><dt>{{ t('订单编号') }}</dt><dd class="ed-order-no"><span>{{ no }}</span><button type="button" @click="copyNo">{{ t('复制') }}</button></dd></div><div v-if="placed"><dt>{{ t('下单时间') }}</dt><dd>{{ placed }}</dd></div><div><dt>{{ t('支付方式') }}</dt><dd>{{ t(payMethod) }}</dd></div></dl></section>
     <section v-if="reviewOpen" class="ed-card ed-review"><h2>{{ t('记录这次同行') }}</h2><div class="ed-stars"><button v-for="n in 5" :key="n" type="button" :class="{on:form.rating >= n}" :aria-label="String(n)" @click="form.rating = n">★</button></div><textarea v-model="form.content" rows="3" :placeholder="t('这次出行怎么样（选填）')"/><button class="ed-button primary" type="button" :disabled="submitting" @click="submitReview">{{ t(submitting ? '提交中…' : '提交评价') }}</button></section>
     <p v-if="!hasActions && !reviewOpen" class="ed-record-note">{{ t('报名记录已为你保存') }}</p>
@@ -51,6 +51,7 @@ const iconPaths = {
  cards:"M16 10 9 9a3 3 0 0 0-3 3l-2 18a3 3 0 0 0 3 3l9 1M18 6l15 3a3 3 0 0 1 2 4l-4 20a3 3 0 0 1-4 2l-15-3a3 3 0 0 1-2-4l4-20a3 3 0 0 1 4-2Zm5 10-5 5 3 6 5-5-3-6Z",
  run:"M26 5a3 3 0 1 1 0 6 3 3 0 0 1 0-6ZM8 17l7-5 9 3 4 6 7 1M23 15l-6 10 8 4 3 8M18 24l-7 10H4",
  movie:"M5 12h30v23H5V12ZM5 12l-1-7 29-3 2 8M12 4l5 7m6-8 5 7M18 18l9 5-9 6v-11Z",
+ citywalk:"m4 10 10-5 12 5 10-5v25l-10 5-12-5-10 5V10Zm10-5v25m12-20v25",
  club:"M16 5a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm14 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8ZM5 34v-7a10 10 0 0 1 20 0v7m3-12a7 7 0 0 1 8 7v5",
 };
 const date = computed(() => [order.value?.start_date || order.value?.startDate || "",order.value?.meetup_time || order.value?.meetupTime || ""].filter(Boolean).join(" "));
@@ -70,13 +71,6 @@ const place = computed(() => order.value?.meetup_point || order.value?.city || o
 const canReview = computed(() => isReviewTrip(order.value));
 const again = computed(() => canReorder(order.value));
 const hasActions = computed(() => order.value && (order.value.canCancel || order.value.canPay || (canReview.value && !reviewOpen.value) || (order.value.canAfter && order.value.completed) || again.value));
-const wishEnrollmentId = computed(() => {
-  const item = order.value;
-  if (item?.canLinkWish !== true) return 0;
-  // GET /orders/:id is built from enrollments, so its own id is an enrollment id.
-  const id = Number(item.enrollmentId ?? item.enrollment_id ?? item.id);
-  return Number.isSafeInteger(id) && id > 0 ? id : 0;
-});
 
 let requestVersion = 0;
 onBeforeUnmount(() => { requestVersion += 1; });
@@ -127,8 +121,7 @@ function goPay() {
   if (order.value?.payShareToken) router.push("/m/pay/" + order.value.payShareToken);
 }
 function goWish() {
-  if (order.value?.wishToken) { router.push("/m/wishes/" + encodeURIComponent(order.value.wishToken)); return; }
-  if (wishEnrollmentId.value) router.push({ path: "/m/wishes/new", query: { kind: "trip", enrollmentId: String(wishEnrollmentId.value) } });
+  if (order.value?.wishToken) router.push("/m/wishes/" + encodeURIComponent(order.value.wishToken));
 }
 function goOtherDates() { if (canReorder(order.value)) router.push("/m/route/" + order.value.route_id); }
 function goSchedule() {

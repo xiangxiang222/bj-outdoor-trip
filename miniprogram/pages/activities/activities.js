@@ -1,5 +1,5 @@
 const { request } = require("../../utils/request");
-const { KINDS, activityRows, activityFacts, kindOf } = require("../../utils/activity-kind");
+const { KINDS, activityRows, activityFacts, dateOf, kindOf } = require("../../utils/activity-kind");
 const { coverOf, hostName } = require("../../utils/feed-card");
 const { absMedia } = require("../../utils/media");
 const { isDark } = require("../../utils/appearance");
@@ -7,16 +7,29 @@ const { translate } = require("../../utils/locale");
 
 const SORTS = ["soon", "filling", "new"];
 const SORT_LABELS = ["即将开始", "快满员", "最新发布"];
-const TIMES = [{ key: "", label: "不限日期" }, { key: "today", label: "今天" }, { key: "weekend", label: "周末" }, { key: "week", label: "本周" }];
-const ART = { "掼蛋": "cards", "跑步": "run", "电影": "movie", "招募": "club" };
+const BUDGETS = [
+  { label: "不限预算", max: null },
+  { label: "只看免费", max: 0 },
+  { label: "30 元以内", max: 30 },
+  { label: "50 元以内", max: 50 },
+  { label: "100 元以内", max: 100 },
+];
+const TIMES = [
+  { key: "", label: "不限日期" },
+  { key: "today", label: "今天" },
+  { key: "evening", label: "工作日晚间" },
+  { key: "weekend", label: "本周末" },
+  { key: "week", label: "本周" },
+];
 
 Page({
   data: {
-    rows: [], list: [], kinds: KINDS.map((item) => ({ ...item, art: ART[item.key] })), kind: "", selectedKind: null,
+    rows: [], list: [], kinds: [{ key: "", label: "全部类型", icon: "compass" }].concat(KINDS.map(({ key, label, icon }) => ({ key, label, icon }))), kind: "", selectedKind: null,
     query: "", time: "", times: TIMES, city: "", cities: ["全部城区"], cityPickerLabels: ["全部城区"], cityIndex: 0,
     sort: "soon", sortIndex: 0, sortLabels: SORT_LABELS, sortPickerLabels: SORT_LABELS, sortText: SORT_LABELS[0],
-    freeOnly: false, availableOnly: false, hasFilters: false, hasRefinements: false,
-    loading: true, loadError: false, dark: false, activeCount: 0,
+    budgetIndex: 0, budgetPickerLabels: BUDGETS.map((option) => option.label),
+    availableOnly: false, hasFilters: false, hasRefinements: false,
+    loading: true, loadError: false, dark: false, filterOpen: false, extraCount: 0, activeCount: 0,
   },
   onLoad(options) {
     let key = String((options && options.kind) || "");
@@ -46,7 +59,7 @@ Page({
         const cities = ["全部城区"].concat([...new Set(all.map((row) => String(row.city || "").trim()).filter(Boolean))]);
         // Keep an existing selected district visible when a refreshed list has no matches there.
         if (this.data.city && !cities.includes(this.data.city)) cities.push(this.data.city);
-        this.setData({ rows, cities, cityIndex: Math.max(0, cities.indexOf(this.data.city)), loading: false });
+        this.setData({ rows, cities, activeCount: all.length, cityIndex: Math.max(0, cities.indexOf(this.data.city)), loading: false });
         this.apply();
       })
       .catch(() => {
@@ -57,22 +70,43 @@ Page({
   },
   retry() { return this.load(); },
   apply() {
-    const { rows, kind, query, sort, city, time, freeOnly, availableOnly } = this.data;
+    const { rows, kind, query, sort, city, time, budgetIndex, availableOnly } = this.data;
+    const budgetMax = BUDGETS[budgetIndex].max;
     const app = getApp();
     const baseUrl = app && app.globalData && app.globalData.baseUrl;
-    const list = activityRows(rows, { kind, query, sort, city, time, freeOnly, availableOnly }).map((row) => {
+    const list = activityRows(rows, { kind, query, sort, city, time, budgetMax, availableOnly }).map((row) => {
       const definition = kindOf(row);
-      return { ...row, facts: activityFacts(row), cover: absMedia(coverOf(row), baseUrl), host: hostName(row), kindLabel: definition ? definition.label : "同城活动", art: definition ? ART[definition.key] : "club" };
+      const facts = activityFacts(row);
+      const date = dateOf(row.startDate || row.start_date);
+      return {
+        id: row.id,
+        title: (row.route && row.route.title) || row.title,
+        private: row.private,
+        place: [row.city, facts.place !== row.city && facts.place].filter(Boolean).join(" · "),
+        dateLabel: this.data.lang === "en" ? [translate(date.month, "en"), date.day, translate(date.weekday, "en")].join(" ") : facts.dateLabel,
+        cover: absMedia(coverOf(row), baseUrl),
+        host: hostName(row),
+        kindIcon: definition ? definition.icon : "compass",
+        kindLabel: definition ? definition.label : "同城活动",
+        facts,
+      };
     });
     const selectedKind = KINDS.find((item) => item.key === kind) || null;
-    const hasRefinements = !!(String(query).trim() || city || time || freeOnly || availableOnly || sort !== "soon");
-    this.setData({ list, selectedKind, activeCount: activityRows(rows).length, hasRefinements, hasFilters: !!kind || hasRefinements, sortText: SORT_LABELS[SORTS.indexOf(sort)] || SORT_LABELS[0], cityPickerLabels: this.data.cities.map((label) => translate(label, this.data.lang)), sortPickerLabels: SORT_LABELS.map((label) => translate(label, this.data.lang)) });
+    const hasRefinements = !!(String(query).trim() || city || time || budgetIndex || availableOnly || sort !== "soon");
+    this.setData({
+      list, selectedKind, hasRefinements, hasFilters: !!kind || hasRefinements,
+      extraCount: Number(!!city) + Number(budgetIndex > 0) + Number(availableOnly),
+      sortText: SORT_LABELS[SORTS.indexOf(sort)] || SORT_LABELS[0],
+      cityPickerLabels: this.data.cities.map((label) => translate(label, this.data.lang)),
+      budgetPickerLabels: BUDGETS.map((option) => translate(option.label, this.data.lang)),
+      sortPickerLabels: SORT_LABELS.map((label) => translate(label, this.data.lang)),
+    });
   },
   onQuery(event) { this.setData({ query: event.detail.value || "" }); this.apply(); },
   clearQuery() { this.setData({ query: "" }); this.apply(); },
   setKind(event) {
     const key = event.currentTarget.dataset.key;
-    if (!KINDS.some((item) => item.key === key)) return;
+    if (key !== "" && !KINDS.some((item) => item.key === key)) return;
     this.setData({ kind: this.data.kind === key ? "" : key });
     this.apply();
   },
@@ -91,16 +125,24 @@ Page({
     if (!SORTS[index]) return;
     this.setData({ sort: SORTS[index], sortIndex: index }); this.apply();
   },
-  toggleFree() { this.setData({ freeOnly: !this.data.freeOnly }); this.apply(); },
+  setBudget(event) {
+    const index = Number(event.detail.value);
+    if (!Number.isInteger(index) || !BUDGETS[index]) return;
+    this.setData({ budgetIndex: index }); this.apply();
+  },
   toggleAvailable() { this.setData({ availableOnly: !this.data.availableOnly }); this.apply(); },
+  toggleFilters() { this.setData({ filterOpen: !this.data.filterOpen }); },
   clearFilters() {
-    this.setData({ query: "", city: "", cityIndex: 0, time: "", freeOnly: false, availableOnly: false, sort: "soon", sortIndex: 0 });
+    this.setData({ query: "", city: "", cityIndex: 0, time: "", budgetIndex: 0, availableOnly: false, sort: "soon", sortIndex: 0 });
     this.apply();
   },
   showAll() { this.setData({ kind: "" }); this.clearFilters(); },
   imageError(event) {
-    const index = Number(event.currentTarget.dataset.index);
-    if (this.data.list[index]) this.setData({ ["list[" + index + "].cover"]: "" });
+    const { index, id, cover } = event.currentTarget.dataset;
+    const row = this.data.list[index];
+    if (row && String(row.id) === String(id) && row.cover === cover) {
+      this.setData({ ["list[" + index + "].cover"]: "" });
+    }
   },
   go(event) {
     const id = Number(event.currentTarget.dataset.id);

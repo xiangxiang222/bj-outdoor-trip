@@ -21,7 +21,8 @@ describe("activity contact and one-off route boundaries", () => {
 
   it("saves a real uploaded group image for every activity kind and keeps it out of public feed", async () => {
     const qr = await upload();
-    for (const activityKind of ["掼蛋", "跑步", "电影", "招募"]) {
+    const kinds = ["掼蛋", "跑步", "电影", "招募", "城市漫步"];
+    for (const activityKind of kinds) {
       const created = await publish({ activityKind, title: activityKind + "同城活动", consultGroup: "入群请备注报名姓名", consultGroupQrImage: qr }).expect(200);
       const id = created.body.data.id;
       const saved = seed.db.prepare("SELECT * FROM schedules WHERE id=?").get(id);
@@ -35,8 +36,28 @@ describe("activity contact and one-off route boundaries", () => {
       seed.db.prepare("UPDATE schedules SET review_status='approved' WHERE id=?").run(id);
     }
     const feed = await agent.get("/api/schedules?channel=activity").expect(200);
-    assert.equal(feed.body.data.length, 4);
+    assert.equal(feed.body.data.length, kinds.length);
     assert.ok(feed.body.data.every((row) => row.consultGroup === "" && !row.consultGroupQrImage && !row.consultGroupQr));
+  });
+
+  it("publishes, discovers and enrolls in a city walk with its own route and duration", async () => {
+    const description = "【活动信息】\n漫步路线：什刹海至鼓楼\n步行距离：3 公里\n预计时长：90 分钟\n\n中途留时间拍照。";
+    const created = await publish({ activityKind: "城市漫步", title: "在老电影取景地集合", description }).expect(200);
+    const { id } = created.body.data;
+    const detail = await agent.get("/api/schedules/" + id).set(auth(token())).expect(200);
+    assert.equal(detail.body.data.route.category, "城市漫步");
+    assert.equal(detail.body.data.route.description, description);
+    assert.equal(detail.body.data.reviewStatus, "pending");
+    assert.match(detail.body.data.route.cover, /activities\/city.png$/);
+
+    seed.db.prepare("UPDATE schedules SET review_status='approved' WHERE id=?").run(id);
+    const feed = await agent.get("/api/schedules?channel=activity").expect(200);
+    assert.ok(feed.body.data.some((row) => row.id === id && row.route.category === "城市漫步"));
+    const attendee = auth(token(seed.companyUserId));
+    const joined = await agent.post("/api/enroll").set(attendee).send({ scheduleId: id, travelerName: "参与者", travelerPhone: "13900139000" }).expect(200);
+    assert.equal(joined.body.data.status, "joined");
+    const orders = await agent.get("/api/orders").set(attendee).expect(200);
+    assert.equal(orders.body.data[0].activityKind, "城市漫步");
   });
 
   it("reveals the group only to its host or confirmed paid participant, including completed records", async () => {

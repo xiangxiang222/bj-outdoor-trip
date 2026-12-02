@@ -216,12 +216,12 @@ async function run() {
   const insertPay = db.prepare(`INSERT INTO payments (enrollment_id,user_id,schedule_id,amount,channel,status,trade_no,remark) VALUES (?,?,?,?,?,?,?,?)`);
   const insertPt = db.prepare("INSERT INTO points_ledger (user_id,delta,balance,reason,ref_type,ref_id) VALUES (?,?,?,?,?,?)");
 
-  function enrollSome(scheduleId, count, companyPending) {
+  function enrollSome(scheduleId, count, companyPending, activityFee) {
     const slice = users.slice(0, count);
     slice.forEach((u, idx) => {
       const parsed = parseIdCard(u.id_card);
       const payStatus = companyPending ? "company_pending" : "paid";
-      const amount = companyPending ? 0 : 179 - (idx > 15 ? 20 : 0);
+      const amount = activityFee ?? (companyPending ? 0 : 179 - (idx > 15 ? 20 : 0));
       const info = insertEn.run(
         scheduleId,
         u.id,
@@ -235,11 +235,11 @@ async function run() {
         payStatus,
         amount,
         0,
-        companyPending ? "" : "wechat",
+        amount > 0 ? "wechat" : "",
         "chain",
         "joined"
       );
-      if (!companyPending) {
+      if (amount > 0) {
         insertPay.run(
           Number(info.lastInsertRowid),
           u.id,
@@ -262,11 +262,14 @@ async function run() {
   enrollSome(schIds[4], 12, true);
   enrollSome(schIds[5], 16, false);
 
+  const untilWeekend = (6 - dayjs().day() + 7) % 7 || 7;
   const activitySeed = [
-    { code: "A01", title: "周五夜掼蛋局", subtitle: "三缺一，来就能上桌", category: "掼蛋", region: "朝阳", meetup_point: "三里屯太古里南区", meetup_time: "19:30", daysFromNow: 1, notes: "自带零食，茶位 AA", enroll: 3 },
+    { code: "A01", title: "三里屯新手掼蛋局", subtitle: "三缺一，来就能上桌", category: "掼蛋", region: "朝阳", meetup_point: "三里屯太古里南区", meetup_time: "19:30", daysFromNow: 1, fee: 28, feeInclude: "含茶位，可自带零食", notes: "含茶位，可自带零食", enroll: 3 },
     { code: "A02", title: "朝阳公园夜跑 5 公里", subtitle: "轻松配速，跑完喝水", category: "跑步", region: "朝阳", meetup_point: "朝阳公园南门", meetup_time: "19:00", daysFromNow: 2, notes: "配速 6:30 左右", enroll: 5 },
-    { code: "A03", title: "周末电影场", subtitle: "看完附近吃碗面", category: "电影", region: "海淀", meetup_point: "五道口购物中心", meetup_time: "14:00", daysFromNow: 8, notes: "场次以群里确认为准", enroll: 2 },
+    { code: "A03", title: "周末电影场", subtitle: "看完附近吃碗面", category: "电影", region: "海淀", meetup_point: "五道口购物中心", meetup_time: "14:00", daysFromNow: untilWeekend, fee: 45, feeInclude: "含本场电影票", notes: "由发起人统一购票，集合后入场", enroll: 2 },
     { code: "A04", title: "高校跑团招募领队", subtitle: "这学期带两次晨跑", category: "招募", region: "海淀", meetup_point: "北京大学东南门", meetup_time: "10:00", daysFromNow: 12, notes: "学生组织公开招募", enroll: 4 },
+    { code: "A05", title: "什刹海湖畔漫步", subtitle: "从湖边走进胡同，到鼓楼散场", category: "城市漫步", region: "西城", distanceKm: 3, feeInclude: "免费参加", meetup_point: "什刹海地铁站 A2 口", meetup_time: "16:00", daysFromNow: 3, notes: "慢走拍照，穿舒适的鞋即可", enroll: 2,
+      description: "【活动信息】\n漫步路线：什刹海地铁站—银锭桥—鼓楼\n步行距离：约 3 公里，含湖边支线\n预计时长：约 90 分钟\n沿途停留：银锭桥拍照休息\n\n沿前海慢走，转进胡同，最后在鼓楼附近解散。" },
   ];
   for (const a of activitySeed) {
     const info = insertRoute.run({
@@ -274,7 +277,7 @@ async function run() {
       title: a.title,
       subtitle: a.subtitle,
       days: 1,
-      distance_km: 0,
+      distance_km: a.distanceKm || 0,
       difficulty: "休闲",
       category: a.category,
       region: a.region,
@@ -283,10 +286,10 @@ async function run() {
       cover: "",
       gallery_json: "[]",
       min_group_size: 4,
-      description: a.subtitle,
+      description: a.description || a.subtitle,
       highlights_json: JSON.stringify([a.notes]),
       itinerary_json: "[]",
-      fee_include: "场地 AA",
+      fee_include: a.feeInclude || "免费参加",
       fee_exclude: "个人消费",
       equipment: "",
       notices: a.notes,
@@ -294,7 +297,8 @@ async function run() {
       status: "on",
     });
     const rid = Number(info.lastInsertRowid);
-    insertTier.run(rid, 4, null, 0, 0);
+    const fee = a.fee || 0;
+    insertTier.run(rid, 4, null, fee, fee);
     insertRb.run(rid, "coaster10");
     const when = upcoming(a.daysFromNow, 1);
     const sch = insertSch.run({
@@ -325,13 +329,13 @@ async function run() {
     });
     const sid = Number(sch.lastInsertRowid);
     db.prepare("UPDATE schedules SET offer_type=?, offer_price=?, city=?, channel=?, review_status='approved' WHERE id=?").run(
-      "free",
-      0,
+      fee > 0 ? "full" : "free",
+      fee,
       a.region,
       "activity",
       sid
     );
-    enrollSome(sid, a.enroll, false);
+    enrollSome(sid, a.enroll, false, fee);
   }
 
   db.prepare("INSERT INTO settings (key,value) VALUES (?,?)").run("site_name", "同行者众");

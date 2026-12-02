@@ -188,6 +188,7 @@ Page({
         }));
       }
       const isActivity = s.channel === "activity";
+      const activityInfo = isActivity ? activityDetails(s) : [];
       const q = s.quote || {};
       const isFree = Number(q.price || 0) === 0 && Number(q.originPrice || 0) === 0;
       const remainSeats = Math.max(0, Number(s.maxSeats || 0) - Number(s.enrolled || 0));
@@ -215,8 +216,8 @@ Page({
         canDissolve: canDissolveSchedule(s),
         activityGroupQr: uploadedGroupQr(s.consultGroupQr),
         activityGroupQrError: false,
-        activityInfo: isActivity ? activityDetails(s) : [],
-        activityHighlights: isActivity ? activityDetails(s).slice(0, 2) : [],
+        activityInfo,
+        activityHighlights: activityInfo.slice(0, 2),
         activityKind: isActivity ? kindOf(s) : null,
         activityHint: presentation ? presentation.hint : "",
         activityClosed: presentation ? presentation.closed : false,

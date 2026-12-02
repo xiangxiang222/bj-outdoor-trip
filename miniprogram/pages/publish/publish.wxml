@@ -17,6 +17,7 @@
           <block wx:if="{{item.slug=='cards'}}"><view class="pub-art-card back"></view><view class="pub-art-card front"><view class="pub-art-diamond"></view></view></block>
           <block wx:elif="{{item.slug=='run'}}"><view class="pub-art-head"></view><view class="pub-art-body"></view><view class="pub-art-arm"></view><view class="pub-art-leg first"></view><view class="pub-art-leg second"></view><view class="pub-art-speed"></view></block>
           <block wx:elif="{{item.slug=='movie'}}"><view class="pub-art-film"><view class="pub-art-film-hole"></view><view class="pub-art-play"></view></view></block>
+          <block wx:elif="{{item.slug=='citywalk'}}"><view class="pub-map-fold"></view><view class="pub-map-fold"></view><view class="pub-map-fold"></view></block>
           <block wx:else><view class="pub-art-person one"></view><view class="pub-art-person two"></view><view class="pub-art-shoulder one"></view><view class="pub-art-shoulder two"></view><view class="pub-art-star"></view></block>
         </view>
         <view>{{tr.t(item.label, lang)}}</view>

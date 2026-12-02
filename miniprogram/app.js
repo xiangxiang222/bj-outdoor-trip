@@ -93,7 +93,7 @@ const locale = require("./utils/locale");
 const NAV_TITLES = {
   "pages/wishes/wishes": "意思意思",
   "pages/index/index": "同行者众",
-  "pages/activities/activities": "同城局",
+  "pages/activities/activities": "同城活动",
   "pages/orders/orders": "行程",
   "pages/mine/mine": "我的",
   "pages/official/official": "客服与规则",
