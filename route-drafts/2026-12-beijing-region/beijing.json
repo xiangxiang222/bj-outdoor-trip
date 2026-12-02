@@ -1,0 +1,188 @@
+[
+  {
+    "slug": "tongzhou-grand-canal-and-city-library",
+    "title": "通州运河一日：看漕运，在城市图书馆读北京",
+    "region": "北京市 / 通州区",
+    "category": "人文",
+    "days": 1,
+    "subtitle": "上午跟着粮船读北京城，下午到同一片文化建筑群里找一本北京地方文献。",
+    "tags": [
+      "博物馆",
+      "城市漫步",
+      "公共交通",
+      "阅读"
+    ],
+    "stops": [
+      {
+        "name": "北京大运河博物馆",
+        "location": "通州区绿心路1号院5号楼，主楼二层三至六号展厅。",
+        "visit": "从基本陈列「京华通惠 运河永济」入手，沿展线追踪粮食、船只与城的关系。留出约两小时，中午到共享大厅休息。",
+        "access": "地铁6号线北运河西站B口出，在地铁北运河西站南公交站换317路，到上码头路站下车。"
+      },
+      {
+        "name": "北京城市图书馆非遗文献馆",
+        "location": "北京城市副中心三大文化设施片区，图书馆一层东南侧。",
+        "visit": "先找非遗或北京地方文献，再选一册坐下细读。活动及特别阅览空间另有规则，普通阅览可以作为当天的主线。",
+        "access": "从博物馆出馆后按三大文化设施步行导向前往图书馆；返程到上码头路北站乘317路，留意站牌行驶方向。"
+      }
+    ],
+    "itinerary": [
+      {
+        "period": "上午",
+        "detail": "建议10:00后抵达博物馆。优先看基本陈列，把喜欢的船模、货物或水工器具记下来。"
+      },
+      {
+        "period": "中午",
+        "detail": "在共享大厅休息、用餐后走到城市图书馆；过路口走人行道，不沿车库坡道抄近路。"
+      },
+      {
+        "period": "下午",
+        "detail": "在非遗文献馆寻找与上午见闻相呼应的地方资料，约16:00结束。分开阅读时先约好一层集合处。"
+      }
+    ],
+    "transport": "去程按博物馆指引到317路上码头路站，返程可从图书馆侧的上码头路北站离开。两站名称相近，到站前核对地图和行驶方向。",
+    "admission": "博物馆基本陈列免费，凭有效身份证件入馆；图书馆行程为公共阅览。收费特展、单独预约的体验项目、交通与餐饮均不计入此自助游览安排。",
+    "booking": "按馆方首页参观须知，博物馆普通观众免预约，需持有效身份证件核验、安检。图书馆特殊阅览空间与活动按各自规则办理，出发前查看两馆当天公告。",
+    "season": "全年室内路线，优先选周二至周日。博物馆通常10:00–20:00，19:00停止入馆，常规周一闭馆；图书馆主要阅览区通常周二至周日10:00–20:00。暑期及节假日可能调整，以两馆最新公告为准。",
+    "safety": "两馆之间有室外步行，雨雪天留意广场湿滑。博物馆要求14周岁及以下儿童由成人陪同，成人和儿童均需携带有效身份证件；阅览区请把手机调为静音。",
+    "sources": [
+      {
+        "title": "北京大运河博物馆：开放时间与入馆须知",
+        "url": "https://www.canalmuseum.org.cn/index.html",
+        "asOf": "2026-12-02"
+      },
+      {
+        "title": "北京大运河博物馆：基本陈列与展厅位置",
+        "url": "https://www.canalmuseum.org.cn/fractal/basic_display.html",
+        "asOf": "2026-12-02"
+      },
+      {
+        "title": "北京大运河博物馆：交通路线",
+        "url": "https://www.canalmuseum.org.cn/guide.html#jtlx",
+        "asOf": "2026-12-02"
+      },
+      {
+        "title": "北京大运河博物馆：馆址与空间",
+        "url": "https://www.canalmuseum.org.cn/aboutUs.html#lxwm",
+        "asOf": "2026-12-02"
+      },
+      {
+        "title": "北京城市图书馆：非遗文献馆、开放时间及公告",
+        "url": "https://bjlib.clcn.net.cn/",
+        "asOf": "2026-12-02"
+      },
+      {
+        "title": "北京城市图书馆：交通导引",
+        "url": "https://bjlib.clcn.net.cn/page/default/guide",
+        "asOf": "2026-12-02"
+      },
+      {
+        "title": "北京市政府：三大文化设施步行游览线路",
+        "url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202606/t20260611_4696587.html",
+        "asOf": "2026-12-02"
+      },
+      {
+        "title": "北京市政府转载馆方开放说明：免费参观服务",
+        "url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202312/t20231224_3508782.html",
+        "asOf": "2026-12-02"
+      }
+    ],
+    "image": {
+      "path": "photos/tongzhou-grand-canal-and-city-library.jpg",
+      "title": "The Grand Canal Museum of Beijing",
+      "author": "E2568",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Grand_Canal_Museum_of_Beijing.jpg",
+      "changes": "使用原比例的 960 像素宽 JPEG 缩略图，未裁切、未调色。"
+    }
+  },
+  {
+    "slug": "haidian-national-botanical-garden",
+    "title": "国家植物园南北园：两座温室里的植物课",
+    "region": "北京市 / 海淀区",
+    "category": "自然",
+    "days": 1,
+    "subtitle": "从北园雨林走到南园食虫植物室，一趟西郊线换两种观察植物的方式。",
+    "tags": [
+      "自然观察",
+      "植物园",
+      "科普",
+      "公共交通"
+    ],
+    "stops": [
+      {
+        "name": "北园热带展览温室",
+        "location": "北京市海淀区香山卧佛寺路，国家植物园北园中轴路西侧。",
+        "visit": "先在室外看西山与园林，再进温室看大型热带植物。对比雨林与干旱环境里叶片的大小、形状，留约一小时。",
+        "access": "地铁10号线巴沟站A口换西郊线，在国家植物园站下；按指引进北园，沿园内步道到温室。"
+      },
+      {
+        "name": "南园热带亚热带植物展览温室",
+        "location": "国家植物园南园。",
+        "visit": "在棕榈室、食虫植物室选两间细看；给同伴留一个问题：植物是用哪部分捕虫的？参观按当天开放的展室调整。",
+        "access": "离开北园后按园方导向步行至南园入口，保留同日入园凭证，两园分别验票。"
+      }
+    ],
+    "itinerary": [
+      {
+        "period": "上午",
+        "detail": "建议09:00前后到达。先走北园露天地段，再看展览温室；把当日开放情况和参观用票在入口一次问清。"
+      },
+      {
+        "period": "中午",
+        "detail": "从北园转往南园。核对票种再出园，给午休、过街和再次验票留出一小时。"
+      },
+      {
+        "period": "下午",
+        "detail": "建议14:00左右进入南园温室，观察阴生植物与食虫植物；约16:00前结束观展，沿指示牌返回西郊线。"
+      }
+    ],
+    "transport": "国家植物园站位于地铁西郊线，10号线可在巴沟站换乘。两园之间须步行换入口；需要减少步行时，只安排一个园和一座温室。",
+    "admission": "官方区分「国家植物园门票」「国家植物园北园门票」及北园展览温室等园中园票。两园票可当日分别入南、北园一次，仅北园票不含南园；北园温室单独核对票种。以购票页当日标价和优惠条件为准。",
+    "booking": "通过国家植物园官网「导览服务→票务服务→景点购票」查看官方入口及票种；携带本人有效证件，使用优惠票时带相应证明。不要把北园门票当作含两座温室的通票。",
+    "season": "适合周二至周日。11月16日至次年3月15日，北园温室8:30开、16:30停止入内，南园温室8:30开、17:00停止入内。两园温室周一通常闭馆（法定节假日除外），最新公告优先；室外花期随天气变化。",
+    "safety": "温室湿滑，沿参观步道行走，拍照时避让他人。不触碰展品、不采摘花木，园区禁止明火、烧烤和下湖滑冰。",
+    "sources": [
+      {
+        "title": "国家植物园：地址、公共交通和分季开放时间",
+        "url": "https://www.chnbg.cn/",
+        "asOf": "2026-12-02"
+      },
+      {
+        "title": "国家植物园：导览、购票入口与游览须知",
+        "url": "https://www.chnbg.cn/navigation_service.html",
+        "asOf": "2026-12-02"
+      },
+      {
+        "title": "国家植物园：票种及分园入园规则",
+        "url": "https://www.chnbg.cn/detail/288.html",
+        "asOf": "2026-12-02"
+      },
+      {
+        "title": "北京市公园管理中心：2026年9月恢复温室周一闭馆",
+        "url": "https://gygl.beijing.gov.cn/xxgk/xxgk_tzgg/202609/t20260902_4847223.html",
+        "asOf": "2026-12-02"
+      },
+      {
+        "title": "国家植物园：北园展览温室",
+        "url": "https://www.chnbg.cn/gardens_detail/469.html",
+        "asOf": "2026-12-02"
+      },
+      {
+        "title": "国家植物园：南园热带亚热带植物展览温室",
+        "url": "https://www.chnbg.cn/gardens_detail/442.html",
+        "asOf": "2026-12-02"
+      }
+    ],
+    "image": {
+      "path": "photos/haidian-national-botanical-garden.jpg",
+      "title": "A lake in Beijing Botanical Garden6",
+      "author": "Huangdan2060",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_lake_in_Beijing_Botanical_Garden6.jpg",
+      "changes": "使用原比例的 960 像素宽 JPEG 缩略图，未裁切、未调色。"
+    }
+  }
+]

@@ -94,13 +94,13 @@ function shapeRoute(raw) {
   if ((r.itinerary || []).length) jumps.push({ id: "sec-itin", label: "行程" });
   if (r.feeInclude || r.feeExclude || r.notices) jumps.push({ id: "sec-fee", label: "费用" });
   if (extraPhotos.length) jumps.push({ id: "sec-photos", label: "相册" });
-  if (r.title) jumps.push({ id: "sec-go", label: "排期" });
+  if (r.title && (!r.selfGuided || next)) jumps.push({ id: "sec-go", label: "排期" });
   r.jumps = jumps.length > 1 ? jumps : [];
   return r;
 }
 
 Page({
-  data: { r: {}, fromPrice: 0, id: "", err: "", reviews: { list: [], count: 0, avg: 0 }, reviewsReady: false, faqs: [] },
+  data: { r: {}, id: "", err: "", reviews: { list: [], count: 0, avg: 0 }, reviewsReady: false, faqs: [] },
   onLoad(q) {
     this.setData({ id: q.id, r: {}, err: "" });
     wx.showShareMenu({ withShareTicket: true, menus: ["shareAppMessage", "shareTimeline"] });
@@ -112,11 +112,10 @@ Page({
       const r = shapeRoute(res.data || {});
       this.setData({
         r,
-        fromPrice: ((r.priceTiers && r.priceTiers[0]) || {}).price || 0,
         err: "",
       });
       this.loadReviews();
-      this.loadFaqs();
+      if (!r.selfGuided) this.loadFaqs();
     } catch (err) {
       this.setData({ r: {}, err: (err && err.message) || "线路不存在" });
     }

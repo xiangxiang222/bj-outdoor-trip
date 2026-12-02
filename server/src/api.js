@@ -360,6 +360,7 @@ function openidOf(userId) {
 
 function mapRoute(row, req, extra) {
   const r = toRoute(row, extra);
+  r.selfGuided = String(row.source_key || "").startsWith("field-guide:");
   r.cover = attachAssetHost(req, resolveStoredMedia(r.cover, { code: r.code }));
   const seen = new Set();
   const gallery = (r.gallery || [])
@@ -383,7 +384,7 @@ function mapRoute(row, req, extra) {
     ...it,
     photo: it.photo ? attachAssetHost(req, resolveStoredMedia(it.photo, { code: r.code })) || "" : "",
   }));
-  r.refundPolicy = refundPolicyView(row);
+  r.refundPolicy = r.selfGuided ? null : refundPolicyView(row);
   return r;
 }
 
@@ -400,6 +401,7 @@ function mapRouteSummary(row, req, extra) {
   return {
     id: r.id,
     code: r.code,
+    selfGuided: r.selfGuided,
     title: r.title,
     subtitle: r.subtitle,
     days: r.days,
@@ -1615,8 +1617,8 @@ router.get("/routes", (req, res) => {
       const playTags = listPlayTags().filter((t) => names.has(t.name)).map((t) => mapPlayTag(t, req));
       return mapRouteSummary(row, req, {
         fromPrice: tiers[0]?.price,
-        memberFromPrice: liveMemberPrice(tiers[0]?.price),
-        studentFromPrice: liveStudentPrice(tiers[0]?.price),
+        memberFromPrice: tiers.length ? liveMemberPrice(tiers[0].price) : undefined,
+        studentFromPrice: tiers.length ? liveStudentPrice(tiers[0].price) : undefined,
         priceTiers: tiers.map((t) => ({ minPeople: t.min_people, price: t.price, memberPrice: liveMemberPrice(t.price), studentPrice: liveStudentPrice(t.price) })),
         upcoming: schedules,
         playTags,

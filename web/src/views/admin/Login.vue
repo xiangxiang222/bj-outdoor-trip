@@ -1,7 +1,7 @@
 <template>
   <div class="admin-login ops-login">
     <section class="ops-login-visual">
-      <router-link to="/m" class="ops-side-brand"><span class="ops-brand-image"><img src="/brand/mark.png" alt="" /></span><span><strong>同行者众</strong><small>在山野，遇见爱</small></span></router-link>
+      <router-link to="/m" class="ops-side-brand"><span class="ops-brand-image"><img src="/brand/companion-mark.svg" alt="" /></span><span><strong>同行者众</strong><small>在山野，遇见爱</small></span></router-link>
       <div><span class="ops-eyebrow">A BETTER JOURNEY, TOGETHER</span><h1>把美好的旅程<br />交给专业的你。</h1><p>线路、发团、服务与经营<br />让每一次同行，都被认真对待。</p></div>
     </section>
     <div class="ops-login-form-wrap">

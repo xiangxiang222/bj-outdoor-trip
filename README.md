@@ -77,7 +77,7 @@ npm run dev
 
 ## 品牌
 
-产品标识用原来的 `web/public/brand/logo.jpg`（紫红徒步人 + 山丘）。顶栏夜色紫红渐变只改配色，不改 logo。产品文案只用「同行者众」和「在山野，遇见爱」。favicon 为 `/brand/logo.jpg`。
+产品采用「并肩」标志。紫红双折形用于小程序首页和网页顶栏，客服页使用「同行者众」横版组合。微信账号头像可下载 [1024px 方形 PNG](web/public/brand/avatar.png)，横版矢量原稿见 [品牌标志](web/public/brand/companion-logo.svg)。
 
 ## 第一阶段功能
 

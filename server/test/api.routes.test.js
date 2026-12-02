@@ -49,6 +49,23 @@ describe("routes and schedules API", () => {
     assert.equal(cat.body.data.length, 1);
   });
 
+  it("publishes a self-guided itinerary without inventing fares, refunds or departures", async () => {
+    const id = Number(seed.db.prepare(
+      "INSERT INTO routes(code,title,source_key,status) VALUES (?,?,?,'on')"
+    ).run("GUIDE", "运河自助游", "field-guide:canal").lastInsertRowid);
+    const list = (await agent.get("/api/routes").expect(200)).body.data;
+    const card = list.find(route => route.id === id);
+    assert.equal(card.selfGuided, true);
+    assert.equal(card.memberFromPrice, undefined);
+    assert.equal(card.studentFromPrice, undefined);
+    assert.equal(list.find(route => route.id === seed.routeId).selfGuided, false);
+    const detail = (await agent.get(`/api/routes/${id}`).expect(200)).body.data;
+    assert.equal(detail.selfGuided, true);
+    assert.deepEqual(detail.priceTiers, []);
+    assert.deepEqual(detail.schedules, []);
+    assert.equal(detail.refundPolicy, null);
+  });
+
   it("filters coastal inspiration by its category rather than a sea character in another route's region or title", async () => {
     const insert = seed.db.prepare("INSERT INTO routes (code,title,category,region,tags_json,status) VALUES (?,?,?,?,?,'on')");
     const coastId = Number(insert.run("CAT-SEA", "北戴河海边漫步", "海滨", "秦皇岛", "[]").lastInsertRowid);

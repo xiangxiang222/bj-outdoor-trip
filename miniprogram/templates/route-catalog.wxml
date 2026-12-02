@@ -43,10 +43,10 @@
         <view class="rt-tags" wx:if="{{item.viewFacts.tags.length}}"><text wx:for="{{item.viewFacts.tags}}" wx:for-item="routeTag" wx:key="*this">{{rt.t(routeTag, lang)}}</text></view>
         <view class="rt-card-footer">
           <view class="rt-price" wx:if="{{item.viewFacts.hasPrice}}"><text class="rt-currency">¥</text><text class="rt-amount">{{item.viewFacts.price}}</text><text class="rt-price-note">{{rt.t('起', lang)}}</text></view>
-          <view class="rt-price rt-unpriced" wx:else>{{rt.t('价格待确认', lang)}}</view>
+          <view class="rt-price rt-unpriced" wx:else>{{rt.t(item.selfGuided ? '自助游览' : '价格待确认', lang)}}</view>
           <view class="rt-price-caption" wx:if="{{item.viewFacts.member}}">{{rt.t('会员起价', lang)}}</view>
         </view>
-        <view class="rt-schedule {{item.viewFacts.hasSchedule?'available':''}}"><view aria-hidden="true"></view><text wx:if="{{item.viewFacts.hasSchedule}}">{{item.viewFacts.nextDate}} {{rt.t('可出发', lang)}}</text><text wx:else>{{rt.t('可自选日期发团', lang)}}</text><text class="rt-arrow" aria-hidden="true">↗</text></view>
+        <view class="rt-schedule {{item.viewFacts.hasSchedule?'available':''}}"><view aria-hidden="true"></view><text wx:if="{{item.viewFacts.hasSchedule}}">{{item.viewFacts.nextDate}} {{rt.t('可出发', lang)}}</text><text wx:else>{{rt.t(item.selfGuided ? '查看行程' : '可自选日期发团', lang)}}</text><text class="rt-arrow" aria-hidden="true">↗</text></view>
       </view>
     </view>
   </view>

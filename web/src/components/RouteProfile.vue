@@ -12,7 +12,7 @@
       <p v-if="route.subtitle" class="muted rp-sub">{{ route.subtitle }}</p>
     </template>
 
-    <LivePulse v-if="!embedded && route.id" scope="route" :route-id="route.id" />
+    <LivePulse v-if="!embedded && !route.selfGuided && route.id" scope="route" :route-id="route.id" />
 
     <div v-if="stats.length" class="rp-stats">
       <div v-for="s in stats" :key="s.label" class="rp-stat">
@@ -37,7 +37,7 @@
     </div>
 
     <div class="rp-price">
-      <div>
+      <div v-if="route.priceTiers?.length">
         <TripPrices
           :origin="route.priceTiers?.[0]?.price"
           :member-price="route.priceTiers?.[0]?.memberPrice"
@@ -47,6 +47,7 @@
         />
         <div class="muted">会员额外 95 折</div>
       </div>
+      <span v-else class="muted">{{ route.selfGuided ? '自助游览' : '价格待确认' }}</span>
       <button class="btn ghost" type="button" @click="$emit('fav')">{{ route.favored ? "已收藏" : "收藏" }}</button>
     </div>
 
@@ -79,7 +80,7 @@
           <div class="rp-rail"><i></i></div>
           <div class="rp-stop-main">
             <div class="rp-stop-copy">
-              <div class="time">{{ it.time }} · {{ it.title }}</div>
+              <div class="time">{{ [it.time, it.title].filter(Boolean).join(' · ') }}</div>
               <div class="muted">{{ it.detail }}</div>
             </div>
             <img v-if="it.photo" class="rp-stop-photo" :src="it.photo" alt="" @click="previewUrl(it.photo)" />
@@ -114,13 +115,13 @@
 
     <div id="sec-fee" class="rp-anchor" v-if="route.feeInclude || route.feeExclude || route.notices">
       <div class="h2">费用说明</div>
-      <div v-if="route.feeInclude || route.feeExclude" class="rp-fees" :class="{ single: !route.feeInclude || !route.feeExclude }">
+      <div v-if="route.feeInclude || route.feeExclude" class="rp-fees" :class="{ single: route.selfGuided || !route.feeInclude || !route.feeExclude }">
         <div v-if="route.feeInclude" class="rp-fee">
-          <b>包含</b>
+          <b>{{ route.selfGuided ? '游览方式' : '包含' }}</b>
           <p>{{ route.feeInclude }}</p>
         </div>
         <div v-if="route.feeExclude" class="rp-fee">
-          <b>不含</b>
+          <b>{{ route.selfGuided ? '门票' : '不含' }}</b>
           <p>{{ route.feeExclude }}</p>
         </div>
       </div>
@@ -143,7 +144,7 @@
       </div></div>
     </template>
 
-    <template v-if="!embedded">
+    <template v-if="!embedded && (!route.selfGuided || nextTrip)">
       <div id="sec-go" class="h2 rp-anchor">可报名排期</div>
       <div class="card" v-for="s in route.schedules" :key="s.id" @click="$emit('open-schedule', s.id)">
         <div class="pad">
@@ -162,7 +163,7 @@
       <p class="muted" v-else-if="!route.schedules?.length">暂无排期，可以自己开一团。</p>
     </template>
 
-    <div class="h2">出行评价 <span v-if="reviews.count" class="muted">{{ reviews.avg }} 分 · {{ reviews.count }} 条</span></div>
+    <div v-if="!route.selfGuided || reviews.count" class="h2">出行评价 <span v-if="reviews.count" class="muted">{{ reviews.avg }} 分 · {{ reviews.count }} 条</span></div>
     <LoadRow v-if="!reviewsReady && !reviews.list?.length" />
     <div class="card" v-else-if="reviews.list?.length">
       <div class="pad review-item" v-for="rv in reviews.list" :key="rv.id">
@@ -175,17 +176,17 @@
         <p class="muted">{{ rv.createdAt }}</p>
       </div>
     </div>
-    <p class="muted" v-else>还没有评价。报名后可在「我的报名」写下体验。</p>
+    <p class="muted" v-else-if="!route.selfGuided">还没有评价。报名后可在「我的报名」写下体验。</p>
 
-    <div class="h2">装备清单</div>
-    <div class="card"><div class="pad">
+    <div v-if="route.equipment || route.packingList?.length" class="h2">装备清单</div>
+    <div v-if="route.equipment || route.packingList?.length" class="card"><div class="pad">
       <div v-if="route.packingList?.length" class="rp-packs">
         <span v-for="item in route.packingList" :key="item">{{ item }}</span>
       </div>
       <p v-else class="muted rp-desc">{{ route.equipment || "详见装备说明。" }}</p>
     </div></div>
 
-    <template v-if="!embedded && faqs.length">
+    <template v-if="!embedded && !route.selfGuided && faqs.length">
       <div class="h2">常见问题</div>
       <div class="card"><div class="pad">
         <div class="faq-item" v-for="f in faqs" :key="f.q">
@@ -196,8 +197,8 @@
     </template>
 
     <div v-if="!embedded" class="rp-actions">
-      <button class="btn ghost" type="button" @click="$emit('share')">分享报名</button>
-      <button v-if="route.status === 'on'" class="btn" type="button" @click="$emit('open-schedule-create')">发布排期</button>
+      <button class="btn ghost" type="button" @click="$emit('share')">{{ nextTrip ? '分享报名' : '分享线路' }}</button>
+      <button v-if="route.status === 'on' && !route.selfGuided" class="btn" type="button" @click="$emit('open-schedule-create')">发布排期</button>
     </div>
 
     <Teleport to="body">
@@ -257,7 +258,7 @@ const jumps = computed(() => {
   if (route.itinerary?.length) list.push({ id: "sec-itin", label: "行程" });
   if (route.feeInclude || route.feeExclude || route.notices) list.push({ id: "sec-fee", label: "费用" });
   if (album.value.length) list.push({ id: "sec-photos", label: "相册" });
-  if (!props.embedded) list.push({ id: "sec-go", label: "排期" });
+  if (!props.embedded && (!route.selfGuided || nextTrip.value)) list.push({ id: "sec-go", label: "排期" });
   return list.length > 1 ? list : [];
 });
 

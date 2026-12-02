@@ -1,7 +1,7 @@
 <template>
   <div class="guide-shell">
     <header class="guide-topbar">
-      <router-link to="/g" class="guide-brand" aria-label="同行者众导游端"><img src="/brand/mark.png" alt="" /><span><strong>同行者众</strong><small>TOGETHER INTO THE WILD</small></span></router-link>
+      <router-link to="/g" class="guide-brand" aria-label="同行者众导游端"><img src="/brand/companion-mark.svg" alt="" /><span><strong>同行者众</strong><small>TOGETHER INTO THE WILD</small></span></router-link>
       <span class="guide-role-label">导游工作台</span>
     </header>
     <div class="guide-page-nav">

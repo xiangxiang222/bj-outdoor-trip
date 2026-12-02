@@ -1,7 +1,7 @@
 <template>
   <div class="guide-login">
     <section class="guide-login-hero">
-      <router-link to="/m" class="guide-brand"><img src="/brand/mark.png" alt="" /><span><strong>同行者众</strong><small>在山野，遇见爱</small></span></router-link>
+      <router-link to="/m" class="guide-brand"><img src="/brand/companion-mark.svg" alt="" /><span><strong>同行者众</strong><small>在山野，遇见爱</small></span></router-link>
       <h1>带着热爱，一起出发。</h1><p>把每一段山野，变成一段放心的旅程。</p>
     </section>
     <form class="guide-login-form" @submit.prevent="login">
