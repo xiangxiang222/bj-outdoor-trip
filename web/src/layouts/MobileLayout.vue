@@ -5,7 +5,7 @@
       <div class="mp-status" :class="{ 'is-home': isHome }">
         <router-link to="/m" class="brand-lockup" aria-label="同行者众 首页">
           <span class="brand-mark-frame" aria-hidden="true">
-            <img src="/brand/mark.png" alt="" />
+            <img src="/brand/companion-mark.svg" alt="" />
           </span>
           <span class="brand-type">
             <span class="brand-name">同行者众</span>

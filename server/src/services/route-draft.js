@@ -2,7 +2,7 @@ const fs = require("fs");
 const path = require("path");
 const { nanoid } = require("nanoid");
 const config = require("../config");
-const { PLACE_ALBUMS } = require("../seed/place-albums-config");
+const { PLACE_ALBUMS, LOCAL_PLACE_PHOTOS } = require("../seed/place-albums-config");
 
 const CATEGORIES = ["长城", "登山", "山水", "玩水", "文化", "草原", "海滨"];
 const UA = "bj-outdoor-trip/1.0 (route draft; https://github.com/xiangxiang222/bj-outdoor-trip)";
@@ -301,19 +301,20 @@ function localLibraryPhotos(input, deps = {}) {
   const publicDir = deps.publicDir || config.publicDir;
   const limit = deps.limit || 4;
   const urls = [];
-  for (const { cfg } of matchPlaces(input)) {
-    for (const key of cfg.existing || []) {
-      const rel = path.join("static", "photos", `${key}.jpg`);
-      const full = path.join(publicDir, rel);
-      try {
-        if (fs.existsSync(full) && fs.statSync(full).size > MIN_PHOTO_BYTES) {
-          urls.push(`/${rel.split(path.sep).join("/")}`);
-        }
-      } catch {
-        /* missing file */
+  const exactPhoto = LOCAL_PLACE_PHOTOS[placeNameOf(input?.title)];
+  const keys = matchPlaces(input).flatMap(({ cfg }) => cfg.existing || []);
+  if (typeof exactPhoto === "string") keys.unshift(exactPhoto);
+  for (const key of keys) {
+    const rel = path.join("static", "photos", `${key}.jpg`);
+    const full = path.join(publicDir, rel);
+    try {
+      if (fs.existsSync(full) && fs.statSync(full).size > MIN_PHOTO_BYTES) {
+        urls.push(`/${rel.split(path.sep).join("/")}`);
       }
-      if (urls.length >= limit) return urls;
+    } catch {
+      /* missing file */
     }
+    if (urls.length >= limit) break;
   }
   return urls;
 }

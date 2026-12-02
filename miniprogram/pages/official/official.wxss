@@ -7,7 +7,7 @@
   color: #fff;
   text-align: center;
 }
-.svc-hero .logo { width: 120rpx; height: 120rpx; border-radius: 16rpx; background: #fff; margin-bottom: 12rpx; }
+.svc-hero .logo { width: 330rpx; max-width: 90%; height: 88rpx; border-radius: 16rpx; background: #fff; margin-bottom: 12rpx; }
 .svc-hero .muted.light { color: rgba(255,255,255,.85); }
 .row-btns { display: flex; gap: 12rpx; padding: 0 16rpx; }
 .row-btns .btn { flex: 1; margin: 0; }

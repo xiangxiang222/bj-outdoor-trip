@@ -76,6 +76,19 @@ describe("official trips, personal bounty and merge", () => {
     assert.ok(rows.every((row) => row.meetup_point.includes("东直门")));
   });
 
+  it("skips both rolling and merge-generated official trips for a self-guided route", () => {
+    const db = getDb();
+    db.prepare("UPDATE routes SET auto_official_trips=0 WHERE id=?").run(seed.routeId);
+    const personal = db.prepare("SELECT * FROM schedules WHERE id=?").get(seed.individualScheduleId);
+    const now = dayjs(personal.start_date).subtract(1, "day");
+    assert.equal(ensureOfficialTrips({ now, days: 2 }).count, 0);
+    assert.deepEqual(mergeDueTrips({ now }).sources, []);
+    const stillOpen = db.prepare("SELECT status FROM schedules WHERE id=?").get(personal.id);
+    assert.equal(stillOpen.status, personal.status);
+    const official = db.prepare("SELECT COUNT(*) AS n FROM schedules WHERE route_id=? AND organizer_type='official'").get(seed.routeId);
+    assert.equal(official.n, 0);
+  });
+
   it("pays 200 once when a personal trip forms, not for official", async () => {
     const token = await loginUser(agent);
     const admin = await loginAdmin(agent);

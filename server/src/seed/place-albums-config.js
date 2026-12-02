@@ -308,4 +308,18 @@ const ROUTE_ALBUMS = {
   R30: ["zhangbei", "chongli"],
 };
 
-module.exports = { PLACE_ALBUMS, ROUTE_ALBUMS };
+// These checked-in CC0 photos are matched by exact site names only. The
+// Baoding guide credits its CC BY-SA cover in the guide itself; this picker
+// returns bare image URLs and cannot carry that attribution to other routes.
+const LOCAL_PLACE_PHOTOS = {
+  "北京大运河博物馆": "tongzhou-grand-canal-and-city-library",
+  "首都博物馆东馆": "tongzhou-grand-canal-and-city-library",
+  "北京植物园": "haidian-national-botanical-garden",
+  "国家植物园北园": "haidian-national-botanical-garden",
+  "承德避暑山庄": "chengde-palace-and-lakes",
+  "避暑山庄": "chengde-palace-and-lakes",
+  "天津解放桥": "tianjin-wudadao-haihe-architecture",
+  "天津市解放桥": "tianjin-wudadao-haihe-architecture",
+};
+
+module.exports = { PLACE_ALBUMS, ROUTE_ALBUMS, LOCAL_PLACE_PHOTOS };

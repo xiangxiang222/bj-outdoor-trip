@@ -1,7 +1,7 @@
 <template>
   <div class="svc-page">
     <div class="svc-hero">
-      <img class="brand-mark md" src="/brand/logo.jpg" alt="同行者众" />
+      <img class="service-brand" src="/brand/companion-logo.svg" alt="同行者众" />
       <strong>需要人时，先加官方微信</strong>
       <p class="muted">账号、规则和常见问题都收在这页。线路详情不再重复写一遍。</p>
     </div>
@@ -134,3 +134,7 @@ async function copy(text, key) {
   }, 1600);
 }
 </script>
+
+<style scoped>
+.service-brand { display: block; width: min(200px, 85%); height: auto; margin: 0 auto 12px; border-radius: 8px; background: #fff; }
+</style>

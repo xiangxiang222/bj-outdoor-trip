@@ -1,7 +1,13 @@
 <template>
   <div v-if="groups.length" class="route-story">
     <template v-for="(group, i) in groups" :key="i">
-      <p v-if="group.type === 'text'" class="story-text">{{ group.body }}</p>
+      <p v-if="group.type === 'text'" class="story-text">
+        <template v-for="(line, j) in linkedLines(group.body)" :key="j">
+          <br v-if="j" />
+          <a v-if="line.url" :href="line.url" target="_blank" rel="noopener noreferrer">{{ line.text }}</a>
+          <template v-else>{{ line.text }}</template>
+        </template>
+      </p>
       <div v-else-if="group.items.length > 1" class="story-film">
         <figure v-for="(block, j) in group.items" :key="block.url + j" class="story-fig">
           <img :src="block.url" :alt="block.caption || ''" @click="$emit('preview', block.url)" />
@@ -26,11 +32,29 @@ const props = defineProps({
 defineEmits(["preview"]);
 
 const groups = computed(() => groupStoryBlocks(props.blocks));
+
+// In editorial source lists the citation title and its URL occupy adjacent lines.
+function linkedLines(body) {
+  const lines = String(body).split(/\r?\n/);
+  const out = [];
+  for (const line of lines) {
+    const url = line.trim();
+    if (/^https?:\/\/[^\s<>]+$/i.test(url)) {
+      const title = out[out.length - 1];
+      if (title && !title.url && title.text.trim()) title.url = url;
+      else out.push({ text: url, url });
+    } else {
+      out.push({ text: line });
+    }
+  }
+  return out;
+}
 </script>
 
 <style scoped>
 .route-story { display: flex; flex-direction: column; gap: 12px; }
-.story-text { margin: 0; white-space: pre-wrap; line-height: 1.7; }
+.story-text { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.7; }
+.story-text a { color: var(--thu); text-decoration: underline; text-underline-offset: 0.15em; }
 .story-fig { margin: 0; }
 .story-fig img {
   width: 100%;

@@ -86,7 +86,7 @@ function isActivityOnly(routeId) {
 
 function listedMountainRoutes() {
   return getDb()
-    .prepare("SELECT * FROM routes")
+    .prepare("SELECT * FROM routes WHERE auto_official_trips=1")
     .all()
     .filter((row) => isListed(row) && !isActivityOnly(row.id));
 }
@@ -106,6 +106,7 @@ function createOfficialSchedule(route, startDate, meetup) {
   const db = getDb();
   const exist = findOfficial(route.id, startDate, meetup.point, meetup.time);
   if (exist) return { schedule: exist, created: false };
+  if (route.auto_official_trips === 0) return { schedule: null, created: false };
   const bus = pickOfficialBus(route.id);
   if (!bus) return { schedule: null, created: false };
   const days = Math.max(1, Number(route.days) || 1);

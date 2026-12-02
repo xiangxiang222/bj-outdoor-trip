@@ -102,7 +102,8 @@ async function fav() {
 
 async function share() {
   const url = location.origin + "/m/route/" + r.value.id;
-  const text = `【同行者众】${r.value.title}，北京周边${r.value.days}日游，最低 ¥${r.value.priceTiers[0].price} 起，点击报名：${url}`;
+  const action = r.value.schedules?.length ? "查看可报名团期" : "查看线路";
+  const text = `【同行者众】${r.value.title}\n${action}：${url}`;
   try {
     if (navigator.share) await navigator.share({ title: r.value.title, text, url });
     else {

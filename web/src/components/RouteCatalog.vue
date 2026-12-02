@@ -54,8 +54,8 @@
           <p v-if="route.subtitle" class="rc-description">{{ route.subtitle }}</p>
           <div v-if="route.labels.length" class="rc-labels"><span v-for="label in route.labels" :key="label">{{ label }}</span></div>
           <div class="rc-bottom">
-            <div class="rc-price"><span v-if="route.price.amount != null" class="rc-price-main"><small>¥</small>{{ route.price.amount }}<em>起</em></span><span v-else class="rc-price-pending">价格待确认</span><s v-if="route.price.original != null">¥{{ route.price.original }}</s><span v-if="route.price.member" class="rc-member">会员价</span></div>
-            <p class="rc-departure" :class="{ scheduled: route.departure.count }"><span v-if="route.departure.count"><i></i>{{ route.departure.date.slice(5).replace('-', '.') }} 出发</span><span v-else>暂无排期 · 可发团</span><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 6h6M6 3l3 3-3 3"/></svg></p>
+            <div class="rc-price"><span v-if="route.price.amount != null" class="rc-price-main"><small>¥</small>{{ route.price.amount }}<em>起</em></span><span v-else class="rc-price-pending">{{ route.selfGuided ? '自助游览' : '价格待确认' }}</span><s v-if="route.price.original != null">¥{{ route.price.original }}</s><span v-if="route.price.member" class="rc-member">会员价</span></div>
+            <p class="rc-departure" :class="{ scheduled: route.departure.count }"><span v-if="route.departure.count"><i></i>{{ route.departure.date.slice(5).replace('-', '.') }} 出发</span><span v-else>{{ route.selfGuided ? '查看行程' : '暂无排期 · 可发团' }}</span><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 6h6M6 3l3 3-3 3"/></svg></p>
           </div>
         </div>
       </router-link>

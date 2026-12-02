@@ -163,10 +163,10 @@ Tab：**首页 / 活动 / 行程 / 我的**。导航栏底色 `#8534e4`。底栏
 
 | 文件 | 用途 |
 | --- | --- |
-| `web/public/brand/logo.jpg` | 产品标识（客服页、后台、favicon） |
-| `web/public/brand/mark.png` | 顶栏小标：从 logo 裁出徒步人与山丘 |
+| `web/public/brand/logo.jpg` | 历史地址的横版标识 |
+| `web/public/brand/mark.png` | 顶栏小标：紫红「并肩」双折形 |
 | `server/public/static/brand/` | API 托管的同一套图 |
-| `miniprogram/images/logo.jpg` | 小程序官方页 |
+| `miniprogram/images/home/brand-lockup.png` | 小程序官方页 |
 
 色板在 `web/src/styles/app.css`：`--thu` `#6b2178`、`--pku` `#821a2a`、`--night` `#161218`，以及原有森林绿系。顶栏是紫→红渐变，上沿 3px 双色细线。产品文案只用「同行者众」「在山野，遇见爱」，不要写校名或官方校徽。
 

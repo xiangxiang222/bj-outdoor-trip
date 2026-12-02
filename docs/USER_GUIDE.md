@@ -216,7 +216,7 @@
 | 看大图 | 页面灯箱 | `wx.previewImage` |
 | 集合点 | 打开高德搜索 | 复制地址后自行搜地图 |
 | 学生 / 团体认证 | `/m/student`、`/m/group` | 校园认证独立页；团体认证仍无独立页 |
-| 图形标 | 原 logo 裁切 `/brand/mark.png` | `images/logo.jpg`（官方页） |
+| 图形标 | 「并肩」标志 `/brand/companion-mark.svg` | `images/home/brand-lockup.png`（官方页） |
 
 小程序默认请求线上 `https://togetherbetter.cn`。本地联调时把 `miniprogram/config.js` 里的 `USE_LOCAL_API` 改为 `true`（开发者工具走 `127.0.0.1:3780`，真机走局域网地址）。连本机 IP 时关闭合法域名校验。
 

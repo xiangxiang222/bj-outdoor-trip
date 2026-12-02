@@ -154,6 +154,22 @@ describe("route draft model and photos", () => {
     assert.deepEqual(urls, ["/static/photos/mutianyuLift.jpg", "/static/photos/mutianyu.jpg"]);
   });
 
+  it("matches regional cover photos to the pictured sites and keeps credit-required photos in their guides", () => {
+    const publicDir = path.resolve(__dirname, "../public");
+    const cases = [
+      ["北京大运河博物馆一日游", "tongzhou-grand-canal-and-city-library"],
+      ["国家植物园北园", "haidian-national-botanical-garden"],
+      ["承德避暑山庄", "chengde-palace-and-lakes"],
+      ["天津解放桥", "tianjin-wudadao-haihe-architecture"],
+    ];
+    for (const [title, key] of cases) {
+      assert.deepEqual(localLibraryPhotos({ title }, { publicDir, limit: 1 }), [`/static/photos/${key}.jpg`]);
+    }
+    for (const title of ["中国大运河博物馆", "北京城市图书馆", "国家植物园南园", "天津五大道", "解放北路", "古莲花池", "直隶总督署"]) {
+      assert.deepEqual(localLibraryPhotos({ title }, { publicDir }), [], title);
+    }
+  });
+
   it("downloads usable Baidu photos and skips junk", async () => {
     const destDir = fs.mkdtempSync(path.join(os.tmpdir(), "bj-draft-"));
     let calls = 0;

@@ -3,7 +3,7 @@
     <button v-if="menuOpen" class="ops-nav-scrim" type="button" aria-label="收起导航" @click="menuOpen = false"></button>
     <aside class="admin-side ops-side" :class="{ 'is-open': menuOpen }" aria-label="管理导航">
       <router-link to="/admin" class="ops-side-brand">
-        <span class="ops-brand-image"><img src="/brand/mark.png" alt="" /></span>
+        <span class="ops-brand-image"><img src="/brand/companion-mark.svg" alt="" /></span>
         <span><strong>同行者众</strong><small>在山野，遇见爱</small></span>
         <span class="ops-brand-dot"></span>
       </router-link>

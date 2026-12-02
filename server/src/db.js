@@ -852,6 +852,7 @@ function migrateSchema(db) {
   addColumnIfMissing(db, "routes", "source", "TEXT DEFAULT ''");
   addColumnIfMissing(db, "routes", "source_url", "TEXT DEFAULT ''");
   addColumnIfMissing(db, "routes", "source_key", "TEXT DEFAULT ''");
+  addColumnIfMissing(db, "routes", "auto_official_trips", "INTEGER NOT NULL DEFAULT 1");
   addColumnIfMissing(db, "routes", "suggested_price", "INTEGER DEFAULT 0");
   addColumnIfMissing(db, "routes", "photo_sources_json", "TEXT DEFAULT '[]'");
   db.exec(
