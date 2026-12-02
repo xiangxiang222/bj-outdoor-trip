@@ -122,7 +122,7 @@ describe("native activity discovery", () => {
     await page.onShow();
     page.setKind(tap("跑步"));
     page.onQuery({ detail: { value: "找不到" } });
-    page.toggleFree();
+    page.setBudget({ detail: { value: "1" } });
     page.toggleAvailable();
     page.setSort({ detail: { value: 2 } });
     assert.equal(page.data.list.length, 0);
@@ -148,5 +148,40 @@ describe("native activity discovery", () => {
     assert.equal(page.data.city, "海淀");
     assert.equal(page.data.cities[page.data.cityIndex], "海淀");
     assert.equal(page.data.list.length, 0);
+  });
+
+  it("filters weekday evenings alongside price and category, and keeps those choices when refinements close", async () => {
+    const walk = { title: "城市漫步", category: "城市漫步" };
+    const { page, calls } = harness({ request: () => Promise.resolve({ data: [
+      activity(1, { startDate: "2099-10-30", meetupTime: "18:00", route: walk }),
+      activity(2, { startDate: "2099-10-30", meetupTime: "17:59", route: walk }),
+      activity(3, { startDate: "2099-10-31", meetupTime: "19:00", route: walk }),
+      activity(4, { startDate: "2099-10-30", meetupTime: "19:00", quote: { tripPrice: 12 } }),
+    ] }) });
+    await page.onShow();
+    assert.ok(page.data.kinds.some((kind) => kind.key === "城市漫步"));
+    assert.equal(page.data.activeCount, 4);
+    page.setTime(tap("evening"));
+    assert.deepEqual(Array.from(page.data.list, (item) => item.id), [1, 4]);
+    page.toggleFilters();
+    page.setBudget({ detail: { value: "1" } });
+    page.toggleFilters();
+    assert.equal(page.data.filterOpen, false);
+    assert.equal(page.data.extraCount, 1);
+    assert.deepEqual(Array.from(page.data.list, (item) => item.id), [1]);
+    page.setBudget({ detail: { value: "2" } });
+    assert.deepEqual(Array.from(page.data.list, (item) => item.id), [1, 4]);
+    assert.equal(page.data.budgetPickerLabels[page.data.budgetIndex], "30 元以内");
+    assert.equal(page.data.extraCount, 1);
+    page.setKind(tap("城市漫步"));
+    assert.deepEqual(Array.from(page.data.list, (item) => item.id), [1]);
+    page.go({ currentTarget: { dataset: { id: page.data.list[0].id } } });
+    assert.equal(calls.navigations[0].url, "/pages/schedule/schedule?id=1");
+    page.setKind(tap(""));
+    assert.equal(page.data.kind, "");
+    assert.equal(page.data.time, "evening");
+    page.showAll();
+    assert.equal(page.data.list.length, 4);
+    assert.equal(page.data.extraCount, 0);
   });
 });

@@ -20,6 +20,9 @@ describe("locale", () => {
     expect(translate("3 天前", "en")).toBe("3 days ago");
     expect(translate("出发前 10 天及以上：退 100%。", "en")).toBe("10+ days before departure: 100% refund.");
     expect(translate("出发前不足 3 天就走", "en")).toBe("出发前不足 3 天就走");
+    expect(translate("12月3日 周四 19:30", "en")).toBe("Dec 3, Thu 19:30");
+    expect(translate("余 1 位", "en")).toBe("1 spot left");
+    expect(translate("还差 2 人成局", "en")).toBe("2 more to form a group");
     expect(translate("30人中巴", "en")).toBe("30-seat minibus");
   });
 

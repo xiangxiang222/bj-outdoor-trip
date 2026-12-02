@@ -13,7 +13,7 @@ vi.mock('@/stores/user', () => ({ useUserStore: () => fixture.store }));
 vi.mock('@/utils/appearance', () => ({ readLook: () => ({ lang: 'zh' }) }));
 
 const setupPage = () => OrderDetail.setup({}, { expose: vi.fn() });
-const eligible = (extra = {}) => ({ id: 12, canLinkWish: true, canPay: true, status: 'joined', pay_status: 'unpaid', schedule_status: 'recruiting', start_date: '2099-01-01', ...extra });
+const eligible = (extra = {}) => ({ id: 12, canPay: true, status: 'joined', pay_status: 'unpaid', schedule_status: 'recruiting', start_date: '2099-01-01', ...extra });
 const deferred = () => { let resolve; const promise = new Promise(done => { resolve = done; }); return {promise, resolve}; };
 
 describe('order detail account isolation', () => {
@@ -48,40 +48,19 @@ describe('order detail travel wish entry', () => {
     vi.stubGlobal('window', { addEventListener: vi.fn(), removeEventListener: vi.fn() });
   });
 
-  it('uses the verified enrollment id from the orders endpoint', () => {
+  it('opens the historical wish record even after the order is paid', () => {
     const state = setupPage();
-    state.order.value = eligible();
-    state.goWish();
-    expect(fixture.router.push).toHaveBeenCalledWith({ path: '/m/wishes/new', query: { kind: 'trip', enrollmentId: '12' } });
-  });
-
-  it('prefers an explicit enrollment id over a different record id', () => {
-    const state = setupPage();
-    state.order.value = eligible({ id: 451, enrollment_id: 31 });
-    state.goWish();
-    expect(fixture.router.push).toHaveBeenCalledWith({ path: '/m/wishes/new', query: { kind: 'trip', enrollmentId: '31' } });
-  });
-
-  it('reopens the existing wish even when the order is paid instead of offering duplicate creation', () => {
-    const state = setupPage();
-    state.order.value = eligible({ canPay: false, canLinkWish: false, pay_status: 'paid', wishToken: 'existing-wish-token' });
-    expect(state.wishEnrollmentId.value).toBe(0);
+    state.order.value = eligible({ canPay: false, pay_status: 'paid', wishToken: 'existing-wish-token' });
     state.goWish();
     expect(fixture.router.push).toHaveBeenCalledWith('/m/wishes/existing-wish-token');
   });
 
-  it('does not offer creation when the server says this booking cannot be linked', () => {
-    for (const extra of [
-      { canLinkWish: false },
-      { canPay: true, canLinkWish: false, status: 'joined', pay_status: 'unpaid', schedule_status: 'recruiting', start_date: '2099-01-01' },
-      { canLinkWish: true, id: -1 },
-      { canLinkWish: true, id: 12, enrollment_id: 0 },
-    ]) {
-      const state = setupPage();
-      state.order.value = eligible(extra);
-      expect(state.wishEnrollmentId.value).toBe(0);
-      state.goWish();
-    }
+  it('keeps orders without a wish token out of the wish flow, including stale order responses', () => {
+    const state = setupPage();
+    state.order.value = eligible();
+    state.goWish();
+    state.order.value = eligible({ canLinkWish: true, enrollment_id: 31 });
+    state.goWish();
     expect(fixture.router.push).not.toHaveBeenCalled();
   });
 });

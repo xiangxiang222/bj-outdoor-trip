@@ -22,6 +22,7 @@
     <template v-else-if="name === 'run'"><circle cx="16" cy="4" r="2"/><path d="m10 8 4-1 3 5h4M7 6l3 2-3 5 5 3-2 6M7 13l-3 5H1m11-10 2 5 4 3v5"/></template>
     <template v-else-if="name === 'film'"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 3v18m10-18v18M3 8h4m-4 8h4m10-8h4m-4 8h4M7 12h10"/></template>
     <template v-else-if="name === 'community'"><circle cx="8" cy="8" r="3"/><circle cx="18" cy="7" r="2"/><path d="M2 21v-3a6 6 0 0 1 12 0v3m3-9a5 5 0 0 1 5 5v3M18 1v2m4 1-1 1"/></template>
+    <template v-else-if="name === 'map'"><path d="m2.5 5.5 6-3 7 3 6-3v16l-6 3-7-3-6 3v-16Zm6-3v16m7-13v16"/></template>
     <template v-else-if="name === 'clock'"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></template>
     <template v-else-if="name === 'plus'"><path d="M12 4v16M4 12h16"/></template>
     <template v-else-if="name === 'filter'"><path d="M3 6h18M6 12h12m-9 6h6"/></template>

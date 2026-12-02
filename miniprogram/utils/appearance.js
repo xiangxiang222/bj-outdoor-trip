@@ -195,10 +195,15 @@ function applyChrome(look) {
   const profile = active === "pages/mine/mine";
   const home = active === "pages/index/index";
   const homeText = home && look.textMode;
-  const campus = ["pages/student/student", "pages/activities/activities"].includes(active);
-  const chrome = home ? (homeText ? (dark ? "#30263d" : "#efeaf7") : "#303d38") : profile ? (dark ? "#211c29" : "#f1edf8") : campus ? (dark ? "#121214" : "#f6f5f8") : dark ? "#352442" : "#5b3b8c";
+  const campus = active === "pages/student/student";
+  const activity = active === "pages/activities/activities";
+  const wishes = active === "pages/wishes/wishes";
+  let chrome = dark ? "#352442" : "#5b3b8c";
+  if (home) chrome = homeText ? (dark ? "#30263d" : "#efeaf7") : "#303d38";
+  if (profile || activity || wishes) chrome = dark ? "#211c29" : "#f1edf8";
+  if (campus) chrome = dark ? "#121214" : "#f6f5f8";
   wx.setNavigationBarColor({
-    frontColor: (homeText || profile || campus) && !dark ? "#000000" : "#ffffff",
+    frontColor: (homeText || profile || campus || activity || wishes) && !dark ? "#000000" : "#ffffff",
     backgroundColor: chrome,
     fail() {},
   });
@@ -214,7 +219,7 @@ function applyChrome(look) {
     backgroundColorBottom: dark ? "#121214" : "#f6f5f8",
     fail() {},
   });
-  wx.setBackgroundTextStyle({ textStyle: homeText && !dark ? "dark" : "light", fail() {} });
+  wx.setBackgroundTextStyle({ textStyle: (homeText || activity || wishes) && !dark ? "dark" : "light", fail() {} });
 }
 
 function t(look) {

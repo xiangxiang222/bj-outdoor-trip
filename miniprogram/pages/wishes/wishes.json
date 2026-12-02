@@ -1,1 +1,10 @@
-{"navigationBarTitleText":"意思意思","enablePullDownRefresh":true,"backgroundColor":"#f7f5fa","backgroundTextStyle":"dark"}
+{
+  "navigationBarTitleText": "意思意思",
+  "navigationBarBackgroundColor": "#f1edf8",
+  "navigationBarTextStyle": "black",
+  "backgroundColor": "#f6f5f8",
+  "backgroundColorTop": "#f1edf8",
+  "backgroundColorBottom": "#f6f5f8",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark"
+}

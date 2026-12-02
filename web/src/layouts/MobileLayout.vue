@@ -14,17 +14,17 @@
         </router-link>
         <nav class="desktop-nav" aria-label="主导航">
           <router-link to="/m" :class="{ selected: isHome }">发现山野</router-link>
-          <router-link to="/m/activities">同城相遇</router-link>
+          <router-link to="/m/activities" :class="{ selected: route.name === 'activities' }">同城相遇</router-link>
           <router-link to="/m/orders">我的行程</router-link>
           <router-link to="/m/mine">会员与我的</router-link>
         </nav>
         <div class="header-actions">
           <router-link class="header-help" to="/m/official" aria-label="联系客服"><TravelIcon name="headset" /><span>旅行顾问</span></router-link>
-          <router-link class="header-publish" to="/m/publish"><span>＋</span> 发起旅行</router-link>
+          <router-link v-if="route.name !== 'activities'" class="header-publish" to="/m/publish"><span>＋</span> 发起旅行</router-link>
         </div>
       </div>
     </Teleport>
-    <div v-if="!isHome && !['mine', 'orders'].includes(route.name)" class="mp-nav">
+    <div v-if="!isHome && !['mine', 'orders', 'activities'].includes(route.name)" class="mp-nav">
       <button v-if="showBack" class="nav-back" type="button" aria-label="返回" @click="goBack">‹</button>
       <div>
         <h1>{{ title }}</h1>
@@ -200,4 +200,16 @@ const subtitle = computed(() => {
 :global(html[data-night="dark"] .is-activities .mp-status), :global(html[data-night="dark"] .is-activities .mp-nav), :global(html[data-night="dark"] .is-activity-publish .mp-status), :global(html[data-night="dark"] .is-activity-publish .mp-nav) { background:#211b29; border-color:#392f43; }
 :global(html[data-night="dark"] .is-activities .brand-name), :global(html[data-night="dark"] .is-activity-publish .brand-name) { color:#eee7f5; }
 :global(html[data-night="dark"] .is-activities .desktop-nav a), :global(html[data-night="dark"] .is-activities .header-help), :global(html[data-night="dark"] .is-activity-publish .desktop-nav a), :global(html[data-night="dark"] .is-activity-publish .header-help) { color:#c0b0cf; }
+
+.mp-phone.is-activities .mp-body {
+  padding: 0 0 24px;
+  background: linear-gradient(180deg, #eee7f6 0, #f6f4f9 300px);
+}
+:global(html[data-night="dark"] .mp-phone.is-activities .mp-body) {
+  background: linear-gradient(180deg, #2b2136 0, #1a121c 300px);
+}
+:global(html[data-night="dark"] .mp-phone.is-activities .icp-foot),
+:global(html[data-night="dark"] .mp-phone.is-activities .mp-tab) { color: #b9a9c8; background: #211b29; border-color: #392f43; }
+:global(html[data-night="dark"] .mp-phone.is-activities .desktop-nav a.selected),
+:global(html[data-night="dark"] .mp-phone.is-activities .mp-tab a.active) { color: #d4b5f2; }
 </style>

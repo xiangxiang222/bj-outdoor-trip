@@ -1,8 +1,6 @@
 const crypto = require('crypto');
 const { getDb } = require('../db');
-const { maskName } = require('./biz');
-const { payProgress, ensurePayShareToken } = require('./pay-ledger');
-const { campusEnrollmentCheck } = require('./campus-certification');
+const { payProgress } = require('./pay-ledger');
 const { assertTexts } = require('./content-security');
 const { pushUserNotice } = require('./mine-desk');
 
@@ -12,7 +10,7 @@ const CATEGORIES = [
   { key:'outing', label:'一起去玩', title:'把想去的地方，变成约定', description:'看展、逛景点，把日常过得有趣一点。' },
   { key:'show', label:'一起看场', title:'喜欢的现场，一起去', description:'电影或演出，邀请朋友认领安排。' },
   { key:'transport', label:'送你一程', title:'下一站，有人惦记', description:'一张车票的心意，由朋友自行安排。' },
-  { key:'trip', label:'旅行心意', title:'这一程，我们一起', description:'可关联真实报名订单，邀请朋友代付或分摊。' },
+  { key:'trip', label:'旅行心意', title:'这一程，我们一起', description:'找路线、做攻略，和朋友分头准备一趟旅行。' },
   { key:'other', label:'小小心愿', title:'小心愿，也值得被记住', description:'把想做的事写下来，等一个愿意同行的人。' },
 ];
 function fail(status, message) { const e = new Error(message); e.status = status; throw e; }
@@ -27,6 +25,12 @@ function requestKey(value) {
   if (typeof value !== 'string' || !/^[A-Za-z0-9_-]{12,80}$/.test(value)) fail(400, '请求标识无效，请刷新后重试');
   return value;
 }
+function taskTitles(value) {
+  if (!Array.isArray(value) || value.length < 2 || value.length > 5) fail(400, '请填写 2 至 5 件分工事项');
+  const titles = value.map(title => text(title, '事项名称', 24, true));
+  if (new Set(titles).size !== titles.length) fail(400, '分工事项不能重复');
+  return titles;
+}
 function user(id) { return getDb().prepare('SELECT * FROM users WHERE id=? AND deleted_at IS NULL').get(id || 0); }
 function named(id) { const u = user(id); return u ? (u.nickname || '同行好友') : '已注销用户'; }
 function rowFor(token) {
@@ -35,34 +39,33 @@ function rowFor(token) {
   if (!w) fail(404, '心愿不存在或已失效');
   return w;
 }
-function todayShanghai() { return new Intl.DateTimeFormat('en-CA', { timeZone:'Asia/Shanghai', year:'numeric',month:'2-digit',day:'2-digit' }).format(new Date()); }
-function sourceOrder(id) {
+function orderInfo(id) {
   const db = getDb();
   const en = db.prepare('SELECT * FROM enrollments WHERE id=?').get(id);
   const schedule = en && db.prepare('SELECT * FROM schedules WHERE id=?').get(en.schedule_id);
   const route = schedule && db.prepare('SELECT title FROM routes WHERE id=?').get(schedule.route_id);
-  return { en, schedule, title:route?.title || schedule?.organizer_name || '同行行程' };
-}
-function orderInfo(id) {
-  const { en, schedule, title } = sourceOrder(id);
   if (!en || !schedule) return null;
-  const owner = user(en.user_id);
+  const title = route?.title || schedule.organizer_name || '同行行程';
   const progress = payProgress(en);
   const cancelled = schedule.status === 'cancelled' || en.status === 'cancelled';
-  const available = !!owner && !owner.is_virtual && !schedule.started_at && !schedule.completed_at && en.status === 'joined' && en.pay_status === 'unpaid'
-    && ['recruiting','confirmed'].includes(schedule.status) && schedule.review_status === 'approved'
-    && /^\d{4}-\d{2}-\d{2}$/.test(schedule.start_date || '') && schedule.start_date >= todayShanghai()
-    && Number.isSafeInteger(progress.payAmount) && progress.payAmount > 0 && progress.remainAmount > 0
-    && campusEnrollmentCheck(en, schedule).ok;
   return { title,startDate:schedule.start_date,payAmount:progress.payAmount,paidAmount:progress.paidAmount,
-    remainAmount:progress.remainAmount,payStatus:en.pay_status,enrollmentStatus:en.status,cancelled,canPay:available };
+    remainAmount:progress.remainAmount,payStatus:en.pay_status,enrollmentStatus:en.status,cancelled,canPay:false };
 }
 function view(w, viewerId) {
   const db = getDb();
   const isOwner = Number(viewerId || 0) === w.owner_id;
   const isClaimant = Number(viewerId || 0) === w.claimed_by;
-  const open = w.status === 'open';
+  const open = w.status === 'open' && !w.enrollment_id;
   const order = w.enrollment_id ? orderInfo(w.enrollment_id) : null;
+  const tasks = db.prepare(`SELECT t.*,u.nickname,u.deleted_at FROM wish_tasks t
+    LEFT JOIN users u ON u.id=t.claimed_by WHERE t.wish_id=? ORDER BY t.id`).all(w.id).map(t => {
+    const isClaimant = !!viewerId && viewerId === t.claimed_by;
+    const status = t.completed_at ? 'completed' : t.claimed_by ? 'claimed' : 'open';
+    const canFinish = open && status === 'claimed' && isClaimant;
+    const claimedByName = t.deleted_at ? '已注销用户' : t.claimed_by ? (t.nickname || '同行好友') : '';
+    return { id:t.id, title:t.title, status, claimedByName, isClaimant,
+      canClaim:!!viewerId && open && status === 'open', canRelease:canFinish, canComplete:canFinish };
+  });
   const blessings = db.prepare('SELECT * FROM wish_blessings WHERE wish_id=? ORDER BY id DESC LIMIT 100').all(w.id).map(b => ({
     id:b.id,nickname:named(b.user_id),self:Number(viewerId || 0) === b.user_id,message:b.message,createdAt:b.created_at,
   }));
@@ -71,14 +74,14 @@ function view(w, viewerId) {
     isOwner,isClaimant,claimedByName:w.claimed_by ? named(w.claimed_by) : '',
     claimStatus:w.claimed_by ? (w.completed_at ? 'completed' : 'claimed') : null,
     status:w.status,revision:w.revision,createdAt:w.created_at,completedAt:w.completed_at,
-    paymentMode:w.enrollment_id ? 'enrollment' : 'claim',order,blessings,
-    canClaim:!!viewerId && open && !w.enrollment_id && !isOwner && !w.claimed_by,
+    paymentMode:w.enrollment_id ? 'enrollment' : tasks.length ? 'team' : 'claim',order,blessings,tasks,
+    canClaim:!!viewerId && open && !w.enrollment_id && !tasks.length && !isOwner && !w.claimed_by,
     canRelease:!!viewerId && open && isClaimant,canComplete:!!viewerId && open && isClaimant,
-    canClose:!!viewerId && isOwner && w.status !== 'closed',canPay:!!viewerId && open && !!order?.canPay,
+    canClose:!!viewerId && isOwner && !w.enrollment_id && (tasks.length ? open : w.status !== 'closed'),canPay:false,
     canBless:!!viewerId && open && !hasBlessed,hasBlessed,
   };
 }
-function notify(w, recipient, action) {
+function notify(w, recipient, action, task) {
   if (!user(recipient)) return;
   const copy = {
     claim:['心愿被认领了','有朋友愿意为你安排这份小美好，去看看吧。'],
@@ -86,15 +89,19 @@ function notify(w, recipient, action) {
     complete:['朋友已安排好','认领人已标记安排完成，记得和朋友确认具体安排。'],
     close:['心愿已关闭','发起人关闭了心愿，请与对方沟通已约定的安排。'],
     bless:['收到一份祝福','有朋友为你的心愿留下了一份心意。'],
+    task_claim:['朋友接下了分工',`有朋友认领了「${task?.title}」。`],
+    task_release:['一件事项等待认领',`朋友归还了「${task?.title}」，现在可以重新认领。`],
+    task_complete:['一件事项办好了',`朋友已将「${task?.title}」标记为完成。`],
   }[action];
-  pushUserNotice({userId:recipient,kind:'wish_'+action,title:copy[0],body:copy[1],href:'/m/wishes/'+w.token,refType:'wish',refId:w.id});
+  pushUserNotice({userId:recipient,kind:'wish_'+action,title:copy[0],body:copy[1],href:'/m/wishes/'+w.token,
+    refType:task ? 'wish_task' : 'wish',refId:task ? task.id : w.id});
 }
 function participate(w, id) {
   if (id !== w.owner_id) getDb().prepare('INSERT OR IGNORE INTO wish_participants(wish_id,user_id,created_at) VALUES(?,?,?)').run(w.id,id,new Date().toISOString());
 }
 async function create(ownerId, body = {}) {
   if (!body || Array.isArray(body) || typeof body !== 'object') fail(400, '请填写心愿内容');
-  if (Object.keys(body).some(k => !['idempotencyKey','kind','title','recipientName','note','enrollmentId'].includes(k))) fail(400,'心愿不支持自定义收款或资金目标');
+  if (Object.keys(body).some(k => !['idempotencyKey','kind','title','recipientName','note','enrollmentId','tasks'].includes(k))) fail(400,'心愿不支持自定义收款或资金目标');
   const key = requestKey(body.idempotencyKey);
   if (!CATEGORIES.some(k => k.key === body.kind)) fail(400,'请选择心愿类型');
   const input = { kind:body.kind,title:text(body.title,'心愿标题',40,true),recipientName:text(body.recipientName,'心意对象',20),note:text(body.note,'心愿说明',240),enrollmentId:null };
@@ -102,27 +109,28 @@ async function create(ownerId, body = {}) {
     if (typeof body.enrollmentId !== 'number' || !Number.isSafeInteger(body.enrollmentId) || body.enrollmentId <= 0 || input.kind !== 'trip') fail(400,'请选择有效的本人行程订单');
     input.enrollmentId = body.enrollmentId;
   }
+  if (body.tasks !== undefined) {
+    if (input.enrollmentId) fail(400, '分工事项不能关联付款订单');
+    input.tasks = taskTitles(body.tasks);
+  }
   const canonical = JSON.stringify(input);
-  await assertTexts(user(ownerId)?.wechat_openid, 2, [input.title,input.recipientName,input.note]);
+  await assertTexts(user(ownerId)?.wechat_openid, 2, [input.title,input.recipientName,input.note,...(input.tasks || [])]);
   return getDb().transaction(() => {
     const db = getDb();
     const old = db.prepare('SELECT * FROM wishes WHERE owner_id=? AND request_key=?').get(ownerId,key);
     if (old) { if (old.request_json !== canonical) fail(409,'这次提交内容已改变，请重新发起'); return view(old,ownerId); }
     if (!user(ownerId) || user(ownerId).is_virtual) fail(403,'当前账号不可发起心愿');
     if (db.prepare("SELECT COUNT(*) n FROM wishes WHERE owner_id=? AND created_at>=?").get(ownerId,new Date(Date.now()-86400000).toISOString()).n >= 20) fail(429,'今天发起的心愿较多，请明天再试');
-    if (input.enrollmentId) {
-      const { en } = sourceOrder(input.enrollmentId);
-      if (!en) fail(404,'报名订单不存在');
-      if (en.user_id !== ownerId) fail(403,'只能关联自己的行程订单');
-      if (db.prepare('SELECT 1 FROM wishes WHERE enrollment_id=?').get(en.id)) fail(409,'这笔订单已有心愿，请前往我的心意簿查看');
-      if (!orderInfo(en.id)?.canPay) fail(409,'这笔订单当前不可付款，请重新选择');
-      input.recipientName = maskName(en.traveler_name || user(ownerId).nickname);
-    }
+    if (input.enrollmentId) fail(400, '新心愿不支持关联付款订单');
     const token = crypto.randomBytes(24).toString('base64url');
     const result = db.prepare('INSERT INTO wishes(token,owner_id,request_key,request_json,kind,title,recipient_name,note,enrollment_id,created_at) VALUES(?,?,?,?,?,?,?,?,?,?)')
       .run(token,ownerId,key,canonical,input.kind,input.title,input.recipientName,input.note,input.enrollmentId,new Date().toISOString());
+    if (input.tasks) {
+      const insert = db.prepare('INSERT INTO wish_tasks(wish_id,title) VALUES(?,?)');
+      for (const title of input.tasks) insert.run(result.lastInsertRowid,title);
+    }
     return view(db.prepare('SELECT * FROM wishes WHERE id=?').get(result.lastInsertRowid),ownerId);
-  })();
+  }).immediate();
 }
 function list(viewerId, query = {}) {
   const limit = Math.min(50,Math.max(1,Number.parseInt(query.limit,10) || 30));
@@ -139,21 +147,22 @@ function list(viewerId, query = {}) {
   const items = rows.slice(0,limit);
   return { items:items.map(w=>view(w,viewerId)),hasMore:rows.length>limit,nextCursor:rows.length>limit ? String(items[items.length-1].id) : null };
 }
-function orders(ownerId) {
-  const rows = getDb().prepare("SELECT id,traveler_name FROM enrollments WHERE user_id=? AND status='joined' AND pay_status='unpaid' AND id NOT IN (SELECT enrollment_id FROM wishes WHERE enrollment_id IS NOT NULL) ORDER BY id DESC").all(ownerId);
-  return {items:rows.map(en=>({en,info:orderInfo(en.id)})).filter(x=>x.info?.canPay).map(({en,info})=>({enrollmentId:en.id,...info,recipientName:maskName(en.traveler_name || user(ownerId)?.nickname),travelerName:maskName(en.traveler_name || user(ownerId)?.nickname)}))};
+function checkRevision(w, viewerId, revision) {
+  if (!user(viewerId)) fail(401,'账号已注销');
+  if (w.enrollment_id) fail(409, '历史订单心愿仅供查看');
+  if (!Number.isSafeInteger(revision) || revision !== w.revision) fail(409,'心愿状态已变化，请刷新后再试');
 }
 function mutate(token, viewerId, action, revision) {
   return getDb().transaction(() => {
     const w = rowFor(token);
-    if (!user(viewerId)) fail(401,'账号已注销');
-    if (!Number.isSafeInteger(revision) || revision !== w.revision) fail(409,'心愿状态已变化，请刷新后再试');
+    checkRevision(w,viewerId,revision);
+    const team = !!getDb().prepare('SELECT 1 FROM wish_tasks WHERE wish_id=?').get(w.id);
     if (action === 'close') {
       if (w.owner_id !== viewerId) fail(403,'只有发起人可以关闭心愿');
-      if (w.status === 'closed') fail(409,'心愿已关闭');
+      if (w.status === 'closed' || (team && w.status !== 'open')) fail(409,'心愿已结束');
       getDb().prepare("UPDATE wishes SET status='closed',revision=revision+1 WHERE id=?").run(w.id);
     } else {
-      if (w.enrollment_id) fail(409,'旅行订单请通过真实订单付款，无需认领安排');
+      if (team) fail(409,'请选择一件分工事项进行操作');
       if (w.status !== 'open') fail(409,'心愿已结束');
       if (action === 'claim') {
         if (viewerId === w.owner_id) fail(403,'不能认领自己发起的心愿');
@@ -167,10 +176,41 @@ function mutate(token, viewerId, action, revision) {
         else fail(400,'操作无效');
       }
     }
-    if (action === 'close') { if (w.claimed_by) notify(w,w.claimed_by,'close'); }
-    else notify(w,w.owner_id,action);
+    if (action === 'close') {
+      if (w.claimed_by) notify(w,w.claimed_by,'close');
+      const helpers = getDb().prepare('SELECT DISTINCT claimed_by FROM wish_tasks WHERE wish_id=? AND claimed_by!=?').all(w.id,viewerId);
+      for (const helper of helpers) notify(w,helper.claimed_by,'close');
+    } else notify(w,w.owner_id,action);
     return view(rowFor(token),viewerId);
-  })();
+  }).immediate();
+}
+function mutateTask(token, viewerId, taskId, action, body) {
+  if (!['claim','release','complete'].includes(action)) fail(400,'操作无效');
+  if (!body || typeof body !== 'object' || Array.isArray(body) || Object.keys(body).some(k => k !== 'revision')) fail(400,'分工操作仅支持提交心愿版本');
+  const db = getDb();
+  return db.transaction(() => {
+    const w = rowFor(token);
+    checkRevision(w,viewerId,body.revision);
+    if (w.status !== 'open') fail(409,'心愿已结束');
+    const task = db.prepare('SELECT * FROM wish_tasks WHERE wish_id=? AND id=?').get(w.id,taskId);
+    if (!task) fail(404,'分工事项不存在');
+    if (task.completed_at) fail(409,'这件事项已完成');
+    const now = new Date().toISOString();
+    if (action === 'claim') {
+      if (task.claimed_by) fail(409,'这件事项已被认领');
+      db.prepare('UPDATE wish_tasks SET claimed_by=? WHERE id=?').run(viewerId,task.id);
+      participate(w,viewerId);
+    } else {
+      if (task.claimed_by !== viewerId) fail(403,'只有这件事项的认领人可以操作');
+      if (action === 'release') db.prepare('UPDATE wish_tasks SET claimed_by=NULL WHERE id=?').run(task.id);
+      else db.prepare('UPDATE wish_tasks SET completed_at=? WHERE id=?').run(now,task.id);
+    }
+    const finished = action === 'complete' && !db.prepare('SELECT 1 FROM wish_tasks WHERE wish_id=? AND completed_at IS NULL').get(w.id);
+    db.prepare('UPDATE wishes SET status=?,completed_at=?,revision=revision+1 WHERE id=?')
+      .run(finished ? 'completed' : 'open',finished ? now : null,w.id);
+    if (viewerId !== w.owner_id) notify(w,w.owner_id,'task_'+action,task);
+    return view(rowFor(token),viewerId);
+  }).immediate();
 }
 async function bless(token, viewerId, body = {}) {
   const key = requestKey(body.idempotencyKey);
@@ -179,6 +219,7 @@ async function bless(token, viewerId, body = {}) {
   return getDb().transaction(() => {
     const w = rowFor(token), db = getDb();
     if (!user(viewerId)) fail(401,'账号已注销');
+    if (w.enrollment_id) fail(409, '历史订单心愿仅供查看');
     const old = db.prepare('SELECT * FROM wish_blessings WHERE wish_id=? AND user_id=?').get(w.id,viewerId);
     if (old) {
       if (old.request_key !== key || old.message !== message) fail(409,'你已经送过祝福了');
@@ -191,17 +232,9 @@ async function bless(token, viewerId, body = {}) {
     return view(w,viewerId);
   })();
 }
-function canLinkEnrollment(enrollmentId) {
-  const id = Number(enrollmentId);
-  if (!Number.isSafeInteger(id) || id <= 0) return false;
-  if (getDb().prepare('SELECT 1 FROM wishes WHERE enrollment_id=?').get(id)) return false;
-  return !!orderInfo(id)?.canPay;
-}
-function payment(token,viewerId) {
+function payment(token) {
   const w = rowFor(token);
-  if (!w.enrollment_id) fail(400,'这份心愿仅支持认领安排，无需付款');
-  if (w.status !== 'open' || !orderInfo(w.enrollment_id)?.canPay) fail(409,'心愿或订单状态已变化，当前不能付款');
-  if (!user(viewerId) || user(viewerId).is_virtual) fail(403,'当前账号不可付款');
-  return { token:ensurePayShareToken(w.enrollment_id),mode:'split' };
+  if (w.enrollment_id) fail(409, '历史订单心愿仅供查看');
+  fail(400,'这份心愿无需付款');
 }
-module.exports = { CATEGORIES,create,list,orders,detail:(token,uid)=>view(rowFor(token),uid),mutate,bless,payment,canLinkEnrollment };
+module.exports = { CATEGORIES,create,list,detail:(token,uid)=>view(rowFor(token),uid),mutate,mutateTask,bless,payment };

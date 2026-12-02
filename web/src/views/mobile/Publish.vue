@@ -352,7 +352,7 @@ async function advance() {
 .publish-route-preview strong { display:block; font-size:15px; line-height:1.55; margin:4px 0; }
 .publish-route-preview small { color:#94869f; font-size:10px; }
 .publish-loading { color:#a396b1; font-size:12px; padding:15px 0; }
-.publish-kinds { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin-bottom:20px; }
+.publish-kinds { display:grid; grid-template-columns:repeat(auto-fit,minmax(74px,1fr)); gap:8px; margin-bottom:20px; }
 .publish-kinds button { display:flex; align-items:center; flex-direction:column; gap:9px; padding:12px 6px; border-radius:12px; border:1px solid #eae5ef; background:#fff; color:#796c85; cursor:pointer; }
 .publish-kinds .travel-icon { width:25px; height:25px; }
 .publish-kind-guide { border:1px solid #e8dff1; background:#f8f4fc; padding:14px 16px; border-radius:14px; margin:0 0 19px; color:#5b3b8c; }

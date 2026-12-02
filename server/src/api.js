@@ -48,7 +48,7 @@ const {
 } = require("./services/home");
 const { offerMeta, liveMemberPrice, liveStudentPrice, flagOn } = require("./services/offer");
 const { publicUserProfile, updateScheduleTrip, chainItem, galleryOfSchedule } = require("./services/trip");
-const { activityCoverPath, activityCoverBlob } = require("./services/activity-cover");
+const { KINDS: activityKinds, activityCoverPath, activityCoverBlob } = require("./services/activity-cover");
 const { activityGroupInput, canViewActivityGroup, uploadedGroupQrImage } = require("./services/activity-group");
 const { assertEnrollmentOpen } = require("./services/enroll");
 const { thumbPublicPath } = require("./services/thumbs");
@@ -2120,12 +2120,12 @@ router.post("/trips", authUser, async (req, res) => {
   } catch (e) {
     return res.status(e.status || 400).json({ ok: false, message: e.message });
   }
-  const kinds = ["掼蛋", "跑步", "电影", "招募"];
+  const kinds = activityKinds.map((kind) => kind.key);
   const activityKind = kinds.includes(String(b.activityKind || "").trim())
     ? String(b.activityKind).trim()
     : kinds.find((k) => title.includes(k)) || "";
   const category = isActivity ? activityKind || b.category || "同城" : tagNames[0] || b.category || "山水";
-  const cover = b.cover || (isActivity ? activityCoverPath([title, activityKind, category].filter(Boolean).join(" ")) : "");
+  const cover = b.cover || (isActivity ? activityCoverPath(activityKind || [title, category].join(" ")) : "");
   const routeInfo = db()
     .prepare(
       `INSERT INTO routes (code,title,subtitle,days,distance_km,difficulty,category,region,season,tags_json,cover,gallery_json,min_group_size,description,highlights_json,itinerary_json,fee_include,fee_exclude,equipment,notices,meetup_json,status)
@@ -2373,9 +2373,9 @@ function mapUserOrder(e, req, reviewed, refunds) {
   const { refund_rules_json, wish_token, ...rest } = e;
   return {
     wishToken: wish_token || null,
-    canLinkWish: require("./services/wishes").canLinkEnrollment(e.id),
+    canLinkWish: false,
     ...rest,
-    cover: attachAssetHost(req, e.cover || (e.channel === "activity" ? activityCoverPath([e.title, e.category].join(" ")) : "")),
+    cover: attachAssetHost(req, e.cover || (e.channel === "activity" ? activityCoverPath(activityCoverBlob(e)) : "")),
     category: e.category || "",
     activityKind: e.channel === "activity" ? e.category || "同城" : "",
     idCard: maskIdCard(e.id_card),

@@ -44,37 +44,43 @@ async function deleteAccount(userId) {
     }
   }
 
-  // A departed friend must not leave an unfulfilled wish permanently locked.
-  db.prepare("UPDATE wishes SET claimed_by=NULL,claimed_at=NULL,revision=revision+1 WHERE claimed_by=? AND status='open' AND completed_at IS NULL").run(userId);
-  db.prepare("DELETE FROM favorites WHERE user_id=?").run(userId);
-  db.prepare("DELETE FROM companions WHERE user_id=?").run(userId);
-  db.prepare("DELETE FROM follows WHERE user_id=? OR target_user_id=?").run(userId, userId);
-  db.prepare("DELETE FROM user_notices WHERE user_id=?").run(userId);
-  db.prepare("DELETE FROM bank_cards WHERE user_id=?").run(userId);
-  db.prepare(
-    `UPDATE users SET
-      phone=NULL,
-      password_hash=NULL,
-      wechat_openid=NULL,
-      wechat_unionid=NULL,
-      nickname='已注销用户',
-      avatar='',
-      gender=NULL,
-      birthday=NULL,
-      id_card=NULL,
-      real_name=NULL,
-      id_verified=0,
-      hometown=NULL,
-      company_name=NULL,
-      is_member=0,
-      member_level=1,
-      member_expire_at=NULL,
-      points=0,
-      wallet_balance=0,
-      wallet_pin_hash=NULL,
-      deleted_at=datetime('now','localtime')
-     WHERE id=?`
-  ).run(userId);
+  db.transaction(() => {
+    // A departed friend must not leave an unfulfilled wish permanently locked.
+    db.prepare("UPDATE wishes SET claimed_by=NULL,claimed_at=NULL,revision=revision+1 WHERE claimed_by=? AND status='open' AND completed_at IS NULL").run(userId);
+    db.prepare(`UPDATE wishes SET revision=revision+1 WHERE status='open' AND id IN
+      (SELECT wish_id FROM wish_tasks WHERE claimed_by=? AND completed_at IS NULL)`).run(userId);
+    db.prepare(`UPDATE wish_tasks SET claimed_by=NULL WHERE claimed_by=? AND completed_at IS NULL
+      AND wish_id IN (SELECT id FROM wishes WHERE status='open')`).run(userId);
+    db.prepare("DELETE FROM favorites WHERE user_id=?").run(userId);
+    db.prepare("DELETE FROM companions WHERE user_id=?").run(userId);
+    db.prepare("DELETE FROM follows WHERE user_id=? OR target_user_id=?").run(userId, userId);
+    db.prepare("DELETE FROM user_notices WHERE user_id=?").run(userId);
+    db.prepare("DELETE FROM bank_cards WHERE user_id=?").run(userId);
+    db.prepare(
+      `UPDATE users SET
+        phone=NULL,
+        password_hash=NULL,
+        wechat_openid=NULL,
+        wechat_unionid=NULL,
+        nickname='已注销用户',
+        avatar='',
+        gender=NULL,
+        birthday=NULL,
+        id_card=NULL,
+        real_name=NULL,
+        id_verified=0,
+        hometown=NULL,
+        company_name=NULL,
+        is_member=0,
+        member_level=1,
+        member_expire_at=NULL,
+        points=0,
+        wallet_balance=0,
+        wallet_pin_hash=NULL,
+        deleted_at=datetime('now','localtime')
+       WHERE id=?`
+    ).run(userId);
+  }).immediate();
 
   return { ok: true };
 }

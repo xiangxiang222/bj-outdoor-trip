@@ -29,6 +29,13 @@ const KINDS = [
       { key: "content", label: "参与内容", placeholder: "例如：作品交流、校园拍摄和新成员介绍", required: true },
       { key: "requirements", label: "报名要求", placeholder: "例如：无需专业设备，带手机即可", required: false }
     ] },
+  { key: "城市漫步", label: "城市漫步", hint: "街巷散步", slug: "citywalk", icon: "map", title: "这次想走哪条街？", description: "先看起终点、步行距离和时长，再安排返程。", notice: "留意终点和返程交通，途中离队前请告诉发起人。", publishLabel: "发起城市漫步", titlePlaceholder: "例如：什刹海湖畔散步", descriptionPlaceholder: "可以补充途中想看的风景、休息点和雨天安排。",
+    fields: [
+      { key: "distance", label: "步行距离", placeholder: "例如：全程约 3 公里", required: true },
+      { key: "duration", label: "预计时长", placeholder: "例如：约 90 分钟，含中途休息", required: true },
+      { key: "route", label: "漫步路线", placeholder: "例如：什刹海地铁站集合，经银锭桥到鼓楼", required: true },
+      { key: "stops", label: "沿途停留", placeholder: "例如：在银锭桥拍照，自由休息 10 分钟", required: false }
+    ] },
 ];
 const WEEKDAY = ["日", "一", "二", "三", "四", "五", "六"];
 const DAY = 86400000;
@@ -37,6 +44,7 @@ function kindByKey(key) {
 }
 function exactKind(value) {
   const key = String(value || "").trim();
+  if (/^city\s?walk$/i.test(key)) return kindByKey("城市漫步");
   return kindByKey(key) || ({ 社团: kindByKey("招募"), 社团招募: kindByKey("招募"), 夜跑: kindByKey("跑步"), 慢跑: kindByKey("跑步"), 约跑: kindByKey("跑步"), 观影: kindByKey("电影"), 看电影: kindByKey("电影"), 打牌: kindByKey("掼蛋") })[key] || null;
 }
 function kindOf(row) {
@@ -54,6 +62,7 @@ function kindOf(row) {
   if (/跑步|夜跑|慢跑|约跑/.test(text)) return kindByKey("跑步");
   if (/电影|观影/.test(text)) return kindByKey("电影");
   if (/招募|社团/.test(text)) return kindByKey("招募");
+  if (/城市漫步|city\s?walk/i.test(text)) return kindByKey("城市漫步");
   return null;
 }
 function chinaDay(now) {
@@ -126,6 +135,13 @@ function activityRows(rows, opts, now) {
   const todayStamp = dayStamp(today);
   if (opts.time === "today") list = list.filter((row) => String(row.startDate || row.start_date).slice(0, 10) === today);
   if (opts.time === "week") list = list.filter((row) => isThisWeek(row.startDate || row.start_date, now));
+  if (opts.time === "evening") {
+    list = list.filter((row) => {
+      const weekday = new Date(dayStamp(row.startDate || row.start_date)).getUTCDay();
+      const time = String(row.meetupTime || row.meetup_time || "").trim();
+      return weekday >= 1 && weekday <= 5 && /^(18|19|2[0-3]):[0-5]\d$/.test(time);
+    });
+  }
   if (opts.time === "weekend") {
     const weekday = new Date(todayStamp).getUTCDay();
     const first = weekday === 0 ? todayStamp - DAY : todayStamp + ((6 - weekday + 7) % 7) * DAY;
@@ -134,7 +150,8 @@ function activityRows(rows, opts, now) {
       return stamp >= Math.max(todayStamp, first) && stamp <= first + DAY;
     });
   }
-  if (opts.freeOnly) list = list.filter((row) => priceOf(row) === 0);
+  const budgetMax = opts.freeOnly ? 0 : opts.budgetMax;
+  if (Number.isFinite(budgetMax)) list = list.filter((row) => priceOf(row) <= budgetMax);
   if (opts.availableOnly) list = list.filter((row) => !activityFacts(row, now).full);
   return list;
 }
@@ -160,12 +177,18 @@ function activityDetails(row) {
   const head = description.slice(7).split("\n\n")[0];
   const kind = kindOf(row);
   const fields = kind ? kind.fields : KINDS.reduce((all, k) => all.concat(k.fields), []);
-  return head.split("\n").map((line) => {
+  const details = head.split("\n").map((line) => {
     const split = line.indexOf("：");
     const label = line.slice(0, split);
     const value = line.slice(split + 1).trim();
     return split > 0 && value && fields.some((field) => field.label === label) ? { label, value } : null;
   }).filter(Boolean).slice(0, 4);
+  // Walks may have been saved with the route first. Keep distance and duration
+  // together in the two-field preview, regardless of the stored line order.
+  if (kind && kind.slug === "citywalk") {
+    return fields.map((field) => details.find((item) => item.label === field.label)).filter(Boolean);
+  }
+  return details;
 }
 function activityBody(row) {
   const description = String((row && row.route && row.route.description) || (row && row.description) || "");

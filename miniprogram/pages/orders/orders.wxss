@@ -47,3 +47,7 @@
 .od-ph.icon-club > view:nth-child(2) { left:92rpx; top:59rpx; width:23rpx; height:23rpx; }
 .od-ph.icon-club > view:nth-child(3) { top:88rpx; left:35rpx; width:47rpx; height:30rpx; border:2rpx solid #9d7db7; border-bottom:0; border-radius:30rpx 30rpx 0 0; }
 .od-ph.icon-club text { left:77rpx; top:84rpx; font-size:33rpx; }
+
+.od-ph.icon-citywalk > view:nth-child(n) { top:58rpx; left:42rpx; width:27rpx; height:60rpx; box-sizing:border-box; border:2rpx solid #9d7db7; transform:skewY(-22deg); }
+.od-ph.icon-citywalk > view:nth-child(2) { left:68rpx; transform:skewY(22deg); }
+.od-ph.icon-citywalk > view:nth-child(3) { left:94rpx; }

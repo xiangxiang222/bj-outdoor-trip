@@ -85,16 +85,22 @@ async function main() {
       catch (e) { report.cases.push({ name, pass: false, error: e.message }); console.error(`FAIL ${name}: ${e.message}`); }
     }
     const activityDate = new Date(Date.now() + 86400000 + 8 * 3600000).toISOString().slice(0, 10);
+    const tomorrow = new Date(activityDate + "T00:00:00Z");
+    const friday = new Date(tomorrow);
+    friday.setUTCDate(friday.getUTCDate() + (5 - friday.getUTCDay() + 7) % 7);
+    const fridayDate = friday.toISOString().slice(0, 10);
+    const saturdayDate = new Date(friday.getTime() + 86400000).toISOString().slice(0, 10);
     const activityFixtures = [
       { kind: "掼蛋", title: "下班后的新手掼蛋局", city: "海淀", place: "五道口咖啡馆", price: 28 },
       { kind: "跑步", title: "朝阳公园 5 公里轻松跑", city: "朝阳", place: "朝阳公园南门", price: 0 },
-      { kind: "电影", title: "周末一起看一场电影", city: "朝阳", place: "三里屯电影院大厅", price: 0 },
-      { kind: "招募", title: "校园摄影社新朋友见面会", city: "海淀", place: "校园图书馆东门", price: 0 },
+      { kind: "电影", title: "周末一起看一场电影", city: "朝阳", place: "三里屯电影院大厅", price: 45, date: saturdayDate },
+      { kind: "招募", title: "校园摄影社新朋友见面会", city: "海淀", place: "校园图书馆东门", price: 0, time: "17:59" },
+      { kind: "城市漫步", title: "什刹海湖畔漫步", city: "西城", place: "什刹海地铁站", price: 0, time: "18:00" },
     ];
     for (const fixture of activityFixtures) {
       const response = await fetch(origin + "/api/trips", {
         method: "POST", headers: { authorization: `Bearer ${userToken}`, "content-type": "application/json" },
-        body: JSON.stringify({ channel: "activity", activityKind: fixture.kind, title: fixture.title, startDate: activityDate, meetupTime: "19:30", meetupPoint: fixture.place, city: fixture.city, minGroupSize: 4, maxSeats: 12, originPrice: fixture.price, offerType: fixture.price ? "full" : "free", description: "浏览器隔离测试活动" }),
+        body: JSON.stringify({ channel: "activity", activityKind: fixture.kind, title: fixture.title, startDate: fixture.date || fridayDate, meetupTime: fixture.time || "19:30", meetupPoint: fixture.place, city: fixture.city, minGroupSize: 4, maxSeats: 12, originPrice: fixture.price, offerType: fixture.price ? "full" : "free", description: "浏览器隔离测试活动" }),
       });
       assert.equal(response.status, 200, "Create isolated activity fixture");
       fixture.id = (await response.json()).data.id;
@@ -107,9 +113,9 @@ async function main() {
       try {
         await goto(p, "/m/activities");
         await p.locator(".activity-card").first().waitFor();
-        assert.equal(await p.locator(".activity-card").count(), 4);
+        assert.equal(await p.locator(".activity-card").count(), activityFixtures.length);
         assert.equal(await p.locator(".activity-more-filters").count(), 0, "advanced options start collapsed");
-        await p.getByRole("button", { name: /掼蛋.*牌桌见朋友/ }).click();
+        await p.getByRole("button", { name: "掼蛋", exact: true }).click();
         assert.equal(new URL(p.url()).searchParams.get("kind"), "掼蛋");
         await p.waitForFunction(() => document.querySelectorAll(".activity-card").length === 1);
         assert.match(await p.locator(".activity-card").innerText(), /下班后的新手掼蛋局/);
@@ -127,8 +133,54 @@ async function main() {
         assert.match(await p.locator(".activity-card").innerText(), /摄影社/);
         assert.match(await p.locator(".activity-result-count").innerText(), /1 场可参与/);
         await p.getByRole("button", { name: /清空筛选/ }).click();
-        await p.getByRole("button", { name: /跑步.*跑出好心情/ }).click();
+        await p.getByRole("button", { name: "跑步", exact: true }).click();
         await p.screenshot({ path: path.join(output, "activity-running.png"), fullPage: true });
+      } finally { await p.close(); }
+    });
+    await test("budget filters use the displayed price and retain the selected amount when collapsed", async () => {
+      const p = await pageFor();
+      try {
+        await goto(p, "/m/activities");
+        const cards = p.locator(".activity-card");
+        await cards.first().waitFor();
+        await p.locator(".activity-filter-toggle").click();
+        const budgets = p.getByRole("group", { name: "人均报名费" });
+        await budgets.getByRole("button", { name: "30 元以内", exact: true }).click();
+        await p.waitForFunction(() => document.querySelectorAll(".activity-card").length === 4);
+        assert.equal(await cards.filter({ hasText: "周末一起看一场电影" }).count(), 0);
+        assert.equal(await cards.filter({ hasText: "下班后的新手掼蛋局" }).count(), 1);
+        await p.locator(".activity-filter-toggle").click();
+        assert.equal(await p.locator(".activity-more-filters").count(), 0);
+        assert.match(await p.locator(".results-summary").innerText(), /30 元以内/);
+
+        await p.locator(".activity-filter-toggle").click();
+        await budgets.getByRole("button", { name: "50 元以内", exact: true }).click();
+        await p.waitForFunction(() => document.querySelectorAll(".activity-card").length === 5);
+        const movie = cards.filter({ hasText: "周末一起看一场电影" });
+        assert.match(await movie.locator(".activity-card-price").innerText(), /45/);
+        await p.locator(".activity-filter-toggle").click();
+        assert.match(await p.locator(".results-summary").innerText(), /50 元以内/);
+      } finally { await p.close(); }
+    });
+    await test("weekday evening activity filter includes 18:00, excludes 17:59 and weekends, and combines with interest", async () => {
+      const p = await pageFor();
+      try {
+        await goto(p, "/m/activities");
+        await p.locator(".activity-card").first().waitFor();
+        await p.getByRole("button", { name: /工作日晚间/ }).click();
+        const cards = p.locator(".activity-card");
+        await p.waitForFunction(() => document.querySelectorAll(".activity-card").length === 3);
+        const result = await cards.allInnerTexts();
+        for (const name of ["下班后的新手掼蛋局", "朝阳公园 5 公里轻松跑", "什刹海湖畔漫步"]) {
+          assert.ok(result.some((card) => card.includes(name)), name);
+        }
+        assert.ok(result.every((card) => !card.includes("校园摄影社") && !card.includes("周末一起看一场电影")));
+        await p.getByRole("button", { name: "城市漫步", exact: true }).click();
+        await p.waitForFunction(() => document.querySelectorAll(".activity-card").length === 1);
+        assert.match(await cards.innerText(), /什刹海湖畔漫步/);
+        await cards.click();
+        await p.waitForURL((url) => url.pathname === `/m/schedule/${activityFixtures.find((item) => item.kind === "城市漫步").id}`);
+        assert.match(await p.locator(".city-heading").innerText(), /城市漫步/);
       } finally { await p.close(); }
     });
     await test("guest activity publishing preserves the selected interest after login", async () => {
@@ -221,10 +273,16 @@ async function main() {
       } finally { await p.close(); }
     });
     await test("all activity interests expose their own required publishing information", async () => {
-      for (const [kind, ids] of [["掼蛋", ["level", "rules", "duration", "cost"]], ["电影", ["film", "session", "tickets", "agreement"]], ["招募", ["organization", "audience", "content", "requirements"]]]) {
+      for (const [kind, ids] of [["掼蛋", ["level", "rules", "duration", "cost"]], ["电影", ["film", "session", "tickets", "agreement"]], ["招募", ["organization", "audience", "content", "requirements"]], ["城市漫步", ["route", "distance", "duration", "stops"]]]) {
         const p = await pageFor();
         try {
-          await goto(p, "/m/publish?channel=activity&kind=" + encodeURIComponent(kind));
+          if (kind === "城市漫步") {
+            await goto(p, "/m/activities?kind=" + encodeURIComponent(kind));
+            await p.getByRole("button", { name: /^发起城市漫步/ }).first().click();
+            await p.waitForURL((url) => url.pathname === "/m/publish" && url.searchParams.get("kind") === kind);
+          } else {
+            await goto(p, "/m/publish?channel=activity&kind=" + encodeURIComponent(kind));
+          }
           await p.locator("#publish-title").fill(`${kind}浏览器验证`);
           await p.getByRole("button", { name: /下一步/ }).click();
           await p.locator("#publish-place").fill("测试集合地");
@@ -233,6 +291,18 @@ async function main() {
           for (const id of ids) assert.ok(await p.locator("#activity-" + id).isVisible(), `${kind}: ${id}`);
           await p.getByRole("button", { name: /下一步/ }).click();
           assert.ok(await p.getByRole("alert").isVisible(), `${kind} requires its core information`);
+          if (kind === "城市漫步") {
+            await p.locator("#activity-route").fill("什刹海至鼓楼");
+            await p.locator("#activity-distance").fill("3 公里");
+            await p.locator("#activity-duration").fill("90 分钟");
+            await p.getByRole("button", { name: /下一步/ }).click();
+            assert.match(await p.locator(".publish-activity-summary").innerText(), /漫步路线.*什刹海至鼓楼/s);
+            await p.locator(".publish-page button[type=submit]").click();
+            await p.waitForURL((url) => /^\/m\/schedule\/\d+$/.test(url.pathname));
+            assert.match(await p.locator(".activity-detail-brief").innerText(), /步行距离.*3 公里.*预计时长.*90 分钟/s);
+            await p.getByRole("tab", { name: "活动介绍", exact: true }).click();
+            assert.match(await p.locator(".activity-description-card").innerText(), /步行距离.*3 公里.*预计时长.*90 分钟.*漫步路线.*什刹海至鼓楼/s);
+          }
           if (kind === "电影") await p.screenshot({ path: path.join(output, "activity-movie-publish.png"), fullPage: true });
         } finally { await p.close(); }
       }

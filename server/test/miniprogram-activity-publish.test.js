@@ -54,6 +54,7 @@ const CASES = [
   ["跑步", { distance: "5 公里", pace: "7分/公里", route: "公园环线", equipment: "跑鞋和饮水" }, ["跑步距离：5 公里", "参考配速：7分/公里", "跑步路线：公园环线", "装备提示：跑鞋和饮水"]],
   ["电影", { film: "具体影片", session: "影院一号厅 19:30", tickets: "自行购票", agreement: "提前20分钟集合" }, ["影片名称：具体影片", "影院与场次：影院一号厅 19:30", "购票方式：自行购票", "观影约定：提前20分钟集合"]],
   ["招募", { organization: "校园摄影社", audience: "在校师生", content: "作品交流", requirements: "手机即可" }, ["社团名称：校园摄影社", "招募对象：在校师生", "参与内容：作品交流", "报名要求：手机即可"]],
+  ["城市漫步", { route: "湖边到鼓楼", distance: "3 公里", duration: "90 分钟", stops: "银锭桥" }, ["步行距离：3 公里", "预计时长：90 分钟", "漫步路线：湖边到鼓楼", "沿途停留：银锭桥"]],
 ];
 const tap = (key) => ({ currentTarget: { dataset: { key } } });
 const input = (key, value) => ({ currentTarget: { dataset: { k: key, key } }, detail: { value } });

@@ -34,6 +34,15 @@ function createSchema(db) {
     );
     CREATE UNIQUE INDEX IF NOT EXISTS wishes_enrollment ON wishes(enrollment_id) WHERE enrollment_id IS NOT NULL;
     CREATE INDEX IF NOT EXISTS wishes_owner ON wishes(owner_id,id);
+    CREATE TABLE IF NOT EXISTS wish_tasks (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      wish_id INTEGER NOT NULL REFERENCES wishes(id) ON DELETE CASCADE,
+      title TEXT NOT NULL,
+      claimed_by INTEGER REFERENCES users(id) ON DELETE SET NULL,
+      completed_at TEXT,
+      UNIQUE(wish_id, title)
+    );
+    CREATE INDEX IF NOT EXISTS wish_tasks_claimant ON wish_tasks(claimed_by) WHERE claimed_by IS NOT NULL;
     CREATE TABLE IF NOT EXISTS wish_participants (
       wish_id INTEGER NOT NULL REFERENCES wishes(id) ON DELETE CASCADE,
       user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
