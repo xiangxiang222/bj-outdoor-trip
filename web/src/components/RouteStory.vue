@@ -1,7 +1,11 @@
 <template>
-  <div v-if="groups.length" class="route-story">
+  <div v-if="groups.length" class="route-story" :class="{ illustrated }">
     <template v-for="(group, i) in groups" :key="i">
-      <p v-if="group.type === 'text'" class="story-text">
+      <div v-if="group.type === 'stop'" class="story-stop">
+        <h3>{{ group.title }}</h3>
+        <p class="story-text">{{ group.body }}</p>
+      </div>
+      <p v-else-if="group.type === 'text'" class="story-text">
         <template v-for="(line, j) in linkedLines(group.body)" :key="j">
           <br v-if="j" />
           <a v-if="line.url" :href="line.url" target="_blank" rel="noopener noreferrer">{{ line.text }}</a>
@@ -10,12 +14,12 @@
       </p>
       <div v-else-if="group.items.length > 1" class="story-film">
         <figure v-for="(block, j) in group.items" :key="block.url + j" class="story-fig">
-          <img :src="block.url" :alt="block.caption || ''" @click="$emit('preview', block.url)" />
+          <img :src="block.url" :alt="block.caption || ''" loading="lazy" @click="$emit('preview', block.url)" />
           <figcaption v-if="block.caption">{{ block.caption }}</figcaption>
         </figure>
       </div>
       <figure v-else class="story-fig">
-        <img :src="group.items[0].url" :alt="group.items[0].caption || ''" @click="$emit('preview', group.items[0].url)" />
+        <img :src="group.items[0].url" :alt="group.items[0].caption || ''" loading="lazy" @click="$emit('preview', group.items[0].url)" />
         <figcaption v-if="group.items[0].caption">{{ group.items[0].caption }}</figcaption>
       </figure>
     </template>
@@ -28,6 +32,7 @@ import { groupStoryBlocks } from "@/utils/story";
 
 const props = defineProps({
   blocks: { type: Array, default: () => [] },
+  illustrated: { type: Boolean, default: false },
 });
 defineEmits(["preview"]);
 
@@ -83,4 +88,9 @@ function linkedLines(body) {
   scroll-snap-align: start;
 }
 .story-film .story-fig img { height: 168px; }
+.illustrated { gap: 16px; }
+.illustrated .story-fig img { height: auto; aspect-ratio: 4 / 3; }
+.illustrated .story-film .story-fig { flex-basis: 88%; }
+.story-stop { margin-top: 6px; }
+.story-stop h3 { margin: 0 0 6px; font-size: calc(16px * var(--ui-scale)); color: var(--thu); }
 </style>

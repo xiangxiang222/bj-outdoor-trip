@@ -25,6 +25,16 @@ describe("groupStoryBlocks", () => {
       { type: "text", body: "上梁" },
     ]);
   });
+
+  it("keeps a guide stop heading separate from its walking directions", () => {
+    expect(groupStoryBlocks([
+      { type: "text", body: "津湾广场\n沿岸步行至解放桥", role: "stop" },
+      { type: "image", url: "/bridge.jpg", caption: "从西岸看桥" },
+    ])).toEqual([
+      { type: "stop", title: "津湾广场", body: "沿岸步行至解放桥" },
+      { type: "images", items: [{ type: "image", url: "/bridge.jpg", caption: "从西岸看桥" }] },
+    ]);
+  });
 });
 
 describe("storyAlbum", () => {

@@ -5,77 +5,175 @@
     "region": "天津市 / 和平区",
     "category": "城市漫步",
     "days": 1,
-    "subtitle": "从民园的长廊走到老银行的石柱，再沿海河回到天津站。",
+    "subtitle": "从小洋楼的门脸、老银行的石柱，一直走到海河的钢桥。",
     "tags": [
       "建筑",
       "城市漫步",
       "摄影",
       "高铁出游"
     ],
+    "overview": [
+      "上午沿五大道的街巷慢走。小白楼一出地铁先见大圆顶；顺着重庆道看庆王府藏在灰墙里的拱门，再走进民园，抬头看一圈红砖长廊怎么把球场围起来。",
+      "午后把视线移到解放北路。对着80号看一排正面石柱，再站到82号路口看石柱如何绕过转角。最后从津湾亲水平台看解放桥，过桥后回望，上午近看过的细部，变成海河岸边整齐的屋顶轮廓。"
+    ],
+    "highlights": [
+      "小白楼出站即可看天津音乐厅的圆顶和三角山花。",
+      "重庆道55号到83号门牌顺着走，把庆王府门楼和民园红砖拱廊放在同一段街巷里。",
+      "民园广场留三种视角：外侧拱廊、下沉区台阶、中央草坪边的弧形看台。",
+      "解放北路80号、82号相邻，近距离对照直排八根石柱与绕街角展开的立面。",
+      "海河两岸各取一个视角：津湾侧看钢桥，天津站南广场侧回望红瓦屋顶。"
+    ],
     "stops": [
       {
-        "name": "五大道·民园广场",
-        "location": "和平区重庆道，民园体育场历史街区",
-        "visit": "沿重庆道看不同的门楣、阳台和围墙，再到民园广场看环形长廊与中央草坪的关系。沿街旧居只作外观观察。",
-        "access": "天津站乘地铁3号线至营口道，换1号线到小白楼，再步行入街区。遇活动围挡沿街绕行。"
+        "name": "小白楼·天津音乐厅",
+        "location": "和平区建设路88号，天津音乐厅临街广场。",
+        "visit": "小白楼出站的第一眼留给奶油色立面和青灰圆顶。站在广场空处看正对中轴的三角山花，再侧移几步把一排高柱和后面的新楼放进同一画面。主线只看建筑外面。",
+        "access": "天津站乘地铁3号线往南站方向至营口道，换1号线往双桥河方向，在小白楼站下，按站内天津音乐厅或建设路导向出站。离开广场后走地面正规过街点，导航到和平区重庆道55号。",
+        "photos": [
+          "tianjin-wudadao-haihe-architecture-xiaobailou-music-hall.jpg"
+        ]
       },
       {
-        "name": "解放北路历史建筑群",
-        "location": "和平区解放北路与营口道一带，原汇丰银行大楼位于解放北路82号",
-        "visit": "从街对面比较原横滨正金银行大楼的柱廊与原汇丰银行的立面，沿解放北路向天津站方向步行。",
-        "access": "从民园周边步行转场，约留半小时以上；体力有限可单程打车。只走公共人行道。"
+        "name": "重庆道·庆王府旧址",
+        "location": "和平区重庆道55号，旧址临重庆道门楼。",
+        "visit": "先在街边看方正灰墙与中间拱门，不用站到车道上。看到两侧装饰带后再读门边铭牌。若有意进院，确认开放、票务和余量后再决定是否停留，进院才能看到配图中的中央台阶和彩色栏板。",
+        "access": "看完门楼继续沿重庆道走向较大门牌号一侧，下一站是83号民园广场。沿途仍有居民生活，拍门窗和墙面时留出门口，不对着住户拍。",
+        "photos": [
+          "tianjin-wudadao-haihe-architecture-qingwangfu-gate.jpg"
+        ]
       },
       {
-        "name": "津湾广场·解放桥",
-        "location": "和平区海河西岸，天津站海河对岸",
-        "visit": "在津湾广场找一个能把桥和两岸建筑放进画面的角度。河风起来就结束拍摄，回天津站乘城际。",
-        "access": "通常可经解放桥步行至天津站南广场；桥面管制时，可从津湾广场站乘地铁3号线到天津站。"
+        "name": "民园广场·拱廊与草坪",
+        "location": "和平区重庆道83号，从民园广场当日开放入口进入。",
+        "visit": "到广场不要先横穿，沿外侧红砖拱廊走一截，挑一个能看见多重拱口的角度。进到草坪边再看跑道、看台和拱廊的弧线，用一张侧向照片把它们放在一起。看台下的空间与草坪开放范围听现场管理。",
+        "access": "从庆王府沿重庆道步行接续，午餐安排在民园或附近街区。午后到解放北路与营口道交口，在地图固定「中国银行（天津）博物馆」为终点；希望节省脚力就从民园直接打车至博物馆附近允许落客点。",
+        "photos": [
+          "tianjin-wudadao-haihe-architecture-minyuan-green.jpg",
+          "tianjin-wudadao-haihe-architecture-minyuan-arcade.jpg"
+        ]
+      },
+      {
+        "name": "解放北路·两座老银行",
+        "location": "和平区解放北路与营口道交会处，80号原横滨正金银行，82号原汇丰银行。",
+        "visit": "在公共人行道上先退几步数80号正立面的八根高石柱。再到82号转角看柱列怎样分别面对两条街。也可以看屋檐下的横向线脚、窗的比例和台阶转折，找出几处明显的差异。80号现为中国银行（天津）博物馆，可另查开放安排，主线按只看外观设计。",
+        "access": "从80、82号看完，沿解放北路朝海河、张自忠路方向走。靠近解放桥路口，按人行信号过到津湾广场一侧；有活动管制时跟随临时导向。",
+        "photos": [
+          "tianjin-wudadao-haihe-architecture-yokohama-bank.jpg"
+        ]
+      },
+      {
+        "name": "津湾广场·解放桥与海河",
+        "location": "和平区张自忠路海河岸，津湾广场亲水平台、解放桥与天津站南广场。",
+        "visit": "先站在津湾广场的开放亲水平台看钢桥侧面，三角杆件和桥面折线比站在桥上更完整。若允许步行过桥，过到天津站南广场后再隔河看红瓦屋顶和高楼的两层天际线。白天也能走完，留不留到灯亮视返程票决定。",
+        "access": "桥上沿人行区域通行，不在狭窄处驻足。桥面限行或风雨太大，从津湾广场乘地铁3号线往小淀方向到天津站，站内按铁路进站导向换乘。",
+        "photos": [
+          "tianjin-wudadao-haihe-architecture-jinwan-riverfront.jpg"
+        ]
       }
     ],
     "itinerary": [
       {
-        "period": "上午",
-        "detail": "从北京南乘城际至天津站，建议10:00左右在小白楼片区开始。沿重庆道逛民园周边，预留约两小时，不串排室内故居。"
+        "period": "09:10",
+        "title": "抵达天津站，转地铁去小白楼",
+        "detail": "按当天12306挑上午抵达「天津站」的城际；09:10为规划节点。铁路出站后跟着地铁标识走，3号线在营口道换1号线，尽量在10点前后到音乐厅。"
       },
       {
-        "period": "中午",
-        "detail": "12:00前后在五大道周边午餐休息，随后前往解放北路。想少走路可在这段使用出租车。"
+        "period": "10:00",
+        "title": "小白楼认圆顶",
+        "detail": "从建设路88号附近的公共广场看音乐厅，留15–20分钟。三角山花、柱廊、圆顶各看一眼，再步行去重庆道55号。"
       },
       {
-        "period": "下午",
-        "detail": "14:00左右从解放北路与营口道交会处开始看银行建筑，接着到津湾广场和解放桥。约16:30结束；冬天不必等天黑，留足进站时间。"
+        "period": "10:30",
+        "title": "到庆王府门前读门楣",
+        "detail": "先看重庆道55号临街外观，沿街慢走约20分钟。如果决定进庆王府，先看当日入场信息，配图中的院内台阶仅作辨认参考；把民园停留适度缩短即可。",
+        "photo": "tianjin-wudadao-haihe-architecture-qingwangfu-stair.jpg"
+      },
+      {
+        "period": "11:05",
+        "title": "在民园绕一段拱廊",
+        "detail": "沿重庆道走到83号，先在外侧看拱架，再从开放入口走到草坪或下沉区边缘，预留40–50分钟。站在弧形看台边横拍，能同时交代拱廊与广场。",
+        "photo": "tianjin-wudadao-haihe-architecture-minyuan-terrace.jpg"
+      },
+      {
+        "period": "12:00",
+        "title": "在五大道一带午休",
+        "detail": "在民园或附近找午餐和洗手间，留约一小时再走。饭后走到解放北路80号预留约35–45分钟（建议时间，含路口等待），脚累就直接打车。"
+      },
+      {
+        "period": "13:45",
+        "title": "解放北路80号、82号对照看",
+        "detail": "两座老银行步行相邻，留半小时。先从正面望80号连续的石柱，接着在82号转角沿人行道找个能同时看见两面的角度。确认是和平区解放北路，别导到天津别处同名机构。",
+        "photo": "tianjin-wudadao-haihe-architecture-hsbc-corner.jpg"
+      },
+      {
+        "period": "14:35",
+        "title": "在津湾一侧观察解放桥钢结构",
+        "detail": "顺解放北路朝张自忠路和海河走。在津湾开放亲水平台先看桥侧面，想仔细看结构再按现场指挥上桥，请勿在桥中间长时间停留。",
+        "photo": "tianjin-wudadao-haihe-architecture-jiefang-bridge-truss.jpg"
+      },
+      {
+        "period": "15:20",
+        "title": "过河回望津湾，进天津站",
+        "detail": "桥面可步行时沿人行区过桥，从天津站南广场隔河回望。遇限行走津湾广场站至天津站的地铁一站。建议按车票至少提前45分钟到火车站，节假日适当多留。"
       }
     ],
-    "transport": "京津城际按北京南—天津站查询。市内去程用地铁3号线换1号线，返程从津湾广场步行或地铁至天津站。主线是街巷漫步，建议穿平底鞋，避免携带大件行李。",
-    "admission": "本路线只含公共街道、广场和建筑外观，无景区门票。不开列马车、游船、故居或银行博物馆内部参观；餐饮与交通自理。",
-    "booking": "公共街区日常步行无须预约。广场、桥面可因活动或保障临时管制；这条路线不依赖海棠花期、桥梁开启或夜间灯光。铁路以12306余票和当日车次为准。",
-    "season": "春秋适合整日步行。春季五大道赏花客流集中，适合早到；夏季走背阴侧、增加室内休息，冬季把海河岸的拍摄放在天黑前。",
-    "safety": "在路口和指定过街点穿行，不在机动车道或桥中间拍照，不进入仍有人居住或办公的院落。河边不跨栏，雨雪天遇桥面结冰可改乘地铁。",
+    "transport": "铁路去返请按「北京南 ↔ 天津站」搜京津城际，核对实到站，天津西、天津南需要重排市内接驳。去程地铁路线为天津站（3号线）→ 营口道（换1号线）→ 小白楼。中段用地图分别固定重庆道55号、83号和解放北路80号；午后想少走路可把民园到解放北路换成一段出租车。返程备选为津湾广场（3号线）→ 天津站。",
+    "admission": "按主线游览公共街道、广场与沿街外观，无需景区门票。庆王府院内、音乐厅演出、银行博物馆参观及商业项目均属可选，预约、开放与收费以各场馆当日公示为准。城际、地铁、餐饮自行安排。",
+    "booking": "公共街道、广场和建筑外观日常游览无需预约。若计划入内，先查庆王府与中国银行（天津）博物馆当天的入场要求；活动期间民园出入口、津湾亲水平台和解放桥可能临时管制。去返车次和余票用12306核对。",
+    "season": "春秋适合把三个片区串起来。春季五大道花期与节假日请提前出门；夏季把解放北路安排在午后较晚，带水走阴凉侧；冬日桥头风硬，建议在天黑前过河或直接搭地铁。",
+    "safety": "街巷内有居民、机动车和共享单车混行，街对面必须走正规过街点。桥面与岸边雨雪后可能湿滑，遇限行或强风转地铁。不要站在车道上拍照，也不要越栏或闯入私人院落。",
+    "alternative": "只留半天：上午直达民园广场看草坪与拱廊，午饭后打车到津湾广场，沿岸看桥即结束。雨雪或大风：民园把停留放在开放拱廊，取消中间长距离步行和桥上停留；可打车去解放北路，仅在路况安全时看临街外观，最后从津湾广场站乘地铁到天津站。遇广场关闭直接跳过相应段。",
+    "prepare": "提前存好天津音乐厅（建设路88号）、庆王府（重庆道55号）、民园广场（重庆道83号）、中国银行（天津）博物馆（解放北路80号）和津湾广场地铁站这五个点。穿舒适平底鞋，备水、身份证件和挡风外套；旅行箱较大时先处理寄存，再开始步行。",
     "sources": [
       {
         "title": "天津市文化和旅游局｜民园广场长廊与草坪",
         "url": "https://whly.tj.gov.cn/XWDTYXWZX6562/MTJJ8464/202510/t20251003_7148271.html",
-        "asOf": "2026-12-02"
+        "asOf": "2026-12-03"
       },
       {
         "title": "天津市文化和旅游局｜沿着解放北路看建筑",
         "url": "https://whly.tj.gov.cn/XWDTYXWZX6562/MTJJ8464/202410/t20241004_6745502.html",
-        "asOf": "2026-12-02"
+        "asOf": "2026-12-03"
       },
       {
         "title": "天津市文化和旅游局｜原汇丰银行大楼地址",
         "url": "https://whly.tj.gov.cn/WSBSYZXBS4230/CXFW5394/SJWBDW9291/202010/t20201023_3994304.html",
-        "asOf": "2026-12-02"
+        "asOf": "2026-12-03"
       },
       {
         "title": "天津轨道交通集团｜运营线路图",
         "url": "https://www.tjgdjt.com/contents/19/837.html",
-        "asOf": "2026-12-02"
+        "asOf": "2026-12-03"
       },
       {
         "title": "中国铁路12306｜按乘车日期查询北京南、天津站城际车次和票价",
         "url": "https://www.12306.cn/",
-        "asOf": "2026-12-02"
+        "asOf": "2026-12-03"
+      },
+      {
+        "title": "天津市文化和旅游局｜天津音乐厅地址（建设路88号）",
+        "url": "https://whly.tj.gov.cn/WSBSYZXBS4230/CXFW5394/jyxxcx/202101/t20210129_5342050.html",
+        "asOf": "2026-12-03"
+      },
+      {
+        "title": "天津市文化和旅游局｜庆王府景区地址（重庆道55号）",
+        "url": "https://whly.tj.gov.cn/WSBSYZXBS4230/CXFW5394/AJJQCX8399/202101/t20210108_5294119.html",
+        "asOf": "2026-12-03"
+      },
+      {
+        "title": "天津市文化和旅游局｜五大道旧址与市内金融建筑、中国银行博物馆80号",
+        "url": "https://whly.tj.gov.cn/XWDTYXWZX6562/MTJJ8464/202401/t20240119_6513948.html",
+        "asOf": "2026-12-03"
+      },
+      {
+        "title": "天津市文化和旅游局｜津湾广场亲水平台",
+        "url": "https://whly.tj.gov.cn/XWDTYXWZX6562/MTJJ8464/202408/t20240811_6696159.html",
+        "asOf": "2026-12-03"
+      },
+      {
+        "title": "天津市文化和旅游局｜解放桥与张自忠路交口的节日管控案例",
+        "url": "https://whly.tj.gov.cn/XWDTYXWZX6562/MTJJ8464/202510/t20251003_7148273.html",
+        "asOf": "2026-12-03"
       }
     ],
     "image": {
@@ -85,7 +183,110 @@
       "license": "CC0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jiefang_Bridge,_Tianjin_10.jpg",
-      "changes": "等比缩放并重新压缩为 JPEG，保留原构图。"
-    }
+      "changes": "等比缩放并重新压缩为 JPEG，保留原构图。",
+      "caption": "解放桥与海河两岸实景。沿津湾广场走到桥头，白天也能看清钢桁架。"
+    },
+    "photos": [
+      {
+        "path": "photos/tianjin-wudadao-haihe-architecture-xiaobailou-music-hall.jpg",
+        "title": "Xiaobailou 21339-Tianjin (49063750156).jpg",
+        "author": "xiquinhosilva",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Xiaobailou_21339-Tianjin_(49063750156).jpg",
+        "changes": "等比缩放并重新压缩为 JPEG，保留原构图，未调色。",
+        "caption": "小白楼天津音乐厅，正面三角山花上方是圆顶，外围新楼衬出老建筑的轮廓。"
+      },
+      {
+        "path": "photos/tianjin-wudadao-haihe-architecture-qingwangfu-gate.jpg",
+        "title": "庆王府大门.jpg",
+        "author": "Xrdtj",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E5%BA%86%E7%8E%8B%E5%BA%9C%E5%A4%A7%E9%97%A8.jpg",
+        "changes": "等比缩放并重新压缩为 JPEG，保留原构图，未调色。",
+        "caption": "庆王府重庆道55号临街门楼。灰墙下留着一道深拱门，在人行道上就能看清。"
+      },
+      {
+        "path": "photos/tianjin-wudadao-haihe-architecture-qingwangfu-stair.jpg",
+        "title": "庆王府入口处十七级半台阶.jpg",
+        "author": "Xrdtj",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E5%BA%86%E7%8E%8B%E5%BA%9C%E5%85%A5%E5%8F%A3%E5%A4%84%E5%8D%81%E4%B8%83%E7%BA%A7%E5%8D%8A%E5%8F%B0%E9%98%B6.jpg",
+        "changes": "等比缩放并重新压缩为 JPEG，保留原构图，未调色。",
+        "caption": "庆王府院内旧照。入口的中央台阶连到二层围廊，栏板嵌有彩色构件。此视角须入院。"
+      },
+      {
+        "path": "photos/tianjin-wudadao-haihe-architecture-minyuan-green.jpg",
+        "title": "View in Minyuan Stadium.jpg",
+        "author": "そらみみ",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_in_Minyuan_Stadium.jpg",
+        "changes": "等比缩放并重新压缩为 JPEG，保留原构图，未调色。",
+        "caption": "民园广场中央草坪。从草坪边可看见环绕延伸的一圈看台长廊。"
+      },
+      {
+        "path": "photos/tianjin-wudadao-haihe-architecture-minyuan-arcade.jpg",
+        "title": "Minyuan Stadium 21475-Tianjin (49063232578).jpg",
+        "author": "xiquinhosilva",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Minyuan_Stadium_21475-Tianjin_(49063232578).jpg",
+        "changes": "等比缩放并重新压缩为 JPEG，保留原构图，未调色。",
+        "caption": "民园拱廊近景。近处深色拱架和楼上红砖、浅色线脚形成两层重复的节奏。"
+      },
+      {
+        "path": "photos/tianjin-wudadao-haihe-architecture-minyuan-terrace.jpg",
+        "title": "Minyuan Stadium 21416-Tianjin (49063957902).jpg",
+        "author": "xiquinhosilva",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Minyuan_Stadium_21416-Tianjin_(49063957902).jpg",
+        "changes": "等比缩放并重新压缩为 JPEG，保留原构图，未调色。",
+        "caption": "民园广场下沉区实景。沿弧形地面看，红砖拱廊和前景的台阶顺着弧线层层展开。"
+      },
+      {
+        "path": "photos/tianjin-wudadao-haihe-architecture-yokohama-bank.jpg",
+        "title": "20150301-天津横滨正金银行大楼.jpg",
+        "author": "Rudwig",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:20150301-%E5%A4%A9%E6%B4%A5%E6%A8%AA%E6%BB%A8%E6%AD%A3%E9%87%91%E9%93%B6%E8%A1%8C%E5%A4%A7%E6%A5%BC.jpg",
+        "changes": "等比缩放并重新压缩为 JPEG，保留原构图，未调色。",
+        "caption": "解放北路80号原横滨正金银行正立面。台阶上依次排开八根石柱。"
+      },
+      {
+        "path": "photos/tianjin-wudadao-haihe-architecture-hsbc-corner.jpg",
+        "title": "天津汇丰银行大楼.jpg",
+        "author": "TJArchi-Studio",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E5%A4%A9%E6%B4%A5%E6%B1%87%E4%B8%B0%E9%93%B6%E8%A1%8C%E5%A4%A7%E6%A5%BC.jpg",
+        "changes": "等比缩放并重新压缩为 JPEG，保留原构图，未调色。",
+        "caption": "解放北路82号原汇丰银行。走到拐角可同时看见沿两条街转折的石柱立面。"
+      },
+      {
+        "path": "photos/tianjin-wudadao-haihe-architecture-jinwan-riverfront.jpg",
+        "title": "Jinwan Plaza (20160414114705).jpg",
+        "author": "N509FZ",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jinwan_Plaza_(20160414114705).jpg",
+        "changes": "等比缩放并重新压缩为 JPEG，保留原构图，未调色。",
+        "caption": "从天津站南广场一侧隔海河回望津湾，沿岸红瓦建筑和后面几座高楼分出前后两层。"
+      },
+      {
+        "path": "photos/tianjin-wudadao-haihe-architecture-jiefang-bridge-truss.jpg",
+        "title": "Jiefang Bridge, Tianjin 7.jpg",
+        "author": "David290",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jiefang_Bridge,_Tianjin_7.jpg",
+        "changes": "等比缩放并重新压缩为 JPEG，保留原构图，未调色。",
+        "caption": "解放桥钢桁架与桥下开启结构，近看三角形杆件怎样扣成整片桥身。"
+      }
+    ]
   }
 ]

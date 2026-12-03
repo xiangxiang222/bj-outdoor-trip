@@ -5,7 +5,7 @@
     "region": "北京市 / 通州区",
     "category": "人文",
     "days": 1,
-    "subtitle": "上午跟着粮船读北京城，下午到同一片文化建筑群里找一本北京地方文献。",
+    "subtitle": "在运河展厅追一条漕粮路线，再到银杏树下翻一本通州地方志。",
     "tags": [
       "博物馆",
       "城市漫步",
@@ -14,37 +14,101 @@
     ],
     "stops": [
       {
-        "name": "北京大运河博物馆",
-        "location": "通州区绿心路1号院5号楼，主楼二层三至六号展厅。",
-        "visit": "从基本陈列「京华通惠 运河永济」入手，沿展线追踪粮食、船只与城的关系。留出约两小时，中午到共享大厅休息。",
-        "access": "地铁6号线北运河西站B口出，在地铁北运河西站南公交站换317路，到上码头路站下车。"
+        "name": "博物馆广场与共享大厅",
+        "location": "通州区绿心路1号院5号楼。广场进入共享大厅，首层及地下一层设咨询台。",
+        "visit": "从广场正面看展陈楼和共享大厅的长檐。验身份证和安检后先找当日导览信息。馆方列有 10:30、14:30 两场免费定时讲解，临时停讲时照展厅时间线自行走。",
+        "access": "从317路上码头路站按“大运河博物馆”地面标识走，别继续坐到图书馆侧再折返。",
+        "photos": [
+          "tongzhou-grand-canal-and-city-library-museum-plaza.jpg",
+          "tongzhou-grand-canal-and-city-library-museum-hall.jpg"
+        ]
       },
       {
-        "name": "北京城市图书馆非遗文献馆",
-        "location": "北京城市副中心三大文化设施片区，图书馆一层东南侧。",
-        "visit": "先找非遗或北京地方文献，再选一册坐下细读。活动及特别阅览空间另有规则，普通阅览可以作为当天的主线。",
-        "access": "从博物馆出馆后按三大文化设施步行导向前往图书馆；返程到上码头路北站乘317路，留意站牌行驶方向。"
+        "name": "「京华通惠 运河永济」基本陈列",
+        "location": "展陈主楼二层，三至六号展厅。",
+        "visit": "先看隋唐运河如何把江淮与幽州连接起来，再看元代为漕运调整路线。建议在元代部分找展览资料所列的龙泉青瓷与景德镇青花，顺便读产地和出土地点；遇换展或个别展品轮休，就看同单元的运河图和展签。",
+        "access": "从大厅按“基本陈列”导览到主楼二层。需减少步行时，请服务台指引电梯。",
+        "photos": [
+          "tongzhou-grand-canal-and-city-library-museum-scroll.jpg"
+        ]
+      },
+      {
+        "name": "休闲水街与两馆之间广场",
+        "location": "博物馆共享大厅、展陈楼之间及其通往城市图书馆的地面广场。",
+        "visit": "午餐后沿水街看檐口与玻璃的对照，再走向银杏叶顶棚下的图书馆。要少走路可略过在广场停留的环节，直接换馆。",
+        "access": "出馆按“北京城市图书馆”步行导向走；午餐、卫生间和取寄存品都留在出馆前处理，避开车库坡道。",
+        "photos": [
+          "tongzhou-grand-canal-and-city-library-museum-water-street.jpg",
+          "tongzhou-grand-canal-and-city-library-library-exterior.jpg"
+        ]
+      },
+      {
+        "name": "城市图书馆森林书苑",
+        "location": "北京城市图书馆一层银杏谷及1–3层阶梯阅读区。",
+        "visit": "进门先从一层看银杏形顶棚和阶梯两侧的书架。人多就在一层停留，找到普通阅览区域再读；要去阶梯上，可以沿开放通道选一条支路走，不围堵观景处。",
+        "access": "由广场进馆后先找服务台和一层导览牌。从一层银杏谷出发，书山各段按馆内指引通行。",
+        "photos": [
+          "tongzhou-grand-canal-and-city-library-library-forest.jpg"
+        ]
+      },
+      {
+        "name": "一层非遗文献馆",
+        "location": "北京城市图书馆一层东南侧，非遗及北京地方文献阅览空间。",
+        "visit": "优先用检索机或咨询台查「通州」「漕运」或「大运河」。翻目录就能判断是否讲到上午看到的地名或水路，选一册读半小时。普通开架阅览和活动预约分开办理。",
+        "access": "从森林书苑返回一层，沿“非遗文献馆”标识走。离馆后到上码头路北站，核对回所选地铁站的行驶方向。",
+        "photos": []
       }
     ],
     "itinerary": [
       {
-        "period": "上午",
-        "detail": "建议10:00后抵达博物馆。优先看基本陈列，把喜欢的船模、货物或水工器具记下来。"
+        "period": "09:40",
+        "title": "地铁北运河西站换317路",
+        "detail": "6号线北运河西站B口出，导航到“地铁北运河西站南”公交站。下车认准“上码头路站”，这是往博物馆走的一站。"
       },
       {
-        "period": "中午",
-        "detail": "在共享大厅休息、用餐后走到城市图书馆；过路口走人行道，不沿车库坡道抄近路。"
+        "period": "10:10",
+        "title": "博物馆进馆、找当天导览",
+        "detail": "先验证证件、过安检，在共享大厅咨询台确认10:30讲解是否开放，约好一层碰头点。"
       },
       {
-        "period": "下午",
-        "detail": "在非遗文献馆寻找与上午见闻相呼应的地方资料，约16:00结束。分开阅读时先约好一层集合处。"
+        "period": "10:30",
+        "title": "读运河基本陈列",
+        "detail": "上展陈主楼二层，按三至六号展厅的顺序走。重点给隋唐、元代各留一段时间，遇周末拥挤时先看路线图，不追每件展品。"
+      },
+      {
+        "period": "12:20",
+        "title": "午餐、走水街",
+        "detail": "共享大厅地下一层有“运河食舫”；展厅内禁饮食。午餐后取寄存品，沿地面广场去图书馆。"
+      },
+      {
+        "period": "13:30",
+        "title": "从银杏谷走进书山",
+        "detail": "先在一层辨认顶棚、阶梯和阅览座位，上到阶梯时注意让开通行面。人多可以从一层看完整空间再去找书。",
+        "photo": "tongzhou-grand-canal-and-city-library-library-atrium.jpg"
+      },
+      {
+        "period": "14:10",
+        "title": "非遗文献馆找一本北京地方书",
+        "detail": "在一层东南侧找非遗文献馆，输入“通州”起步，挑与上午所见相关的一册坐下来读。也可请咨询台指路或推荐主题索书号。",
+        "photo": "tongzhou-grand-canal-and-city-library-library-heritage.jpg"
+      },
+      {
+        "period": "15:40",
+        "title": "书苑自由阅读、约好会合",
+        "detail": "最后半小时，可以接着读刚找到的那本书。同行者分头走的话，约在一层服务台附近汇合；借书或特殊空间另按馆方手续。",
+        "photo": "tongzhou-grand-canal-and-city-library-library-reading.jpg"
+      },
+      {
+        "period": "16:20",
+        "title": "上码头路北站返程",
+        "detail": "从图书馆侧上码头路北站乘317路。图书馆和博物馆推荐的公交站名相差一个“北”字，地图上要选对；返程不要凭来时站名判断行驶方向。"
       }
     ],
-    "transport": "去程按博物馆指引到317路上码头路站，返程可从图书馆侧的上码头路北站离开。两站名称相近，到站前核对地图和行驶方向。",
-    "admission": "博物馆基本陈列免费，凭有效身份证件入馆；图书馆行程为公共阅览。收费特展、单独预约的体验项目、交通与餐饮均不计入此自助游览安排。",
-    "booking": "按馆方首页参观须知，博物馆普通观众免预约，需持有效身份证件核验、安检。图书馆特殊阅览空间与活动按各自规则办理，出发前查看两馆当天公告。",
-    "season": "全年室内路线，优先选周二至周日。博物馆通常10:00–20:00，19:00停止入馆，常规周一闭馆；图书馆主要阅览区通常周二至周日10:00–20:00。暑期及节假日可能调整，以两馆最新公告为准。",
-    "safety": "两馆之间有室外步行，雨雪天留意广场湿滑。博物馆要求14周岁及以下儿童由成人陪同，成人和儿童均需携带有效身份证件；阅览区请把手机调为静音。",
+    "transport": "6号线北运河西站B口→“地铁北运河西站南”公交站→317路“上码头路站”→博物馆→地面步行至城市图书馆→“上码头路北站”回程。走1号线八通线可在通州北苑站A口出，至通州北苑路口南站换317路。驾车可导航“副中心三大文化建筑地下停车场”。",
+    "admission": "大运河博物馆基本陈列免费，图书馆行程为公共阅览。餐饮、交通和需另约或购票的特展、体验由个人决定。博物馆内休息座位、寄存柜、饮水等设施按当天开放情况使用。",
+    "booking": "博物馆普通参观免预约，携带有效身份证件现场核验与安检；有专门预约要求的活动另办。馆方电话010-60583388 / 010-88121227。图书馆普通阅览按馆方公告开放，库本阅览与部分特殊空间需预约，咨询010-81907111。",
+    "season": "适合全年；博物馆通常周二至周日10:00–20:00，19:00停止入馆，常规周一闭馆；图书馆非遗文献馆和森林书苑通常周二至周日10:00–20:00。遇节假日、寒暑假或特别活动，出门前分别看两馆公告。",
+    "safety": "馆方要求14周岁及以下儿童由成人陪同，成人和儿童均需携带有效身份证件。展厅禁止饮食，拍照不开闪光灯、不用三脚架；阅览区请静音。广场转场有室外路段，雨雪天按人行通道慢行。",
     "sources": [
       {
         "title": "北京大运河博物馆：开放时间与入馆须知",
@@ -55,6 +119,11 @@
         "title": "北京大运河博物馆：基本陈列与展厅位置",
         "url": "https://www.canalmuseum.org.cn/fractal/basic_display.html",
         "asOf": "2026-12-02"
+      },
+      {
+        "title": "北京大运河博物馆｜基本陈列详解与实物展签",
+        "url": "https://www.canalmuseum.org.cn/exhibit_detail/57.html",
+        "asOf": "2026-12-03"
       },
       {
         "title": "北京大运河博物馆：交通路线",
@@ -95,7 +164,112 @@
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Grand_Canal_Museum_of_Beijing.jpg",
       "changes": "使用原比例的 960 像素宽 JPEG 缩略图，未裁切、未调色。"
-    }
+    },
+    "photos": [
+      {
+        "path": "photos/tongzhou-grand-canal-and-city-library-museum-plaza.jpg",
+        "title": "The Grand Canal Museum of Beijing 1.jpg",
+        "author": "E2568",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Grand_Canal_Museum_of_Beijing_1.jpg",
+        "changes": "使用 Wikimedia Commons 原比例 JPEG 缩略图，未另行裁切或调色。",
+        "caption": "从广场看大运河博物馆，展陈楼与共享大厅之间是一条开敞水街。"
+      },
+      {
+        "path": "photos/tongzhou-grand-canal-and-city-library-museum-hall.jpg",
+        "title": "The Grand Canal Museum of Beijing 3.jpg",
+        "author": "E2568",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Grand_Canal_Museum_of_Beijing_3.jpg",
+        "changes": "使用 Wikimedia Commons 原比例 JPEG 缩略图，未另行裁切或调色。",
+        "caption": "博物馆共享大厅的层层栏廊。到馆后在服务台问基本陈列入口。"
+      },
+      {
+        "path": "photos/tongzhou-grand-canal-and-city-library-museum-scroll.jpg",
+        "title": "The Grand Canal Museum of Beijing 4.jpg",
+        "author": "E2568",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Grand_Canal_Museum_of_Beijing_4.jpg",
+        "changes": "使用 Wikimedia Commons 原比例 JPEG 缩略图，未另行裁切或调色。",
+        "caption": "博物馆内拍摄的长卷展陈，具体展品与开放范围以现场为准。"
+      },
+      {
+        "path": "photos/tongzhou-grand-canal-and-city-library-museum-water-street.jpg",
+        "title": "The Grand Canal Museum of Beijing 2.jpg",
+        "author": "E2568",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Grand_Canal_Museum_of_Beijing_2.jpg",
+        "changes": "使用 Wikimedia Commons 原比例 JPEG 缩略图，未另行裁切或调色。",
+        "caption": "两座建筑之间的休闲水街，转去图书馆时从地面步行。"
+      },
+      {
+        "path": "photos/tongzhou-grand-canal-and-city-library-library-exterior.jpg",
+        "title": "Beijing Library (20231231140621).jpg",
+        "author": "N509FZ",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beijing_Library_(20231231140621).jpg",
+        "changes": "使用 Wikimedia Commons 原比例 JPEG 缩略图，未另行裁切或调色。",
+        "caption": "北京城市图书馆外观，玻璃立面后可见高低不同的阅览空间。"
+      },
+      {
+        "path": "photos/tongzhou-grand-canal-and-city-library-library-forest.jpg",
+        "title": "Beijing Library.jpg",
+        "author": "HoweyYuan",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beijing_Library.jpg",
+        "changes": "使用 Wikimedia Commons 原比例 JPEG 缩略图，未另行裁切或调色。",
+        "caption": "森林书苑内抬头可见银杏叶形顶棚，阶梯两侧安排阅览座位。"
+      },
+      {
+        "path": "photos/tongzhou-grand-canal-and-city-library-library-heritage.jpg",
+        "title": "Intangible Cultural Heritage Documents Area of Beijing Library.jpg",
+        "author": "HoweyYuan",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Intangible_Cultural_Heritage_Documents_Area_of_Beijing_Library.jpg",
+        "changes": "使用 Wikimedia Commons 原比例 JPEG 缩略图，未另行裁切或调色。",
+        "caption": "一层东南侧非遗文献馆，开架陈列非遗与北京地方文献。"
+      },
+      {
+        "path": "photos/tongzhou-grand-canal-and-city-library-library-atrium.jpg",
+        "title": "北京城市图书馆.jpg",
+        "author": "E2568",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E5%8C%97%E4%BA%AC%E5%9F%8E%E5%B8%82%E5%9B%BE%E4%B9%A6%E9%A6%86.jpg",
+        "changes": "使用 Wikimedia Commons 原比例 JPEG 缩略图，未另行裁切或调色。",
+        "caption": "北京城市图书馆的中庭，在一层就能看到立柱与书山。"
+      },
+      {
+        "path": "photos/tongzhou-grand-canal-and-city-library-library-reading.jpg",
+        "title": "Beijing Library 2.jpg",
+        "author": "E2568",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beijing_Library_2.jpg",
+        "changes": "使用 Wikimedia Commons 原比例 JPEG 缩略图，未另行裁切或调色。",
+        "caption": "图书馆实拍，中庭和阶梯阅览区之间可按现场标识通行。"
+      }
+    ],
+    "overview": [
+      "一天集中走两馆：北京大运河博物馆看运河如何把粮食、货物和人送进北京；北京城市图书馆则把这段历史放回地方文献。建议选周二至周日，10:00 开馆后进博物馆、午后读书，两馆之间走地面广场，不另外乘车。",
+      "展厅里可以只追一条线：先看隋唐运河的走向，再找元代改线与北京城的关系。到了图书馆，在检索机输入「通州」「漕运」或「大运河」，选一本能解释上午所见的书。喜欢建筑的话，再留半小时比较博物馆的长檐和图书馆的银杏叶形顶棚。"
+    ],
+    "highlights": [
+      "主楼二层三至六号展厅，用一条时间线读懂不同朝代的运河走向。",
+      "在元代单元找北京遗址出土的龙泉窑青釉凤尾瓶，再回看水路怎样连接城市与产地。",
+      "在水街看两栋木色屋檐之间的缝隙，抬头找博物馆像船帆一样立起的屋面。",
+      "从城市图书馆一层仰看银杏叶形顶棚，上书山或坐在一层阅读。",
+      "一层东南侧非遗文献馆开架查地方文献，试着把上午记下的一个地名查明白。"
+    ],
+    "alternative": "只有半天就看博物馆基本陈列和水街，或直达图书馆读书，返程均可坐317路。遇风雪时把广场拍照删掉，只留换馆；若任一馆临时关闭，就在另一馆走完整段，不把周一作为两馆都开放的默认日期。",
+    "prepare": "带有效身份证件、小包和方便穿脱的外套。把两个317路公交站点分别收藏，提前看开放公告，参观前在手机记下一两个想查的通州地名。"
   },
   {
     "slug": "haidian-national-botanical-garden",
@@ -103,7 +277,7 @@
     "region": "北京市 / 海淀区",
     "category": "自然",
     "days": 1,
-    "subtitle": "从北园雨林走到南园食虫植物室，一趟西郊线换两种观察植物的方式。",
+    "subtitle": "上午看雨林叶尖和沙漠植物，下午进南园读叶形、找食虫植物。",
     "tags": [
       "自然观察",
       "植物园",
@@ -112,37 +286,101 @@
     ],
     "stops": [
       {
-        "name": "北园热带展览温室",
-        "location": "北京市海淀区香山卧佛寺路，国家植物园北园中轴路西侧。",
-        "visit": "先在室外看西山与园林，再进温室看大型热带植物。对比雨林与干旱环境里叶片的大小、形状，留约一小时。",
-        "access": "地铁10号线巴沟站A口换西郊线，在国家植物园站下；按指引进北园，沿园内步道到温室。"
+        "name": "西郊线国家植物园站与北园南门",
+        "location": "北京市海淀区香山卧佛寺路附近，西郊线国家植物园站站区。",
+        "visit": "进园前认准北园南门和“北园”标识。先确认北园温室票种、当天开放情况和联票当天在南园的用法，省下第二次入园问票的时间。",
+        "access": "乘地铁10号线到巴沟站，从A口按标识换西郊线，国家植物园站下车后走人行通道。",
+        "photos": [
+          "haidian-national-botanical-garden-north-gate.jpg"
+        ]
       },
       {
-        "name": "南园热带亚热带植物展览温室",
-        "location": "国家植物园南园。",
-        "visit": "在棕榈室、食虫植物室选两间细看；给同伴留一个问题：植物是用哪部分捕虫的？参观按当天开放的展室调整。",
-        "access": "离开北园后按园方导向步行至南园入口，保留同日入园凭证，两园分别验票。"
+        "name": "北园温室外广场与雨林展区",
+        "location": "北园中轴路西侧的热带展览温室。",
+        "visit": "在温室外看斜玻璃屋面和交织的构架。进入雨林展区后找大叶、藤蔓与伸长的叶尖；从叶片背光一侧看轮廓，别隔着栏杆伸手触碰植物。",
+        "access": "北园入门后按园内“展览温室”标识走，北园园票与温室票先看清能否共用。",
+        "photos": [
+          "haidian-national-botanical-garden-north-glasshouse.jpg",
+          "haidian-national-botanical-garden-north-leaves.jpg"
+        ]
+      },
+      {
+        "name": "北园温室沙漠植物区",
+        "location": "同一座北园温室内，仙人掌和多浆植物展室。",
+        "visit": "跟着馆内箭头转入沙漠区，观察成片圆球形与高柱形植物，重点比较棱和刺；不必走到每个分区，建议找一块说明牌认真看，然后回比较刚才的雨林叶子。",
+        "access": "在同一座温室内转场，不出园。看完按出口标识走，午餐和再次验票前记得留足时间。",
+        "photos": [
+          "haidian-national-botanical-garden-north-cactus.jpg"
+        ]
+      },
+      {
+        "name": "南园西门与热带亚热带植物展览温室",
+        "location": "国家植物园南园，入园后按“展览温室”导向走。",
+        "visit": "先看棕榈室和阴生植物室，留意叶片怎样展开、暗处怎样摆放。若食虫植物室当天开放，再看一看有袋状捕虫器的猪笼草类与夹状捕虫器的捕蝇草类；以现场标签、开放展室和实际植株为准。",
+        "access": "从北园出来后按南园园门标识过街，到南园凭当天有效票证另行验票；门区启闭以园方导览为准。",
+        "photos": [
+          "haidian-national-botanical-garden-south-gate.jpg",
+          "haidian-national-botanical-garden-south-victoria.jpg"
+        ]
+      },
+      {
+        "name": "南园本草园",
+        "location": "国家植物园南园的专类园，园内有油松广场、五行八卦广场等。",
+        "visit": "出温室后天气合适再去本草园。选芳香或攀缘植物其中一类，看木架、地面和环境的变化。冬季随现场路况选短段，不保证看到特定花叶。",
+        "access": "在南园看现场地图走开放步道；返程回开放门区，再步行到西郊线国家植物园站。",
+        "photos": []
       }
     ],
     "itinerary": [
       {
-        "period": "上午",
-        "detail": "建议09:00前后到达。先走北园露天地段，再看展览温室；把当日开放情况和参观用票在入口一次问清。"
+        "period": "09:00",
+        "title": "巴沟换西郊线",
+        "detail": "从10号线巴沟站A口按西郊线导向换乘，到国家植物园站下。周末给出站和门区排队留时间。从北园南门附近开始走，按园内路牌进门。",
+        "photo": "haidian-national-botanical-garden-xijiao-tram.jpg"
       },
       {
-        "period": "中午",
-        "detail": "从北园转往南园。核对票种再出园，给午休、过街和再次验票留出一小时。"
+        "period": "09:40",
+        "title": "北园温室外看玻璃屋面",
+        "detail": "入园检查北园温室票。沿中轴路往展览温室走，在建筑前找能看见屋顶轮廓的位置，拍完从人行通道接着走。"
       },
       {
-        "period": "下午",
-        "detail": "建议14:00左右进入南园温室，观察阴生植物与食虫植物；约16:00前结束观展，沿指示牌返回西郊线。"
+        "period": "10:10",
+        "title": "雨林展区找叶形",
+        "detail": "在高低错落的绿植里找滴水叶尖、气生根和攀缘植物。遇展区单向通行就跟着箭头绕，看遇到的两三种即可。"
+      },
+      {
+        "period": "10:55",
+        "title": "沙漠展区对照仙人掌",
+        "detail": "在仙人掌和多浆植物区找球形与柱形的对照，选一株读介绍。给园内卫生间、取随身物品和午休留一点时间。"
+      },
+      {
+        "period": "12:10",
+        "title": "午休并换园门",
+        "detail": "按指引出北园，在允许饮食的区域休息，或出门吃简餐。需要过街时走人行通道，不翻栏；保存当天电子票和学生证等优惠凭证。"
+      },
+      {
+        "period": "13:30",
+        "title": "南园温室读标签",
+        "detail": "核验南园入园凭证，前往热带亚热带植物展览温室。棕榈室、阴生植物室和食虫植物室优先；若一间临时关闭，可改看水生或多肉植物展室。",
+        "photo": "haidian-national-botanical-garden-south-plant-sign.jpg"
+      },
+      {
+        "period": "14:45",
+        "title": "走本草园的开放路段",
+        "detail": "选一段芳香或攀缘植物区域，跟着园路看分区。不为赶时间追每一个设施；雨雪或体力有限就直接回开放门区。",
+        "photo": "haidian-national-botanical-garden-south-medicinal.jpg"
+      },
+      {
+        "period": "15:40",
+        "title": "回国家植物园站",
+        "detail": "按园内标识走向开放出口，乘西郊线往巴沟方向。冬天不要把进南园的时间拖到16:30南园停止入园之后。"
       }
     ],
-    "transport": "国家植物园站位于地铁西郊线，10号线可在巴沟站换乘。两园之间须步行换入口；需要减少步行时，只安排一个园和一座温室。",
-    "admission": "官方区分「国家植物园门票」「国家植物园北园门票」及北园展览温室等园中园票。两园票可当日分别入南、北园一次，仅北园票不含南园；北园温室单独核对票种。以购票页当日标价和优惠条件为准。",
-    "booking": "通过国家植物园官网「导览服务→票务服务→景点购票」查看官方入口及票种；携带本人有效证件，使用优惠票时带相应证明。不要把北园门票当作含两座温室的通票。",
-    "season": "适合周二至周日。11月16日至次年3月15日，北园温室8:30开、16:30停止入内，南园温室8:30开、17:00停止入内。两园温室周一通常闭馆（法定节假日除外），最新公告优先；室外花期随天气变化。",
-    "safety": "温室湿滑，沿参观步道行走，拍照时避让他人。不触碰展品、不采摘花木，园区禁止明火、烧烤和下湖滑冰。",
+    "transport": "地铁10号线巴沟站A口按导向换西郊线→国家植物园站。上午走北园，午后经园外人行道转南园；两园须逐一验票。地面公交可按园方官网查“国家植物园站”或“国家植物园西南门站”，上车前请核对方向和最新站名。",
+    "admission": "先分清3种需求：南北园各逛一次选“国家植物园门票”，只逛北园选“国家植物园北园门票”，进北园温室另核对园中园票。北园年票不能据此进入南园或北园温室。园方公开须知列有全日制大学本科及以下学生半价入园，购买前请确认适用票种并带有效证件；当日金额看官方购票页。",
+    "booking": "国家植物园官网“导览服务→票务服务→景点购票”进入官方预约购票。票务须知列可提前1–7天购买，电子票当日有效。带本人有效证件原件；买优惠票再带相应证明。园区温室临时开放可向园方010-82598771核对。",
+    "season": "两园温室通常周一闭馆，法定节假日按公告。3月16日至11月15日北园温室8:00–17:30（17:00停入），南园温室8:30–18:00（17:30停入）。11月16日至3月15日两园温室均8:30开，北园16:30、南园17:00停入；冬季南园园门16:30停入，须先过门区。遇临时公告以最新时间为准。",
+    "safety": "室内地面可能湿滑，拍照不占狭窄过道，不触碰或投喂食虫植物；两园之间走指定过街路线。植物花期和状态会变，不采摘、不跨栏。",
     "sources": [
       {
         "title": "国家植物园：地址、公共交通和分季开放时间",
@@ -173,6 +411,16 @@
         "title": "国家植物园：南园热带亚热带植物展览温室",
         "url": "https://www.chnbg.cn/gardens_detail/442.html",
         "asOf": "2026-12-02"
+      },
+      {
+        "title": "国家植物园｜官方票务须知与电子票有效期",
+        "url": "https://www.chnbg.cn/detail/526.html?_isa=1",
+        "asOf": "2026-12-03"
+      },
+      {
+        "title": "国家植物园｜南园本草园及专类展区",
+        "url": "https://www.chnbg.cn/gardens_detail/492.html",
+        "asOf": "2026-12-03"
       }
     ],
     "image": {
@@ -183,6 +431,111 @@
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_lake_in_Beijing_Botanical_Garden6.jpg",
       "changes": "使用原比例的 960 像素宽 JPEG 缩略图，未裁切、未调色。"
-    }
+    },
+    "photos": [
+      {
+        "path": "photos/haidian-national-botanical-garden-xijiao-tram.jpg",
+        "title": "北京西郊线列车驶离国家植物园站.jpg",
+        "author": "宋又文",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E5%8C%97%E4%BA%AC%E8%A5%BF%E9%83%8A%E7%BA%BF%E5%88%97%E8%BD%A6%E9%A9%B6%E7%A6%BB%E5%9B%BD%E5%AE%B6%E6%A4%8D%E7%89%A9%E5%9B%AD%E7%AB%99.jpg",
+        "changes": "使用 Wikimedia Commons 原比例 JPEG 缩略图，未另行裁切或调色。",
+        "caption": "开往香山方向的西郊线列车驶离国家植物园站，北园、南园均从这一带接续。"
+      },
+      {
+        "path": "photos/haidian-national-botanical-garden-north-gate.jpg",
+        "title": "South gate of Beijing National Botanical Garden, north section (20240108140250).jpg",
+        "author": "N509FZ",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:South_gate_of_Beijing_National_Botanical_Garden,_north_section_(20240108140250).jpg",
+        "changes": "使用 Wikimedia Commons 原比例 JPEG 缩略图，未另行裁切或调色。",
+        "caption": "在西郊线站看过去，是国家植物园北园南门；刷票前先核对园区。"
+      },
+      {
+        "path": "photos/haidian-national-botanical-garden-north-glasshouse.jpg",
+        "title": "Beijing Botanical Garden Greenhouse.jpg",
+        "author": "Henrysz",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beijing_Botanical_Garden_Greenhouse.jpg",
+        "changes": "使用 Wikimedia Commons 原比例 JPEG 缩略图，未另行裁切或调色。",
+        "caption": "北园展览温室像贴着地面展开的玻璃叶片，走近看顶棚的骨架。"
+      },
+      {
+        "path": "photos/haidian-national-botanical-garden-north-leaves.jpg",
+        "title": "Unknown tree leaves at Beijing Botanical Garden.jpg",
+        "author": "Henrysz",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Unknown_tree_leaves_at_Beijing_Botanical_Garden.jpg",
+        "changes": "使用 Wikimedia Commons 原比例 JPEG 缩略图，未另行裁切或调色。",
+        "caption": "北园温室里仰拍的叶片，可观察小叶排列与光照方向。"
+      },
+      {
+        "path": "photos/haidian-national-botanical-garden-north-cactus.jpg",
+        "title": "Cacti at beijing botanical garden.jpg",
+        "author": "Henrysz",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cacti_at_beijing_botanical_garden.jpg",
+        "changes": "使用 Wikimedia Commons 原比例 JPEG 缩略图，未另行裁切或调色。",
+        "caption": "北园温室沙漠植物展区，球形仙人掌和柱形仙人掌的枝干各不一样。"
+      },
+      {
+        "path": "photos/haidian-national-botanical-garden-south-gate.jpg",
+        "title": "West gate of Beijing National Botanical Garden, south section (20240108135159).jpg",
+        "author": "N509FZ",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:West_gate_of_Beijing_National_Botanical_Garden,_south_section_(20240108135159).jpg",
+        "changes": "使用 Wikimedia Commons 原比例 JPEG 缩略图，未另行裁切或调色。",
+        "caption": "国家植物园南园西门实景，留意门头上的南园标识。"
+      },
+      {
+        "path": "photos/haidian-national-botanical-garden-south-victoria.jpg",
+        "title": "王莲 - Victoria -2013.09 - panoramio.jpg",
+        "author": "rheins",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E7%8E%8B%E8%8E%B2_-_Victoria_-2013.09_-_panoramio.jpg",
+        "changes": "使用 Wikimedia Commons 原比例 JPEG 缩略图，未另行裁切或调色。",
+        "caption": "原中科院植物园王莲培育实景，摄于2013年；开放展室与植物状态以当天为准。"
+      },
+      {
+        "path": "photos/haidian-national-botanical-garden-south-medicinal.jpg",
+        "title": "本草园 - Medical Plants Garden - 2013.09 - panoramio.jpg",
+        "author": "rheins",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E6%9C%AC%E8%8D%89%E5%9B%AD_-_Medical_Plants_Garden_-_2013.09_-_panoramio.jpg",
+        "changes": "使用 Wikimedia Commons 原比例 JPEG 缩略图，未另行裁切或调色。",
+        "caption": "南园本草园实景；园内按植物对光照等生境的需求布置分区。"
+      },
+      {
+        "path": "photos/haidian-national-botanical-garden-south-plant-sign.jpg",
+        "title": "中科院植物园植物标识牌（2014年11月）.jpg",
+        "author": "Jijie 123",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E4%B8%AD%E7%A7%91%E9%99%A2%E6%A4%8D%E7%89%A9%E5%9B%AD%E6%A4%8D%E7%89%A9%E6%A0%87%E8%AF%86%E7%89%8C%EF%BC%882014%E5%B9%B411%E6%9C%88%EF%BC%89.jpg",
+        "changes": "使用 Wikimedia Commons 原比例 JPEG 缩略图，未另行裁切或调色。",
+        "caption": "原中科院植物园解说牌档案照，显示中文名和学名，用这个方法核对现场植株。"
+      }
+    ],
+    "overview": [
+      "西郊线一站连两个园，上午进北园看大温室，下午换到南园看分室更细的温室。推荐从同一片叶子入题：雨林里找滴水叶尖，沙漠展区找长刺、带棱的肉质茎。午后到南园再对比同样的生长问题由哪些不同结构解决。",
+      "两园入口和北园温室的检票规则不同。先在官方购票入口把南园、北园和北园温室需要的票核对好；当天保留票据和身份证件。轻量版只选一园，天气冷可以把更多时间留在看得清楚的温室内。"
+    ],
+    "highlights": [
+      "在北园温室前看交织的玻璃屋面，辨认建筑如何像一片平贴在西山下的叶子。",
+      "把雨林的滴水叶尖与沙漠植物的肉质茎、棱和刺对照着看。",
+      "走南园展示温室的棕榈、阴生和食虫植物展室，用现场解说牌作对照。",
+      "南园本草园按生境种植，留心芳香植物和攀缘植物如何分区。",
+      "地铁10号线巴沟换西郊线，两园分开验票；攻略提供只逛一园的短线。"
+    ],
+    "alternative": "只剩半天，留在北园看雨林和沙漠两个展区就能完成对照；想少走路也可只去南园，选两三个开放展室。遇雨雪取消本草园室外段；若两座温室临时闭馆，可等天气适合时走开放的户外专类园。",
+    "prepare": "带身份证件、优惠票所需证件、好走且不易打滑的鞋、水和可穿脱外套。冬天先查两个温室的最后入场时间；怕镜头起雾，进温室先在不堵路的地方让手机适应温差再拍。"
   }
 ]

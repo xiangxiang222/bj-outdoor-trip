@@ -33,6 +33,18 @@ describe("route story blocks", () => {
     ]);
   });
 
+  it("preserves stop and reference roles while normalizing saved guide text", () => {
+    assert.deepEqual(normalizeStory([
+      { type: "text", body: " 北园\n沿主路走 ", role: "stop" },
+      { type: "text", body: "官方资料", role: "references" },
+      { type: "text", body: "原有正文", role: "unknown" },
+    ]), [
+      { type: "text", body: "北园\n沿主路走", role: "stop" },
+      { type: "text", body: "官方资料", role: "references" },
+      { type: "text", body: "原有正文" },
+    ]);
+  });
+
   it("prefers a saved story over the auto weave", () => {
     const route = {
       description: "旧介绍",
