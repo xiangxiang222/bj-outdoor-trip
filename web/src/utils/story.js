@@ -29,7 +29,14 @@ export function groupStoryBlocks(blocks) {
       continue;
     }
     const body = String(block?.body || "").trim();
-    if (block?.type === "text" && body) groups.push({ type: "text", body: block.body });
+    if (block?.type === "text" && body) {
+      const endOfTitle = block.body.indexOf("\n");
+      if (block.role === "stop" && endOfTitle > 0) {
+        groups.push({ type: "stop", title: block.body.slice(0, endOfTitle), body: block.body.slice(endOfTitle + 1) });
+      } else {
+        groups.push({ type: "text", body: block.body });
+      }
+    }
   }
   return groups;
 }

@@ -25,7 +25,10 @@ function normalizeStory(blocks) {
       continue;
     }
     const body = String(raw.body || raw.text || "").trim();
-    if (body) out.push({ type: "text", body });
+    if (body) {
+      const role = raw.role === "stop" || raw.role === "references" ? raw.role : "";
+      out.push(role ? { type: "text", body, role } : { type: "text", body });
+    }
   }
   return out;
 }

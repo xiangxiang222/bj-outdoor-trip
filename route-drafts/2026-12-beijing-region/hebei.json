@@ -1,15 +1,6 @@
 [
   {
     "slug": "chengde-palace-and-lakes",
-    "image": {
-      "path": "photos/chengde-palace-and-lakes.jpg",
-      "title": "Chengde Mountain Resort 21",
-      "author": "H2v5o68z",
-      "license": "CC0",
-      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chengde_Mountain_Resort_21.jpg",
-      "changes": "采用原幅面的 960 像素宽 JPEG 缩略图，未裁切或调色。"
-    },
     "title": "承德避暑山庄：从正宫走到烟雨楼",
     "region": "河北省 / 承德市 / 双桥区",
     "category": "文化",
@@ -21,74 +12,263 @@
       "人文",
       "摄影"
     ],
+    "overview": [
+      "第一次到避暑山庄，一日游最容易把时间用在赶路。这条线只走正宫和皇家园林的湖区，从丽正门入园，按景区中线走到烟雨楼。在宫殿里看木色、匾额和院落轴线，出岫云门后换成沿堤、过桥、隔水看楼。",
+      "上午给正宫约 1.5 小时，午后留约 2.5 小时走湖区。烟雨楼是今天的游览终点，之后留时间走到开放出口。若树影和水面已看够，把时间留给回程，别临时把山区和外八庙也塞进同一张车票里。"
+    ],
+    "highlights": [
+      "丽正门城台三券门，是辨认山庄南入口最醒目的地标。",
+      "澹泊敬诚殿看正宫院落的对称布局，进深一层是烟波致爽。",
+      "出岫云门顺着芝径云堤走，在堤岸比较两侧水面。",
+      "如意洲沿开放院落看殿、庭和树影，辨认匾额再找临水视角。",
+      "青莲岛上的两层烟雨楼仿嘉兴南湖名楼，分别看楼身和檐下匾额。",
+      "官方中线逐点标注出口，烟雨楼后按园内开放游线决定折返或续走。"
+    ],
     "stops": [
       {
-        "name": "丽正门与正宫区",
-        "location": "承德避暑山庄南侧，丽正门入口",
-        "visit": "沿景区当日开放的参观线看澹泊敬诚殿、烟波致爽一带。可留意建筑用材与院落逐进展开的关系。",
-        "access": "车站到景区需另乘市内交通；在丽正门附近下车，按票面与现场指引检票。"
+        "name": "丽正门",
+        "location": "承德市双桥区，山庄南侧门区。",
+        "visit": "从开敞处看灰石城台和三座券门，先确认自己到了山庄的正宫入口。领到导览后，把正宫、湖区和出口三个位置一次找齐。",
+        "access": "承德南站出站后接驳到「避暑山庄丽正门」；按现场提示到开放的售检票通道。",
+        "photos": [
+          "chengde-palace-and-lakes-lizheng-gate.jpg"
+        ]
       },
       {
-        "name": "湖区与如意洲",
-        "location": "山庄湖区，如意洲一带",
-        "visit": "从宫殿区进入园林，沿岸看堤桥分隔水面，隔水回看亭榭，将行程重点放在湖岸。",
-        "access": "跟随园内中线标识步行；岛桥如临时封闭，改在开放湖岸观景。"
+        "name": "澹泊敬诚殿",
+        "location": "正宫区，丽正门入园后。",
+        "visit": "先站在院轴线上看两侧门廊和殿前尺度，再绕到松树旁看屋檐。景区按开放区域安排入室参观，隔着门口也能辨认殿内主轴。",
+        "access": "从丽正门按正宫游线走。院内有石质台阶，遇导览人群时先让出主通道。",
+        "photos": [
+          "chengde-palace-and-lakes-danbo-jingcheng.jpg"
+        ]
+      },
+      {
+        "name": "烟波致爽与岫云门",
+        "location": "正宫游线后部至湖区之间。",
+        "visit": "烟波致爽一带从更前面的朝会空间换成尺度较小的宫院。回过头看最后一重院门，出了岫云门再去找湖区导览。",
+        "access": "依次认四知书屋、烟波致爽、云山胜地、岫云门的现场指示，到万壑松风方向转往湖区。",
+        "photos": [
+          "chengde-palace-and-lakes-yanbo-zhishuang.jpg"
+        ]
+      },
+      {
+        "name": "芝径云堤",
+        "location": "湖区，官方中线由环碧通往如意洲的步行段。",
+        "visit": "靠近堤岸时看两侧水面如何被曲折的堤、桥和岸线分开。午餐和休息应选允许停留处，桥面留给过路的人。",
+        "access": "在湖区导览牌处选择「芝径云堤、如意洲」方向。岔路先核对标识，别误跟环山车队。",
+        "photos": [
+          "chengde-palace-and-lakes-xiahu.jpg"
+        ]
+      },
+      {
+        "name": "如意洲",
+        "location": "湖区岛屿，经芝径云堤接入。",
+        "visit": "先看岛上殿宇和庭院，再沿开放游线找金莲映日、无暑清凉和延薰山馆一带的指示牌。在廊下、岸边各停一次，比较小院的围合感与开阔湖面。",
+        "access": "依现场中线标识行走。去青莲岛可沿开放园路向沧浪屿方向续行，遇围挡按现场开放路线绕行或折回。",
+        "photos": [
+          "chengde-palace-and-lakes-ruyizhou.jpg"
+        ]
       },
       {
         "name": "青莲岛与烟雨楼",
-        "location": "山庄湖区，青莲岛",
-        "visit": "绕到烟雨楼外看建筑、树影与湖面的层次。此处作为步行折返点，再按指示返回开放出口。",
-        "access": "从如意洲方向沿开放的园路、连桥前往；不依赖游船。"
+        "location": "湖区青莲岛，官方中线标注「烟雨楼」。",
+        "visit": "这座楼在乾隆时期仿嘉兴南湖烟雨楼建造。先从侧前方看两层楼和檐廊，再走到正面认乾隆题匾。光线合适，可以用近处的树或廊柱框住楼和水面。",
+        "access": "从如意洲按园内中线前往；在这里决定回程。赶车或封桥时按当日开放指示去可用出口，不勉强走完官方中线。",
+        "photos": [
+          "chengde-palace-and-lakes-mist-rain-pavilion.jpg"
+        ]
       }
     ],
     "itinerary": [
       {
-        "period": "上午",
-        "detail": "建议选择能在上午抵达承德南的列车，进城后由丽正门入园。正宫区留约 60–90 分钟，先看建筑布局，再挑一两处开放展室。"
+        "period": "08:45",
+        "title": "抵达承德南站并留出进城时间",
+        "detail": "示例时段。购票时查北京朝阳至承德南，挑上午到达的班次，返程给城区接驳和进站安检留时间。",
+        "photo": "chengde-palace-and-lakes-chengde-south-station.jpg"
       },
       {
-        "period": "中午至下午",
-        "detail": "在允许停留的休息区用简餐，湖区留约 2 小时，慢走如意洲、青莲岛。冬日或雨雪天把折返点提到如意洲。"
+        "period": "09:45",
+        "title": "丽正门检票，先看园内图",
+        "detail": "把导航终点设为「避暑山庄丽正门」。过检票口后沿正宫方向走，顺手记下最接近的开放出口。"
       },
       {
-        "period": "返程",
-        "detail": "约 15 时开始往开放出口回走，把园内步行、城区到承德南站的接驳和进站安检都计入返程时间。"
+        "period": "10:10",
+        "title": "澹泊敬诚殿和正宫旁的展室",
+        "detail": "先看大殿和前院，再按开放情况挑一处小展室。这里建议留约 45 分钟，不从头追完每块展板。"
+      },
+      {
+        "period": "11:00",
+        "title": "过烟波致爽，往岫云门转湖区",
+        "detail": "出前要走完正宫后段。到岫云门后找「湖区导览图」，在图上确认芝径云堤与如意洲，勿顺着山路支线走。"
+      },
+      {
+        "period": "12:00",
+        "title": "午休并沿芝径云堤步行",
+        "detail": "在允许区域午餐补水。午休后再上堤，留 45 分钟给步行、停拍和避让客流。"
+      },
+      {
+        "period": "13:05",
+        "title": "在如意洲挑两处院落停留",
+        "detail": "经开放桥路进入岛上，先看庭院，再看临水面。室内开放才看陈设，关门时换走岸边。",
+        "photo": "chengde-palace-and-lakes-ruyizhou-interior.jpg"
+      },
+      {
+        "period": "14:20",
+        "title": "青莲岛看烟雨楼，设定折返线",
+        "detail": "正面找题匾，侧面看两层楼身与回廊。看完按实时地图和园方标识判断步行剩余时长。",
+        "photo": "chengde-palace-and-lakes-mist-rain-plaque.jpg"
+      },
+      {
+        "period": "15:00",
+        "title": "按园方指引去开放出口",
+        "detail": "此时开始回走。德汇门是官方中线的后段出口，是否开放和是否适合赶车都需现场确认；已走熟的原路线更好掌握时间。"
+      },
+      {
+        "period": "16:15",
+        "title": "回到承德南站等车",
+        "detail": "这是返程站的示例目标时间，按实际车票提前安排。旺季、节假日或降雪时给车站接驳多留余量。"
       }
     ],
-    "transport": "铁路可查北京朝阳至承德南。承德南站在城区以南，需要再乘公交或出租车去丽正门；别把到站时间当作入园时间。往返班次、余票和停靠站以铁路 12306 实时查询为准。",
-    "admission": "本线进入避暑山庄收费景区，仅需核对避暑山庄票种；未安排周围寺庙、环山车或游船。旺淡季、优惠资格和园内另付费项目按参观日景区票务公示。",
-    "booking": "从景区官网的购票入口核对参观日期、证件要求、开放门区及停止检票时间；团体出行单独确认团队预约要求。宫殿展室的开放安排可能与园门不同。",
-    "season": "春秋适合长时间步行，夏季留意烈日和雷雨；冬季白昼短，优先走宫殿和开放湖岸，冰面不作步行路线。",
-    "safety": "湖区桥面、石阶在雨雪后可能结冰；遇封桥、封园时依现场指引原路折返。全程安排在正式园路，不进入山地封控区。",
+    "transport": "去程可在 12306 查询「北京朝阳 → 承德南」；承德南站不在山庄步行范围，出站后叫车定位「避暑山庄丽正门」，或在公交实时地图查「承德南站」至景区门区。返程导航要和铁路车票的站名一致；建议在列车发车前至少预留 30 分钟进站，并在这之前另计园内步行与城区接驳。",
+    "admission": "景区官网所链「预订须知」列避暑山庄单体票为旺季（4 月 1 日–10 月 31 日）全价 130 元、半价 65 元，平季（11 月 1 日–次年 3 月 31 日）全价 90 元、半价 45 元，含避暑山庄博物馆。符合资格的全日制大学本科及以下学生持学生证可购半价票，购票时查当天票种和凭证要求。游船、环山车、铁路、市内接驳及餐饮另计。",
+    "booking": "景区官网列示 4 月 1–30 日 7:30–17:30，5 月 1 日–10 月 9 日 7:00–18:00，10 月 10 日–次年 3 月 31 日 8:00–17:30，闭园前半小时停止售票。展室、出口或冬季临时调整以景区当日公告为准。购票从官网进入或咨询景区服务热线 0314-2025918。",
+    "season": "春秋适合保留整段湖边步行；盛夏把看院落放到上午，中午补水避热；冬天把拍湖安排在午后较早时段，遇到积雪结冰时优先完成正宫。",
+    "safety": "园内桥和台阶比城区平路更滑，转弯处按原路线折返。大风降雪、封桥或临水护栏断开时走开放绕行线。冬天湖冰不作步道。",
+    "prepare": "出发前查 12306 往返站名、购买带有效证件的门票、截屏官方中线图。随身带防滑鞋、水、易收纳的路餐，冬季再加手套。",
+    "alternative": "小雨、降雪或到达偏晚，就在澹泊敬诚和烟波致爽多留半小时。出宫后只走到湖区导览图附近的开放岸边，从安全步道原路返回，跳过岛桥和烟雨楼。遇景区停开，再改约其他日期。",
     "sources": [
       {
         "title": "承德避暑山庄及周围寺庙景区官网 · 避暑山庄景区介绍、季节开放时间与购票入口",
         "url": "https://www.bishushanzhuang.com.cn/index.php/scenic/area_index.html",
-        "asOf": "2026-12-02"
+        "asOf": "2026-12-03"
       },
       {
         "title": "承德避暑山庄景区官网 · 中线点位图（丽正门、如意洲、青莲岛、烟雨楼）",
         "url": "https://www.bishushanzhuang.com.cn/index.php/Line/line_map/line_id/7.html",
-        "asOf": "2026-12-02"
+        "asOf": "2026-12-03"
       },
       {
         "title": "中国铁路 12306 · 往返车次与车站查询",
         "url": "https://www.12306.cn/index/",
-        "asOf": "2026-12-02"
+        "asOf": "2026-12-03"
+      },
+      {
+        "title": "承德避暑山庄景区 · 烟雨楼的位置、建造渊源与构造",
+        "url": "https://www.bishushanzhuang.com.cn/index.php/Scenic/spot_view/id/73.html",
+        "asOf": "2026-12-03"
+      },
+      {
+        "title": "避暑山庄景区官网所链票务 · 单体门票价格、学生优惠与入园凭证",
+        "url": "https://tixclubs.com/ticket.aspx?nav=1&scid=1",
+        "asOf": "2026-12-03"
+      }
+    ],
+    "image": {
+      "path": "photos/chengde-palace-and-lakes.jpg",
+      "title": "Chengde Mountain Resort 21",
+      "author": "H2v5o68z",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chengde_Mountain_Resort_21.jpg",
+      "changes": "采用原幅面的 960 像素宽 JPEG 缩略图，未裁切或调色。",
+      "caption": "承德避暑山庄实景，宫殿院落与湖岸园路适合分两段游览。"
+    },
+    "photos": [
+      {
+        "path": "photos/chengde-palace-and-lakes-lizheng-gate.jpg",
+        "caption": "丽正门正面。临街认灰石城台和门洞，再找游客检票入口。",
+        "title": "Zhengligate.JPG",
+        "author": "Clement Lee",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zhengligate.JPG",
+        "changes": "保留原构图，等比缩小并重新压缩为 JPEG，未裁切、未调色。"
+      },
+      {
+        "path": "photos/chengde-palace-and-lakes-danbo-jingcheng.jpg",
+        "caption": "澹泊敬诚殿从院子前部看。松树后是一整列殿门，院落轴线朝殿前收拢。",
+        "title": "承德避暑山庄澹泊敬诚殿2025.11.jpg",
+        "author": "ScareCriterion12",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E6%89%BF%E5%BE%B7%E9%81%BF%E6%9A%91%E5%B1%B1%E5%BA%84%E6%BE%B9%E6%B3%8A%E6%95%AC%E8%AF%9A%E6%AE%BF2025.11.jpg",
+        "changes": "保留原构图，等比缩小并重新压缩为 JPEG，未裁切、未调色。"
+      },
+      {
+        "path": "photos/chengde-palace-and-lakes-yanbo-zhishuang.jpg",
+        "caption": "烟波致爽殿前院。请留意建筑之间的尺度变化和树影。",
+        "title": "承德避暑山庄烟波致爽殿2025.11 (1).jpg",
+        "author": "ScareCriterion12",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E6%89%BF%E5%BE%B7%E9%81%BF%E6%9A%91%E5%B1%B1%E5%BA%84%E7%83%9F%E6%B3%A2%E8%87%B4%E7%88%BD%E6%AE%BF2025.11_(1).jpg",
+        "changes": "保留原构图，等比缩小并重新压缩为 JPEG，未裁切、未调色。"
+      },
+      {
+        "path": "photos/chengde-palace-and-lakes-xiahu.jpg",
+        "caption": "避暑山庄下湖一带，临水牌楼与荷叶。图为湖区实景，由现场导览核对当前步行方向。",
+        "title": "Chengde Mountain Resort 22690-Chengde (42954543780).jpg",
+        "author": "xiquinhosilva",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chengde_Mountain_Resort_22690-Chengde_(42954543780).jpg",
+        "changes": "保留原构图，等比缩小并重新压缩为 JPEG，未裁切、未调色。"
+      },
+      {
+        "path": "photos/chengde-palace-and-lakes-ruyizhou.jpg",
+        "caption": "如意洲的殿宇和石阶。入口开放时顺着院落参观，绕到临水处看四周景色。",
+        "title": "避暑山庄如意洲 2.jpg",
+        "author": "H2v5o68z",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E9%81%BF%E6%9A%91%E5%B1%B1%E5%BA%84%E5%A6%82%E6%84%8F%E6%B4%B2_2.jpg",
+        "changes": "保留原构图，等比缩小并重新压缩为 JPEG，未裁切、未调色。"
+      },
+      {
+        "path": "photos/chengde-palace-and-lakes-mist-rain-pavilion.jpg",
+        "caption": "青莲岛烟雨楼外观。檐下、回廊、楼前台阶可随站位分别观察。",
+        "title": "避暑山庄烟雨楼 3.jpg",
+        "author": "H2v5o68z",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E9%81%BF%E6%9A%91%E5%B1%B1%E5%BA%84%E7%83%9F%E9%9B%A8%E6%A5%BC_3.jpg",
+        "changes": "保留原构图，等比缩小并重新压缩为 JPEG，未裁切、未调色。"
+      },
+      {
+        "path": "photos/chengde-palace-and-lakes-chengde-south-station.jpg",
+        "caption": "承德南站广场与站房。查询返程时核对票面完全相同的站名。",
+        "title": "Chengdenan Railway Station (20240325132845).jpg",
+        "author": "N509FZ",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chengdenan_Railway_Station_(20240325132845).jpg",
+        "changes": "保留原构图，等比缩小并重新压缩为 JPEG，未裁切、未调色。"
+      },
+      {
+        "path": "photos/chengde-palace-and-lakes-ruyizhou-interior.jpg",
+        "caption": "如意洲殿内御题匾额与陈设。开放范围以当天管理要求为准。",
+        "title": "避暑山庄如意洲 1.jpg",
+        "author": "H2v5o68z",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E9%81%BF%E6%9A%91%E5%B1%B1%E5%BA%84%E5%A6%82%E6%84%8F%E6%B4%B2_1.jpg",
+        "changes": "保留原构图，等比缩小并重新压缩为 JPEG，未裁切、未调色。"
+      },
+      {
+        "path": "photos/chengde-palace-and-lakes-mist-rain-plaque.jpg",
+        "caption": "烟雨楼正面金匾。站在允许停留处拍照，遇到客流注意给台阶留出通道。",
+        "title": "承德避暑山庄烟雨楼.JPG",
+        "author": "Gisling",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E6%89%BF%E5%BE%B7%E9%81%BF%E6%9A%91%E5%B1%B1%E5%BA%84%E7%83%9F%E9%9B%A8%E6%A5%BC.JPG",
+        "changes": "保留原构图，等比缩小并重新压缩为 JPEG，未裁切、未调色。"
       }
     ]
   },
   {
     "slug": "baoding-yamen-lotus-garden",
-    "image": {
-      "path": "photos/baoding-yamen-lotus-garden.jpg",
-      "title": "Baoding Ancient Lotus Pond bridge",
-      "author": "BabelStone",
-      "license": "CC BY-SA 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Baoding_Ancient_Lotus_Pond_bridge.jpg",
-      "changes": "采用原幅面的 960 像素宽 JPEG 缩略图，未裁切或调色。"
-    },
     "title": "保定古城：直隶总督署与古莲花池",
     "region": "河北省 / 保定市 / 莲池区",
     "category": "文化",
@@ -100,59 +280,253 @@
       "城市漫步",
       "摄影"
     ],
+    "overview": [
+      "保定裕华西路两侧，连着两套完全不同的清代空间。上午走直隶总督署，以仪门、大堂和二堂分辨外朝与官邸的界线；下午穿过裕华西路，在古莲花池看南、北两塘，留一段给碑刻。两处之间不换交通。",
+      "放慢走进大堂之前的那一段，看连续门洞怎样框住视线。下午在莲池倒过来走，先沿水绕半圈，再从廊下回看池面。没赶上荷花季，也能看清假山、石桥和亭子是怎么分层的。"
+    ],
+    "highlights": [
+      "裕华西路 301 号进总督署，264 号进古莲花池，两处各自验票。",
+      "从总督署牌坊和仪门开始，顺中路分辨大堂、二堂和后部官邸。",
+      "大堂与二堂对照看，上午只挑一个专题陈列细读。",
+      "莲花池的南塘呈半月形，北塘近矩形，一次看两种理水方式。",
+      "在石桥或临水廊道回看中心岛，花季之外仍值得走。",
+      "莲池翰宸院看碑刻和题字，留时间辨认展签与实际的院落名称。"
+    ],
     "stops": [
       {
-        "name": "直隶总督署博物馆",
-        "location": "保定市莲池区裕华西路 301 号",
-        "visit": "跟中路前后相接的院落看大堂、二堂及后部空间。从门的位置、室内陈设辨认办公和日常生活的分界。",
-        "access": "导航到博物馆游客入口；展室轮换时以现场开放的院落与陈列为准。"
+        "name": "直隶总督署牌坊与仪门",
+        "location": "保定市莲池区裕华西路 301 号，博物馆门区。",
+        "visit": "街上先辨认牌坊，再经过仪门顺着中路走。过门后回头看左右开间和门洞尺度，辨认从街巷进入官署的第一重空间。",
+        "access": "导航到「直隶总督署博物馆」。公交下车可查「古莲花池」站，过街走标线。",
+        "photos": [
+          "baoding-yamen-lotus-garden-yamen-arch.jpg"
+        ]
       },
       {
-        "name": "古莲花池",
-        "location": "保定市莲池区裕华西路 264 号",
-        "visit": "沿中心岛周边看南塘和北塘的不同形状，沿回廊、临水亭榭换角度。即使荷花过季，仍能看水院的布局。",
-        "access": "两处同在裕华西路，步行接续，通过正规过街设施到古莲花池正门。"
+        "name": "总督署大堂",
+        "location": "博物馆中路，仪门后。",
+        "visit": "大堂是观察官署布局最直观的一站。院中站中线看正厅，再移到一侧廊下看招牌、屋面和两旁配房，结合开放的复原陈列辨认官署理政场景。",
+        "access": "从仪门沿中路按院落顺序行走，室内或边厅临时关闭就从院中观看。",
+        "photos": [
+          "baoding-yamen-lotus-garden-first-hall.jpg"
+        ]
+      },
+      {
+        "name": "二堂与后部官邸",
+        "location": "博物馆中路后段，由二堂到官邸、上房。",
+        "visit": "二堂从前院的开阔逐渐收进较私密的生活区域。看门槛和廊道怎样划开议事与内宅。时间允许时，在中路两侧挑一段《直隶总督与直隶》专题阅读，不必跑遍东、西两路。",
+        "access": "经过大堂后直走，空间封闭时按工作人员指引折回开放院落。",
+        "photos": [
+          "baoding-yamen-lotus-garden-second-hall.jpg"
+        ]
+      },
+      {
+        "name": "古莲花池入口",
+        "location": "保定市莲池区裕华西路 264 号。",
+        "visit": "先看临街楼牌和入口，再定位园内南、北塘。午饭后买第二张票进园，并把离园时间记在手机上。",
+        "access": "从总督署沿裕华西路步行，走标线过街；门牌分别是 301 号和 264 号。",
+        "photos": [
+          "baoding-yamen-lotus-garden-lotus-arch.jpg"
+        ]
+      },
+      {
+        "name": "莲池南北两塘",
+        "location": "古莲花池园内，以中心岛分隔，两边有水渠串联。",
+        "visit": "先找开阔北塘，再沿开放池边分辨半月形南塘。站在较宽的岸段对照中心岛、拱桥和亭榭，拱桥窄时让人先通过，再从廊下拍倒影。",
+        "access": "进园后看导览，沿正式步道和开放连桥走。池边有台阶，轮椅和婴儿车先向入口问无台阶路线。",
+        "photos": [
+          "baoding-yamen-lotus-garden-lotus-pool-reflection.jpg"
+        ]
+      },
+      {
+        "name": "翰宸院与莲池书院线索",
+        "location": "莲池园内，按当天导览寻找碑刻院落。",
+        "visit": "如果开放，选一块有展签的碑读来历，再看院中的石幢。这里和水景是两种节奏，留 20–30 分钟慢看即可。",
+        "access": "从湖岸按园中开放方向找碑刻院落；若院门关闭，从标有莲池书院的导览点走回主入口。",
+        "photos": [
+          "baoding-yamen-lotus-garden-hanchen-courtyard.jpg"
+        ]
       }
     ],
     "itinerary": [
       {
-        "period": "上午",
-        "detail": "到保定后先去直隶总督署，预留约 1.5–2 小时走中路；喜欢建筑的同行者可挑一进院子，分别记录外门和堂屋的视线。"
+        "period": "09:10",
+        "title": "抵达保定并核对返程车站",
+        "detail": "建议选择早间到达的车。保定东站、保定站是两个站，返程不要只输「保定」后用地图第一条结果。"
       },
       {
-        "period": "中午",
-        "detail": "出馆后在裕华西路附近安排约 1 小时午休和用餐，再步行到莲池入口。"
+        "period": "09:45",
+        "title": "从直隶总督署牌坊进门",
+        "detail": "裕华西路 301 号，先在入口看现场票价、开放安排和园区路线图。进仪门后按中路走。",
+        "photo": "baoding-yamen-lotus-garden-second-gate.jpg"
       },
       {
-        "period": "下午",
-        "detail": "古莲花池留约 1.5–2 小时，从开阔池岸走到廊下。约 15:30 起按返程车站安排接驳。"
+        "period": "10:20",
+        "title": "在大堂看衙署轴线",
+        "detail": "从正中与侧廊各看一次大堂。想了解办公场景就读复原陈列，想拍院落就把前景留给门框或树。"
+      },
+      {
+        "period": "11:00",
+        "title": "沿二堂走到三堂、官邸一带",
+        "detail": "往里走读出前衙和后寝，展室关门时看院落外观。还有余量再读一段专题展，建议 11:45 左右离馆。",
+        "photo": "baoding-yamen-lotus-garden-third-hall.jpg"
+      },
+      {
+        "period": "12:00",
+        "title": "裕华西路午餐，自行过街",
+        "detail": "午餐留约一小时。用餐后导航到裕华西路 264 号古莲花池买票。"
+      },
+      {
+        "period": "13:15",
+        "title": "沿正式步道绕南塘与北塘",
+        "detail": "入口看园图后先看开阔池岸，再走树荫下的廊道。荷叶季和枯荷季构图不同，花开以当年物候为准。",
+        "photo": "baoding-yamen-lotus-garden-autumn-lotus-leaves.jpg"
+      },
+      {
+        "period": "14:40",
+        "title": "走到翰宸院，留一点安静时间",
+        "detail": "在开放的碑刻院慢读，闭门时改看石桥和池面。随后顺路回入口，给拍照和休息留余量。"
+      },
+      {
+        "period": "15:40",
+        "title": "离园，去车票上的车站",
+        "detail": "乘公交前核对「古莲花池」站的行车方向，打车直接输入保定东站或保定站。返程至少另留进站安检时间。"
       }
     ],
-    "transport": "购票时区分保定站和保定东站：前者在主城区，后者是高铁站，需另留进城车程。两处景点之间建议步行，往返北京的车次按实际车站查询 12306。",
-    "admission": "总督署与古莲花池分别售票。北京市文旅局宣传中心的景点页将两处成人票分别列为 30 元，仅作预算参考；优惠与实际票价以各景区当天公示为准。",
-    "booking": "建议选周二至周日；总督署秋冬有周一闭馆安排，节假日及季节交替应核对最新公告。出发前分别核对两处开放时间、证件和团体预约要求，别把一个景点的凭证当联票。",
-    "season": "全年可按开放日参观。夏季看荷池与树荫，其他季节着重建筑和水庭；冬季宜把园林安排在午后较暖时段。",
-    "safety": "老院落有门槛、台阶，池边石面湿时易滑；推婴儿车或需要无障碍通道时，先向两处景区核实当日可通行路线。",
+    "transport": "京保铁路先在 12306 比较「北京西 → 保定东」和「北京西 → 保定」的实际票次。保定站在主城区，保定东站在城东；出站后叫车定位裕华西路 301 号，乘公交查「古莲花池」站并核对方向。河北省政府的地点页列 1、4、8、12、26、35、39、66 路可到该站，班次及线路变更以当天站牌或实时地图为准。两景点接续只走裕华西路，雨雪或车多时从正规过街点通行。",
+    "admission": "两处各自售票。北京市文旅局宣传中心景点页列成人参考价为总督署 30 元、古莲花池 30 元，合计 60 元，车票、市内接驳和餐饮另计。总督署有学生等优惠票政策，携带有效证件，具体标准以现场公示为准。",
+    "booking": "推荐周二至周日。总督署页面列 11 月 1 日至次年 4 月 28 日周二至周日 9:00–17:00，16:30 停止入场，周一闭馆；4 月 29 日至 10 月 28 日 8:30–17:30，17:00 停止入场。古莲花池常规日间开放 8:00–17:30，部分日期另有延时。临时安排和展厅开放可分别咨询总督署 0312-2038020、古莲花池 0312-2022579。",
+    "season": "夏季若荷花开放就把更多时间留给池边；初秋看水面、枯荷和倒影。冬季午后再走园林，避开清早的湿滑路面。",
+    "safety": "总督署门槛出入要慢，莲池桥级和石板雨雪后易滑。靠水拍照选有空间的人行步道，不跨池栏，不登结冰水面。",
+    "prepare": "出发前记住两个车站名称和两个景区门牌，携带身份证与有效优惠凭证。穿防滑鞋，拍照可用手机，室内依景区要求禁用闪光等设备。",
+    "alternative": "下雨时先慢走总督署的开放展厅、廊道和专题展，莲池缩为北塘开放岸段及有顶廊道。周一若总督署闭馆，可改为只走古莲花池和裕华西路街巷，或另择同开日期走完整条线。",
     "sources": [
       {
         "title": "河北省文物局 · 保定直隶总督署博物馆（地址与中路陈列）",
         "url": "https://wenwu.hebei.gov.cn/system/2023/09/27/030253941.shtml",
-        "asOf": "2026-12-02"
+        "asOf": "2026-12-03"
       },
       {
         "title": "北京市文化和旅游局宣传中心 · 直隶总督署票务与分季开放",
         "url": "https://s.visitbeijing.com.cn/attraction/118617",
-        "asOf": "2026-12-02"
+        "asOf": "2026-12-03"
       },
       {
         "title": "北京市文化和旅游局宣传中心 · 古莲花池游览与交通",
         "url": "https://s.visitbeijing.com.cn/attraction/118848",
-        "asOf": "2026-12-02"
+        "asOf": "2026-12-03"
       },
       {
         "title": "中国铁路 12306 · 往返车次与车站查询",
         "url": "https://www.12306.cn/index/",
-        "asOf": "2026-12-02"
+        "asOf": "2026-12-03"
+      },
+      {
+        "title": "河北省人民政府 · 直隶总督署博物馆的地址、公交站和建筑格局",
+        "url": "https://www.hebei.gov.cn/columns/2d2e94a5-32bf-4ae1-bca0-b33112e5369d/202308/16/ac56b65c-bbc0-4147-b0cd-68e0fb183a7f.html",
+        "asOf": "2026-12-03"
+      }
+    ],
+    "image": {
+      "path": "photos/baoding-yamen-lotus-garden.jpg",
+      "title": "Baoding Ancient Lotus Pond bridge",
+      "author": "BabelStone",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Baoding_Ancient_Lotus_Pond_bridge.jpg",
+      "changes": "采用原幅面的 960 像素宽 JPEG 缩略图，未裁切或调色。",
+      "caption": "古莲花池临水石桥，走完总督署中轴后从裕华西路步行来这里。"
+    },
+    "photos": [
+      {
+        "path": "photos/baoding-yamen-lotus-garden-yamen-arch.jpg",
+        "caption": "直隶总督署牌坊，认清门额与外侧入口，再从街边转入院内。",
+        "title": "保定直隶总督署牌坊2019.jpg",
+        "author": "ScareCriterion12",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E4%BF%9D%E5%AE%9A%E7%9B%B4%E9%9A%B6%E6%80%BB%E7%9D%A3%E7%BD%B2%E7%89%8C%E5%9D%8A2019.jpg",
+        "changes": "保留原构图，等比缩小并重新压缩为 JPEG，未裁切、未调色。"
+      },
+      {
+        "path": "photos/baoding-yamen-lotus-garden-first-hall.jpg",
+        "caption": "直隶总督署大堂前院。从正中看门、庭院和大堂是否对齐。",
+        "title": "保定直隶总督署大堂2024.3 (1).jpg",
+        "author": "ScareCriterion12",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E4%BF%9D%E5%AE%9A%E7%9B%B4%E9%9A%B6%E6%80%BB%E7%9D%A3%E7%BD%B2%E5%A4%A7%E5%A0%822024.3_(1).jpg",
+        "changes": "保留原构图，等比缩小并重新压缩为 JPEG，未裁切、未调色。"
+      },
+      {
+        "path": "photos/baoding-yamen-lotus-garden-second-hall.jpg",
+        "caption": "直隶总督署二堂。对比前院大堂，看院落与廊下空间怎么变化。",
+        "title": "保定直隶总督署二堂2024.3.jpg",
+        "author": "ScareCriterion12",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E4%BF%9D%E5%AE%9A%E7%9B%B4%E9%9A%B6%E6%80%BB%E7%9D%A3%E7%BD%B2%E4%BA%8C%E5%A0%822024.3.jpg",
+        "changes": "保留原构图，等比缩小并重新压缩为 JPEG，未裁切、未调色。"
+      },
+      {
+        "path": "photos/baoding-yamen-lotus-garden-lotus-arch.jpg",
+        "caption": "古莲花池的临街牌坊。过街后认「古莲花池」标识和独立的购票入口。",
+        "title": "古莲花池 - 牌坊 - 2025-10-25.jpg",
+        "author": "瑞丽江的河水",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E5%8F%A4%E8%8E%B2%E8%8A%B1%E6%B1%A0_-_%E7%89%8C%E5%9D%8A_-_2025-10-25.jpg",
+        "changes": "保留原构图，等比缩小并重新压缩为 JPEG，未裁切、未调色。"
+      },
+      {
+        "path": "photos/baoding-yamen-lotus-garden-lotus-pool-reflection.jpg",
+        "caption": "古莲花池实景。廊亭、拱桥、假山和同一池水面，适合沿岸换角度对照。",
+        "title": "保定莲池2019.jpg",
+        "author": "ScareCriterion12",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E4%BF%9D%E5%AE%9A%E8%8E%B2%E6%B1%A02019.jpg",
+        "changes": "保留原构图，等比缩小并重新压缩为 JPEG，未裁切、未调色。"
+      },
+      {
+        "path": "photos/baoding-yamen-lotus-garden-hanchen-courtyard.jpg",
+        "caption": "古莲花池翰宸院，门内可见石幢。展陈和院落的开放情况以当日为准。",
+        "title": "Courtyard of steles at the Ancient Lotus Pond.JPG",
+        "author": "BabelStone",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Courtyard_of_steles_at_the_Ancient_Lotus_Pond.JPG",
+        "changes": "保留原构图，等比缩小并重新压缩为 JPEG，未裁切、未调色。"
+      },
+      {
+        "path": "photos/baoding-yamen-lotus-garden-second-gate.jpg",
+        "caption": "直隶总督署仪门，檐下匾额和门洞把视线引向中路院落。",
+        "title": "保定直隶总督署仪门2019.jpg",
+        "author": "ScareCriterion12",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E4%BF%9D%E5%AE%9A%E7%9B%B4%E9%9A%B6%E6%80%BB%E7%9D%A3%E7%BD%B2%E4%BB%AA%E9%97%A82019.jpg",
+        "changes": "保留原构图，等比缩小并重新压缩为 JPEG，未裁切、未调色。"
+      },
+      {
+        "path": "photos/baoding-yamen-lotus-garden-third-hall.jpg",
+        "caption": "总督署三堂外观，已从前衙进入更深的院落。",
+        "title": "保定直隶总督署三堂2024.3 (1).jpg",
+        "author": "ScareCriterion12",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E4%BF%9D%E5%AE%9A%E7%9B%B4%E9%9A%B6%E6%80%BB%E7%9D%A3%E7%BD%B2%E4%B8%89%E5%A0%822024.3_(1).jpg",
+        "changes": "保留原构图，等比缩小并重新压缩为 JPEG，未裁切、未调色。"
+      },
+      {
+        "path": "photos/baoding-yamen-lotus-garden-autumn-lotus-leaves.jpg",
+        "caption": "古莲花池早秋实景，两岸亭榭隔着成片莲叶。照片季相仅作参考。",
+        "title": "Baoding Ancient Lotus Pond in Autumn.jpg",
+        "author": "BabelStone",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Baoding_Ancient_Lotus_Pond_in_Autumn.jpg",
+        "changes": "保留原构图，等比缩小并重新压缩为 JPEG，未裁切、未调色。"
       }
     ]
   }

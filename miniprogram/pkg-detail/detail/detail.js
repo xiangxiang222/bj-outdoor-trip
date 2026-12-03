@@ -37,7 +37,12 @@ function storyGroupsOf(blocks) {
       return;
     }
     if (block && block.type === "text" && String(block.body || "").trim()) {
-      groups.push({ type: "text", body: block.body });
+      const endOfTitle = block.body.indexOf("\n");
+      if (block.role === "stop" && endOfTitle > 0) {
+        groups.push({ type: "text", title: block.body.slice(0, endOfTitle), body: block.body.slice(endOfTitle + 1) });
+      } else {
+        groups.push({ type: "text", body: block.body });
+      }
     }
   });
   return groups;
@@ -56,6 +61,10 @@ function shapeRoute(raw) {
     story.push(block);
   });
   const used = {};
+  if (r.selfGuided) {
+    if (r.cover) used[r.cover] = true;
+    (r.itinerary || []).forEach((item) => { if (item.photo) used[item.photo] = true; });
+  }
   story.forEach((block) => {
     if (block.type === "image" && block.url) used[block.url] = true;
   });

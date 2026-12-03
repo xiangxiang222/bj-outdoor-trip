@@ -66,7 +66,7 @@
       <div class="h2">线路介绍</div>
       <RouteVideos :videos="route.videos || []" bare />
       <div class="card" v-if="story.length"><div class="pad">
-        <RouteStory :blocks="story" @preview="previewUrl" />
+        <RouteStory :blocks="story" :illustrated="route.selfGuided" @preview="previewUrl" />
       </div></div>
       <div class="card" v-else-if="route.description"><div class="pad">
         <p class="rp-desc">{{ route.description }}</p>
@@ -75,7 +75,7 @@
 
     <div id="sec-itin" class="rp-anchor" v-if="route.itinerary?.length">
       <div class="h2">行程安排</div>
-      <div class="card"><div class="pad">
+      <div class="card"><div class="pad" :class="{ 'rp-guide-itinerary': route.selfGuided }">
         <div class="rp-stop" v-for="(it, i) in route.itinerary" :key="i">
           <div class="rp-rail"><i></i></div>
           <div class="rp-stop-main">
@@ -83,7 +83,7 @@
               <div class="time">{{ [it.time, it.title].filter(Boolean).join(' · ') }}</div>
               <div class="muted">{{ it.detail }}</div>
             </div>
-            <img v-if="it.photo" class="rp-stop-photo" :src="it.photo" alt="" @click="previewUrl(it.photo)" />
+            <img v-if="it.photo" class="rp-stop-photo" :src="it.photo" :alt="it.title" loading="lazy" @click="previewUrl(it.photo)" />
           </div>
         </div>
       </div></div>
@@ -130,11 +130,16 @@
 
     <div id="sec-photos" class="rp-anchor" v-if="album.length">
       <div class="h2">更多照片</div>
-      <img v-if="album.length === 1" class="rp-album-one" :src="album[0]" alt="" @click="previewUrl(album[0])" />
+      <img v-if="album.length === 1" class="rp-album-one" :src="album[0]" alt="" loading="lazy" @click="previewUrl(album[0])" />
       <div v-else class="rp-album">
-        <img v-for="g in album" :key="g" :src="g" alt="" @click="previewUrl(g)" />
+        <img v-for="g in album" :key="g" :src="g" alt="" loading="lazy" @click="previewUrl(g)" />
       </div>
     </div>
+
+    <details v-if="references.length" class="card rp-sources">
+      <summary class="pad">官方资料与图片署名</summary>
+      <div class="pad"><RouteStory :blocks="references" /></div>
+    </details>
 
     <template v-if="refundPolicy">
       <div class="h2">退费规则</div>
@@ -237,8 +242,15 @@ const props = defineProps({
 defineEmits(["fav", "share", "open-schedule", "open-guide", "open-guides", "open-schedule-create"]);
 
 const previewIndex = ref(null);
-const story = computed(() => capStoryImages(props.route?.story || []));
-const album = computed(() => storyAlbum(props.route?.gallery || [], story.value));
+const references = computed(() => (props.route?.story || []).filter((block) => block.role === "references"));
+const story = computed(() => capStoryImages((props.route?.story || []).filter((block) => block.role !== "references")));
+const album = computed(() => {
+  const route = props.route;
+  const extra = storyAlbum(route?.gallery || [], story.value);
+  if (!route?.selfGuided) return extra;
+  const used = new Set([route.cover, ...(route.itinerary || []).map((item) => item.photo)]);
+  return extra.filter((url) => !used.has(url));
+});
 const nextTrip = computed(() => (props.route?.schedules || [])[0] || null);
 const stats = computed(() => {
   const route = props.route;
@@ -446,6 +458,11 @@ function goSection(id) {
   flex: none;
   cursor: zoom-in;
 }
+.rp-guide-itinerary .rp-stop-main { display: grid; }
+.rp-guide-itinerary .rp-stop-copy .time { color: var(--thu); font-size: calc(14px * var(--ui-scale)); }
+.rp-guide-itinerary .rp-stop-photo { width: min(100%, 232px); height: auto; aspect-ratio: 4 / 3; }
+.rp-sources { margin-top: 14px; }
+.rp-sources summary { cursor: pointer; color: var(--thu); font-weight: 600; }
 .rp-tiers { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
 .rp-tiers::-webkit-scrollbar { display: none; }
 .rp-tier {
