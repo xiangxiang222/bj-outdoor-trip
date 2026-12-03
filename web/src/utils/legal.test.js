@@ -15,7 +15,7 @@ for (const [name, api] of [["H5", { legalAuthPayload, legalGuardMessage, validat
       expect(api.legalAuthPayload(bundle(), true)).toEqual({ legalConsent: { accepted: true, version: "2026-11-01" } });
     });
     it("keeps review drafts out of consent evidence and rejects malformed responses", () => {
-      expect(api.legalAuthPayload(bundle("draft"), false)).toEqual({});
+      expect(api.legalAuthPayload(bundle("draft"), true)).toEqual({});
       for (const invalid of [null, {}, { ...bundle(), status: "unexpected" }, { ...bundle(), version: "" }, { ...bundle(), documents: [] }]) {
         expect(() => api.validateLegalBundle(invalid)).toThrow(/暂不可用/);
       }
@@ -29,6 +29,16 @@ for (const [name, api] of [["H5", { legalAuthPayload, legalGuardMessage, validat
   });
 }
 
+it("asks for an explicit choice on a native server draft", () => {
+  for (const choice of [false, undefined, 1, "true"]) {
+    expect(() => native.legalAuthPayload(bundle("draft"), choice)).toThrow(/勾选/);
+  }
+});
+
+it("retains the H5 draft payload contract", () => {
+  expect(legalAuthPayload(bundle("draft"), false)).toEqual({});
+});
+
 it("limits external policy links to web URLs", () => {
   expect(safeLegalUrl("https://example.com/privacy")).toBe("https://example.com/privacy");
   expect(safeLegalUrl("javascript:alert(1)")).toBe("");
@@ -37,7 +47,7 @@ it("limits external policy links to web URLs", () => {
 function nativeLogin(request) {
   const filename = new URL("../../../miniprogram/pages/login/login.js", import.meta.url);
   let definition;
-  const wx = { showToast: vi.fn(), showModal: vi.fn(), showLoading: vi.fn(), hideLoading: vi.fn(), login: vi.fn(async () => ({ code: "login-code" })), navigateTo: vi.fn() };
+  const wx = { showToast: vi.fn(), showModal: vi.fn(), showLoading: vi.fn(), hideLoading: vi.fn(), login: vi.fn(async () => ({ code: "login-code" })), navigateTo: vi.fn(), switchTab: vi.fn() };
   vm.runInNewContext(fs.readFileSync(filename, "utf8"), {
     Page(value) { definition = value; }, wx, clearInterval, setInterval,
     require(id) {
@@ -53,15 +63,63 @@ function nativeLogin(request) {
 }
 
 describe("native authentication consent boundaries", () => {
-  it("blocks every authentication path and SMS before loading and before a published opt-in", async () => {
+  it("blocks every authentication path and SMS before a native opt-in", async () => {
     const request = vi.fn();
     const { page, wx } = nativeLogin(request);
-    for (const policy of [null, bundle()]) {
+    for (const policy of [null, bundle("draft"), bundle()]) {
       page.data.legalBundle = policy;
       for (const method of ["sendSms", "smsLogin", "pwdLogin", "register", "onGetPhone"]) await page[method]({ currentTarget: { dataset: {} }, detail: { code: "phone-code", errMsg: "ok" } });
     }
     expect(request).not.toHaveBeenCalled();
     expect(wx.login).not.toHaveBeenCalled();
+  });
+  it("opens the two documents without consenting and respects unchecking", async () => {
+    const request = vi.fn().mockResolvedValue({ data: bundle("draft") });
+    const { page, wx } = nativeLogin(request);
+    await page.loadLegal();
+    for (const doc of ["terms", "privacy"]) {
+      page.openLegal({ currentTarget: { dataset: { doc } } });
+      expect(wx.navigateTo).toHaveBeenLastCalledWith({ url: "/pages/legal/legal?doc=" + doc });
+      expect(page.data.legalAccepted).toBe(false);
+      expect(page.data.legalAllowed).toBe(false);
+    }
+    page.toggleLegal({ detail: { value: ["accepted"] } });
+    expect(page.data.legalAllowed).toBe(true);
+    page.toggleLegal({ detail: { value: [] } });
+    await page.onGetPhone({ detail: { code: "phone-code", errMsg: "ok" } });
+    expect(page.data.legalAllowed).toBe(false);
+    expect(request).toHaveBeenCalledTimes(1);
+    expect(wx.login).not.toHaveBeenCalled();
+  });
+  it("leaves for guest browsing without authenticating or saving a choice", async () => {
+    const request = vi.fn();
+    const { page, wx } = nativeLogin(request);
+    page.data.legalBundle = bundle("draft");
+    page.toggleLegal({ detail: { value: ["accepted"] } });
+    page.browseAsGuest();
+    expect(wx.switchTab).toHaveBeenCalledWith({ url: "/pages/index/index" });
+    expect(page.data.legalAccepted).toBe(false);
+    expect(page.data.legalAllowed).toBe(false);
+    expect(request).not.toHaveBeenCalled();
+    expect(wx.login).not.toHaveBeenCalled();
+  });
+  it("keeps WeChat privacy refusal separate from the agreement checkbox", async () => {
+    const request = vi.fn();
+    const { page, wx } = nativeLogin(request);
+    page.data.legalBundle = bundle("draft");
+    page.toggleLegal({ detail: { value: ["accepted"] } });
+    await page.onGetPhone({ detail: { errMsg: "getPhoneNumber:fail user deny" } });
+    expect(request).not.toHaveBeenCalled();
+    expect(wx.login).not.toHaveBeenCalled();
+    await page.onGetPhone({ detail: { code: "phone-code", errMsg: "getPhoneNumber:ok" } });
+    expect(wx.login).toHaveBeenCalledTimes(1);
+    expect(request).toHaveBeenCalledWith("/auth/wechat-phone", "POST", { loginCode: "login-code", phoneCode: "phone-code" });
+  });
+  it("renders the native phone authorization button only when opt-in enables it", () => {
+    const markup = fs.readFileSync(new URL("../../../miniprogram/pages/login/login.wxml", import.meta.url), "utf8");
+    const phoneButtons = markup.match(/<button\b[^>]*open-type="getPhoneNumber"[^>]*>/g);
+    expect(phoneButtons).toHaveLength(1);
+    expect(phoneButtons[0]).toContain('wx:if="{{legalAllowed}}"');
   });
   it("sends the viewed policy version on a successful native phone authorization", async () => {
     const request = vi.fn(async () => ({ data: {} }));
@@ -81,9 +139,9 @@ describe("native authentication consent boundaries", () => {
     await page.loadLegal();
     expect(page.data.legalAllowed).toBe(false);
     await page.loadLegal();
-    expect(page.data.legalAllowed).toBe(true);
+    expect(page.data.legalAllowed).toBe(false);
     expect(page.data.legalAccepted).toBe(false);
-    expect(page.legalPayload()).toEqual({});
+    expect(() => page.legalPayload()).toThrow(/勾选/);
   });
   it("keeps native authentication blocked when the deployed legal endpoint returns 404", async () => {
     const request = vi.fn().mockRejectedValueOnce(Object.assign(new Error("HTTP 404"), { status: 404 }));
@@ -122,5 +180,21 @@ describe("native authentication consent boundaries", () => {
     expect(page.data.legalAllowed).toBe(false);
     expect(page.data.legalAccepted).toBe(false);
     expect(page.data.legalError).toMatch(/稍后重新加载/);
+  });
+
+  it("requests a new decision when the policy becomes effective between reading and login", async () => {
+    const policy = bundle("draft");
+    const request = vi.fn()
+      .mockResolvedValueOnce({ data: policy })
+      .mockRejectedValueOnce(Object.assign(new Error("consent required"), { code: "legal_consent_required" }))
+      .mockResolvedValueOnce({ data: bundle() });
+    const { page } = nativeLogin(request);
+    await page.loadLegal();
+    page.toggleLegal({ detail: { value: ["accepted"] } });
+    await page.pwdLogin();
+    expect(page.data.legalBundle.status).toBe("published");
+    expect(page.data.legalAccepted).toBe(false);
+    expect(page.data.legalAllowed).toBe(false);
+    expect(request.mock.calls.map(([path]) => path)).toEqual(["/legal", "/auth/login", "/legal"]);
   });
 });

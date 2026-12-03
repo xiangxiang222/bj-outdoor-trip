@@ -4,26 +4,29 @@
   <view class="login-legal">
     <view wx:if="{{legalLoading}}" class="login-legal-note">正在加载协议…</view>
     <view wx:elif="{{legalError}}" class="login-legal-error">{{legalError}}<text class="login-legal-link" bindtap="loadLegal"> 重新加载</text></view>
-    <view wx:elif="{{legalBundle.status === 'draft'}}" class="login-legal-note">{{legalBundle.notice || '协议为审阅版，尚未正式生效。'}}</view>
-    <checkbox-group wx:elif="{{legalBundle.status === 'published'}}" bindchange="toggleLegal">
-      <label class="login-legal-check"><checkbox value="accepted" checked="{{legalAccepted}}" color="#5b3b8c" /><text>我已阅读并同意</text></label>
+    <view wx:elif="{{legalBundle.status === 'draft'}}" class="login-legal-note">{{tr.t('协议为审阅版，本次确认仅用于登录或注册所需的信息处理。', lang)}}</view>
+    <view class="login-legal-links"><text class="login-legal-link" bindtap="openLegal" data-doc="terms">{{tr.t('《用户服务协议》', lang)}}</text><text class="login-legal-link" bindtap="openLegal" data-doc="privacy">{{tr.t('《隐私政策》', lang)}}</text></view>
+    <checkbox-group wx:if="{{legalBundle && !legalBundle.reviewOnly}}" bindchange="toggleLegal">
+      <label class="login-legal-check">
+        <checkbox value="accepted" checked="{{legalAccepted}}" color="#5b3b8c" />
+        <text>{{tr.t(legalBundle.status === 'draft' ? '我已阅读上述说明，同意为本次登录或注册处理必要信息' : '我已阅读并同意上述用户服务协议与隐私政策', lang)}}</text>
+      </label>
     </checkbox-group>
-    <view class="login-legal-links"><text class="login-legal-link" bindtap="openLegal" data-doc="terms">《用户协议》</text><text class="login-legal-link" bindtap="openLegal" data-doc="privacy">《隐私政策》</text></view>
     <view class="login-legal-link login-legal-center" bindtap="openLegal">查看全部协议与信息清单 ›</view>
   </view>
 </template>
 <view class="auth-page" wx:if="{{!account}}">
   <view class="auth-dialog">
-    <view class="auth-title">{{tr.t('提示', lang)}}</view>
-    <view class="auth-text">{{tr.t('您还未登录，登录授权后使用', lang)}}</view>
-    <template is="legalConsent" data="{{legalLoading, legalError, legalBundle, legalAccepted}}" />
+    <view class="auth-title">{{tr.t('登录同行者众', lang)}}</view>
+    <view class="auth-text">{{tr.t('登录后可收藏线路、报名和查看订单', lang)}}</view>
+    <template is="legalConsent" data="{{legalLoading, legalError, legalBundle, legalAccepted, lang}}" />
     <view class="auth-actions">
-      <view class="auth-cancel" bindtap="cancel">{{tr.t('取消', lang)}}</view>
-      <button wx:if="{{legalAllowed}}" class="auth-go" open-type="getPhoneNumber" bindgetphonenumber="onGetPhone">{{tr.t('去登录', lang)}}</button>
-      <button wx:else class="auth-go" bindtap="checkLegal">{{tr.t('去登录', lang)}}</button>
+      <button wx:if="{{legalAllowed}}" class="auth-go" open-type="getPhoneNumber" bindgetphonenumber="onGetPhone">{{tr.t('微信手机号登录', lang)}}</button>
+      <button wx:else class="auth-go" disabled>{{tr.t('微信手机号登录', lang)}}</button>
+      <button class="auth-alt" bindtap="showAccount">{{tr.t('手机号登录或注册', lang)}}</button>
     </view>
   </view>
-  <view class="auth-alt" bindtap="showAccount">{{tr.t('手机号密码登录', lang)}}</view>
+  <button class="auth-guest" bindtap="browseAsGuest">{{tr.t('暂不同意，继续浏览', lang)}}</button>
 </view>
 
 <block wx:else>
@@ -31,7 +34,8 @@
     <view class="login-back" bindtap="backAuth">{{tr.t('返回', lang)}}</view>
     <view class="login-nav-title">{{tr.t(tab==='login' ? '登录' : '注册', lang)}}</view>
   </view>
-  <template is="legalConsent" data="{{legalLoading, legalError, legalBundle, legalAccepted}}" />
+  <template is="legalConsent" data="{{legalLoading, legalError, legalBundle, legalAccepted, lang}}" />
+  <button class="auth-guest account-guest" bindtap="browseAsGuest">{{tr.t('暂不同意，继续浏览', lang)}}</button>
   <view class="chips pad">
     <view class="chip {{tab==='login'?'on':''}}" bindtap="setTab" data-tab="login">{{tr.t('登录', lang)}}</view>
     <view class="chip {{tab==='register'?'on':''}}" bindtap="setTab" data-tab="register">{{tr.t('注册', lang)}}</view>
@@ -49,11 +53,11 @@
       <view class="label">{{tr.t('短信验证码', lang)}}</view>
       <view class="sms-row">
         <input class="input sms-input" placeholder="{{tr.t('6 位短信验证码', lang)}}" bindinput="setSmsCode" value="{{smsCode}}" maxlength="6" />
-        <view class="sms-btn {{smsWait?'off':''}}" bindtap="sendSms" data-scene="login">{{smsWait ? smsWait + '秒' : tr.t('获取验证码', lang)}}</view>
+        <button class="sms-btn" bindtap="sendSms" data-scene="login" disabled="{{!legalAllowed || smsWait > 0}}">{{smsWait ? smsWait + '秒' : tr.t('获取验证码', lang)}}</button>
       </view>
       <view class="field-error" wx:if="{{errors.smsCode}}">{{tr.t(errors.smsCode, lang)}}</view>
       <view class="muted pad" wx:if="{{smsNote}}">{{tr.t(smsNote, lang)}}</view>
-      <view class="btn" bindtap="smsLogin">{{tr.t('登录', lang)}}</view>
+      <button class="btn login-submit" bindtap="smsLogin" disabled="{{!legalAllowed}}">{{tr.t('登录', lang)}}</button>
     </block>
     <block wx:else>
     <view class="label">{{tr.t('密码', lang)}}</view>
@@ -74,7 +78,7 @@
     <input class="input" placeholder="{{tr.t('请输入上图字符', lang)}}" bindinput="setCaptcha" value="{{captcha}}" maxlength="4" />
     <view class="field-error" wx:if="{{errors.captcha}}">{{tr.t(errors.captcha, lang)}}</view>
     <view class="muted pad">{{tr.t('看不清请点击图片刷新', lang)}}</view>
-    <view class="btn" bindtap="pwdLogin">{{tr.t('登录', lang)}}</view>
+    <button class="btn login-submit" bindtap="pwdLogin" disabled="{{!legalAllowed}}">{{tr.t('登录', lang)}}</button>
     </block>
   </block>
 
@@ -88,7 +92,7 @@
     <view class="label">{{tr.t('短信验证码', lang)}}</view>
     <view class="sms-row">
       <input class="input sms-input" placeholder="{{tr.t('6 位短信验证码', lang)}}" bindinput="setSmsCode" value="{{smsCode}}" maxlength="6" />
-      <view class="sms-btn {{smsWait?'off':''}}" bindtap="sendSms" data-scene="register">{{smsWait ? smsWait + '秒' : tr.t('获取验证码', lang)}}</view>
+      <button class="sms-btn" bindtap="sendSms" data-scene="register" disabled="{{!legalAllowed || smsWait > 0}}">{{smsWait ? smsWait + '秒' : tr.t('获取验证码', lang)}}</button>
     </view>
     <view class="field-error" wx:if="{{errors.smsCode}}">{{tr.t(errors.smsCode, lang)}}</view>
     <view class="muted pad" wx:if="{{smsNote}}">{{tr.t(smsNote, lang)}}</view>
@@ -98,6 +102,6 @@
     <view class="label">{{tr.t('确认密码', lang)}}</view>
     <input class="input" placeholder="{{tr.t('确认密码', lang)}}" password bindinput="setPwd2" value="{{password2}}" />
     <view class="field-error" wx:if="{{errors.password2}}">{{tr.t(errors.password2, lang)}}</view>
-    <view class="btn" bindtap="register">{{tr.t('注册', lang)}}</view>
+    <button class="btn login-submit" bindtap="register" disabled="{{!legalAllowed}}">{{tr.t('注册', lang)}}</button>
   </block>
 </block>
