@@ -10,7 +10,11 @@ function validateLegalBundle(value) {
 function legalGuardMessage(bundle, accepted) {
   if (!bundle) return "请先加载协议后再继续";
   if (bundle.reviewOnly) return "当前为审阅副本，请加载最新协议后再继续";
-  if (bundle.status === "published" && !accepted) return "请阅读并勾选同意用户协议和隐私政策";
+  if (accepted !== true) {
+    return bundle.status === "draft"
+      ? "请阅读说明并勾选同意处理登录所需的信息"
+      : "请阅读并勾选同意用户服务协议和隐私政策";
+  }
   return "";
 }
 

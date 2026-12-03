@@ -49,13 +49,14 @@ Page({
     this.setData({ legalLoading: true, legalError: "", legalBundle: null, legalAccepted: false, legalAllowed: false });
     try {
       const legalBundle = validateLegalBundle((await request("/legal")).data);
-      this.setData({ legalBundle, legalAllowed: legalBundle.status === "draft" });
+      this.setData({ legalBundle });
     } catch (e) { this.setData({ legalError: e.message || "协议加载失败，请重试" }); }
     finally { this._legalPending = false; this.setData({ legalLoading: false }); }
   },
   toggleLegal(e) {
-    const legalAccepted = (e.detail.value || []).indexOf("accepted") >= 0;
-    this.setData({ legalAccepted, legalAllowed: !!this.data.legalBundle && (this.data.legalBundle.status === "draft" || legalAccepted) });
+    const selected = (e.detail.value || []).includes("accepted");
+    const legalAccepted = !legalGuardMessage(this.data.legalBundle, selected);
+    this.setData({ legalAccepted, legalAllowed: legalAccepted });
   },
   checkLegal() {
     const message = legalGuardMessage(this.data.legalBundle, this.data.legalAccepted);
@@ -64,9 +65,9 @@ Page({
   },
   legalPayload() { return legalAuthPayload(this.data.legalBundle, this.data.legalAccepted); },
   async handleLegalError(error) {
-    if (!error || ["legal_version_changed", "legal_version_conflict"].indexOf(error.code) < 0) return false;
+    if (!error || !["legal_consent_required", "legal_version_changed", "legal_version_conflict"].includes(error.code)) return false;
     this.setData({ legalBundle: null, legalAccepted: false, legalAllowed: false });
-    if (error.code === "legal_version_changed") {
+    if (error.code !== "legal_version_conflict") {
       await this.loadLegal();
       wx.showToast({ title: "协议已更新，请重新阅读并勾选同意", icon: "none" });
     } else {
@@ -230,8 +231,9 @@ Page({
       wx.showModal({ title: "注册失败", content: e.message, showCancel: false });
     }
   },
-  cancel() {
-    wx.navigateBack({ fail: () => wx.switchTab({ url: "/pages/mine/mine" }) });
+  browseAsGuest() {
+    this.setData({ legalAccepted: false, legalAllowed: false });
+    wx.switchTab({ url: "/pages/index/index" });
   },
   backAuth() {
     if (this.directAccount) {
@@ -247,7 +249,7 @@ Page({
   async onGetPhone(e) {
     if (!this.checkLegal()) return;
     const detail = (e && e.detail) || {};
-    if (detail.errMsg && detail.errMsg.indexOf("ok") < 0) return;
+    if (detail.errMsg && !/^(?:getPhoneNumber:)?ok$/.test(detail.errMsg)) return;
     if (!detail.code) {
       wx.showModal({ title: "登录失败", content: "没有拿到手机号授权", showCancel: false });
       return;
